@@ -1,3 +1,5 @@
 venv
 .history
 .vscode
+__pycache__
+training/__pycache__

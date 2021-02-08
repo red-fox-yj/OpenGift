@@ -1,5 +1,15 @@
 from __future__ import print_function
 import numpy as np
+import pandas as pd
+from data import _generate, _read_csv
+import os
+import sys
+
+
+current_dir = os.getcwd()  # obtain work dir
+sys.path.append(current_dir)  # add work dir to sys path
+
+from constant import gift_list, boy, girl
 
 
 class RBM:
@@ -218,24 +228,60 @@ class RBM:
         return 1.0 / (1 + np.exp(-x))
 
 
+def _get_gift(index):
+    """返回礼物字串"""
+    gifts = []
+    temp_index = list(index[0])
+    for i in range(len(temp_index)):
+        if temp_index[i] == 1:
+            gifts.append(gift_list[i])
+    return gifts
+
+
+def _save_weights_xlsx(weights):
+    """保存权重到xlsx表格"""
+    # 准备数据
+    data_df = pd.DataFrame((weights))  # 关键1，将ndarray格式转换为DataFrame
+    # 更改表的索引
+    data_df.index = [
+        "偏置单元",
+        "洗护",
+        "手机",
+        "美妆",
+        "男装",
+        "女装",
+        "运动",
+        "数码",
+        "母婴",
+        "电器",
+        "食品",
+        "箱包",
+        "鞋靴",
+        "饰品",
+        "车品",
+        "保健",
+        "生鲜",
+    ]
+    # 将文件写入excel表格中
+    writer = pd.ExcelWriter("model/weights.xlsx")  # 关键2，创建名称为hhh的excel表格
+    data_df.to_excel(
+        writer, "page_1", float_format="%.5f"
+    )  # 关键3，float_format 控制精度，将data_df写到hhh表格的第一页中。若多个文件，可以在page_2中写入
+    writer.save()  # 关键4
+
+
 if __name__ == "__main__":
-    r = RBM(num_visible=6, num_hidden=2)
+    r = RBM(num_visible=16, num_hidden=100)
     training_data = np.array(
-        [
-            [1, 1, 1, 0, 0, 0],
-            [1, 0, 1, 0, 0, 0],
-            [1, 1, 1, 0, 0, 0],
-            [0, 0, 1, 1, 1, 0],
-            [0, 0, 1, 1, 0, 0],
-            [0, 0, 1, 1, 1, 0],
-        ]
+        _generate(_read_csv("samples\\青年组礼物喜好度调查.csv", "您希望收到的礼物（多选）"))
     )
-    r.train(training_data, max_epochs=5000)
-    print(r.weights)
-    user = np.array([[0, 0, 0, 1, 1, 0]])
-    user_hidden = np.array([[1, 0]])
+    r.train(training_data, max_epochs=2000)
+    print(r.weights.shape)
+    _save_weights_xlsx(r.weights)
+    user = np.array(girl)
+    # user_hidden = np.array([[1, 0]])
     # 根据输入的电影刻画人物偏好模型
-    print(r.run_visible(user))
+    user_hidden = r.run_visible(user)
     # 根据人物偏好模型推荐电影
     for i in range(8):
-        print(r.run_hidden(user_hidden))
+        print(_get_gift(r.run_hidden(user_hidden)))
