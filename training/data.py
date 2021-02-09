@@ -10,20 +10,14 @@ def _read_csv(filepath: str, col_name: str):
     return train_data
 
 
-def _generate(index: list):
+def _generate_data(index: list):
     """生成训练数据"""
     train_data = []
     # 生成初始样本数据
     for i in range(len(index)):
-        train_data.append([0]*16)
+        train_data.append([0] * 16)
     # 导入样本数据
     for i in range(len(index)):
         for item in index[i]:
             train_data[i][int(item)] = 1
     return train_data
-
-
-m = _read_csv("samples\\青年组礼物喜好度调查.csv", "您希望收到的礼物（多选）")
-print(m)
-n = _generate(m)
-print(n)
