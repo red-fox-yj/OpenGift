@@ -1,16 +1,16 @@
 from rbm import RBM
 import numpy as np
 import pandas as pd
-from data import _generate_data, _read_csv
+from datetime import datetime
+
 import os
 import sys
-
 
 current_dir = os.getcwd()  # obtain work dir
 sys.path.append(current_dir)  # add work dir to sys path
 
+from utils import _generate_data, _read_csv
 from constant import gift_list, boy, girl, me
-from datetime import datetime
 
 
 def _get_gift(index):
