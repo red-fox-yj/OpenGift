@@ -7,16 +7,16 @@ import sys
 current_dir = os.getcwd()  # obtain work dir
 sys.path.append(current_dir)  # add work dir to sys path
 
-from constant import label_list
+from constant import label_list, num_input_neurons, num_output_neurons
 
 
-def B(filepath: str, col_list: list, n_input: int, n_output: int):
+def B(filepath: str, col_list: list):
     """完成模型B的数据提取工作"""
     temp = B_extract_csv(
         "samples\model-B\礼物好感度调查.csv",
         ["您的爱好（可多选）", "您喜欢的颜色（至少选择一个，至多选择三个）", "您的性别", "您希望收到的礼物（可多选)"],
     )
-    training_data = np.array(B_generate_data(temp, n_input, n_output))
+    training_data = np.array(B_generate_data(temp))
     np.savetxt("samples\model-B\B-data.csv", training_data, delimiter=",", fmt="%d")
     print("B done!")
 
@@ -36,11 +36,11 @@ def B_extract_csv(filepath: str, col_list: list):
     return temp_4
 
 
-def B_generate_data(temp_4: list, n_input: int, n_output: int):
+def B_generate_data(temp_4: list):
     """从编号二维list中生成训练矩阵,并保存为CSV"""
     training_data = []
     for k in range(len(temp_4)):
-        training_data.append([0] * (n_input + n_output))
+        training_data.append([0] * (num_input_neurons + num_output_neurons))
     for i in range(len(temp_4)):
         for item in temp_4[i]:
             training_data[i][item] = 1

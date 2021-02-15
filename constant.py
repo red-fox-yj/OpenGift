@@ -17,6 +17,12 @@ gift_list = {
     "盆栽": 15,
 }  # 16
 
+# 输入神经元个数
+num_input_neurons = 22
+
+# 输出神经元个数
+num_output_neurons = 16
+
 label_list = {
     # 兴趣爱好 12
     "阅读": 0,
