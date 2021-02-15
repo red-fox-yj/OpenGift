@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 
 
 def _read_csv(filepath: str, col_name: str):
@@ -21,3 +22,9 @@ def _generate_data(index: list):
         for item in index[i]:
             train_data[i][int(item)] = 1
     return train_data
+
+
+training_data = np.array(
+    _generate_data(_read_csv("samples\\青年组礼物喜好度调查.csv", "您希望收到的礼物（多选）"))
+)
+np.savetxt("ooooo.csv", training_data, delimiter=",")
