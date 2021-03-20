@@ -9,16 +9,16 @@ sys.path.append(current_dir)  # add work dir to sys path
 from constant import label_list, num_input_neurons, num_output_neurons
 
 
-def B(filepath: str, col_list: list):
+def B(filepath: str, col_list: list, train_count: int):
     """完成模型B的数据提取工作"""
     temp = B_extract_csv(
         filepath,
         col_list,
     )
     # 默认200条测试数据
-    train_data = np.array(B_generate_data(temp)[:200])
+    train_data = np.array(B_generate_data(temp)[:train_count])
     # 剩下的都为测试数据
-    test_data = np.array(B_generate_data(temp)[200:])
+    test_data = np.array(B_generate_data(temp)[train_count:])
     # 保存训练集和测试集数据
     np.savetxt("samples\model-B\B-train-data.csv", train_data, delimiter=",", fmt="%d")
     np.savetxt("samples\model-B\B-test-data.csv", test_data, delimiter=",", fmt="%d")
@@ -41,7 +41,7 @@ def B_extract_csv(filepath: str, col_list: list):
 
 
 def B_generate_data(temp_4: list):
-    """从编号二维list中激活生成训练矩阵,并保存为CSV"""
+    """从编号二维list中激活生成输入输出单元"""
     training_data = []
     for k in range(len(temp_4)):
         training_data.append([0] * (num_input_neurons + num_output_neurons))
@@ -52,7 +52,9 @@ def B_generate_data(temp_4: list):
     return training_data
 
 
+# 提取数据
 B(
     "samples\model-B\礼物喜好度调查.csv",
     ["您的爱好（可多选）", "您喜欢的颜色（至少选择一个，至多选择三个）", "您的性别", "您希望收到的礼物（可多选)"],
+    200,
 )

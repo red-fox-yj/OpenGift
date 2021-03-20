@@ -2,7 +2,6 @@ import pandas as pd
 import numpy as np
 import datetime
 from pandas.plotting import radviz
-from utils import code_to_word
 
 """
     构建一个具有1个隐藏层的神经网络，隐层的大小为10
@@ -130,9 +129,9 @@ def predict(parameters, x_test, y_test):
                 output[i][j] = 0
 
     print("预测结果：")
-    print(code_to_word(output.T))
+    print(output.T)
     print("真实结果：")
-    print(code_to_word(y_test.T))
+    print(y_test.T)
 
     print("准确率：", accuracy_calculate(output.T, y_test.T))
     return output.T
@@ -152,22 +151,6 @@ def accuracy_calculate(predict, real):
         print(round(count / n_cols, 2))
         accuracy += round(count / n_cols, 2)
     return round(accuracy / n_rows, 2)
-
-
-def func(path, field_storage, temporary):
-    """基本描述
-
-    详细描述
-
-    Args:
-        path (str): The path of the file to wrap
-        field_storage (FileStorage): The :class:`FileStorage` instance to wrap
-        temporary (bool): Whether or not to delete the file when the File instance is destructed
-
-    Returns:
-        BufferedFileStorage: A buffered writable file descriptor
-    """
-    pass
 
 
 # 建立神经网络并进行训练
@@ -208,6 +191,6 @@ def nn_model(X, Y, n_h, n_input, n_output, num_iterations=20000, print_cost=Fals
         if print_cost and i % 10000 == 0:
             print("迭代第%i次，代价函数为：%f" % (i, cost), "学习率：" + str(learning_rate))
             # 学习率梯度下降
-            learning_rate = 0.9 * learning_rate
+            learning_rate = 0.8 * learning_rate
 
     return parameters
