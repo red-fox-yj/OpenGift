@@ -1,18 +1,23 @@
+import pandas as pd
+import datetime
+from training.BPNN import nn_model, predict
+
+
 if __name__ == "__main__":
     # 读取数据
-    data_set = pd.read_csv("samples/gift_training.csv", header=None)
+    data_set = pd.read_csv("samples/model-B/B-data.csv", header=None)
 
     # 第1种取数据方法：
-    X = data_set.iloc[:, 0:13].values.T  # 前十三列是特征，T表示转置
-    Y = data_set.iloc[:, 13:].values.T  # 后十六列是标签
+    X = data_set.iloc[:, 0:22].values.T  # 前二十二列是特征，T表示转置
+    Y = data_set.iloc[:, 22:].values.T  # 后十六列是标签
 
     Y = Y.astype("uint8")
 
     # 开始训练
     start_time = datetime.datetime.now()
-    # 输入4个节点，隐层10个节点，输出3个节点，迭代200000次
+    # 输入20个节点，隐层20个节点，输出16个节点，迭代200000次
     parameters = nn_model(
-        X, Y, n_h=20, n_input=13, n_output=16, num_iterations=200000, print_cost=True
+        X, Y, n_h=20, n_input=22, n_output=16, num_iterations=200000, print_cost=True
     )
     end_time = datetime.datetime.now()
     print(

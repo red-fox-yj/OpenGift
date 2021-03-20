@@ -154,8 +154,37 @@ def accuracy_calculate(predict, real):
     return round(accuracy / n_rows, 2)
 
 
+def func(path, field_storage, temporary):
+    """基本描述
+
+    详细描述
+
+    Args:
+        path (str): The path of the file to wrap
+        field_storage (FileStorage): The :class:`FileStorage` instance to wrap
+        temporary (bool): Whether or not to delete the file when the File instance is destructed
+
+    Returns:
+        BufferedFileStorage: A buffered writable file descriptor
+    """
+    pass
+
+
 # 建立神经网络并进行训练
 def nn_model(X, Y, n_h, n_input, n_output, num_iterations=20000, print_cost=False):
+    """建立神经网络并进行训练
+    Args:
+        X: The path of the file to wrap
+        Y:
+        n_h:
+        n_input:
+        n_output:
+        num_iterations:
+        print_cost:
+
+    Returns:
+        函数模型参数矩阵
+    """
     np.random.seed(3)
 
     n_x = n_input  # 输入层节点数

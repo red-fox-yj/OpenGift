@@ -13,8 +13,8 @@ from constant import label_list, num_input_neurons, num_output_neurons
 def B(filepath: str, col_list: list):
     """完成模型B的数据提取工作"""
     temp = B_extract_csv(
-        "samples\model-B\礼物好感度调查.csv",
-        ["您的爱好（可多选）", "您喜欢的颜色（至少选择一个，至多选择三个）", "您的性别", "您希望收到的礼物（可多选)"],
+        filepath,
+        col_list,
     )
     training_data = np.array(B_generate_data(temp))
     np.savetxt("samples\model-B\B-data.csv", training_data, delimiter=",", fmt="%d")
@@ -54,7 +54,7 @@ def main(model_name: str):
         pass
     elif model_name == "B":
         B(
-            "samples\model-B\礼物好感度调查.csv",
+            "samples\model-B\礼物喜好度调查.csv",
             ["您的爱好（可多选）", "您喜欢的颜色（至少选择一个，至多选择三个）", "您的性别", "您希望收到的礼物（可多选)"],
         )
     pass
