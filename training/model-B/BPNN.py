@@ -1,7 +1,15 @@
 import pandas as pd
 import numpy as np
 import datetime
+import os
+import sys
 from pandas.plotting import radviz
+
+current_dir = os.getcwd()  # obtain work dir
+sys.path.append(current_dir)  # add work dir to sys path
+
+from constant import gift_list
+
 
 """
     构建一个具有1个隐藏层的神经网络，隐层的大小为10
@@ -128,10 +136,18 @@ def predict(parameters, x_test, y_test):
             else:
                 output[i][j] = 0
 
+    #   设置对齐打印
+    pd.set_option("display.unicode.ambiguous_as_wide", True)
+    pd.set_option("display.unicode.east_asian_width", True)
+    pd.set_option("display.width", 180)  # 设置打印宽度(**重要**)
     print("预测结果：")
-    print(output.T)
+    m = pd.DataFrame(output.T)
+    m.columns = gift_list
+    print(m)
     print("真实结果：")
-    print(y_test.T)
+    n = pd.DataFrame(y_test.T)
+    n.columns = gift_list
+    print(n)
 
     print("准确率：", accuracy_calculate(output.T, y_test.T))
     return output.T
