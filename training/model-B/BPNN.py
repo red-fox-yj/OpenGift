@@ -9,6 +9,7 @@ current_dir = os.getcwd()  # obtain work dir
 sys.path.append(current_dir)  # add work dir to sys path
 
 from constant import gift_list
+from utils.utils import print_intuitive
 
 
 """
@@ -136,19 +137,13 @@ def predict(parameters, x_test, y_test):
             else:
                 output[i][j] = 0
 
-    #   设置对齐打印
-    pd.set_option("display.unicode.ambiguous_as_wide", True)
-    pd.set_option("display.unicode.east_asian_width", True)
-    pd.set_option("display.width", 180)  # 设置打印宽度(**重要**)
-    print("预测结果：")
-    m = pd.DataFrame(output.T)
-    m.columns = gift_list
-    print(m)
-    print("真实结果：")
-    n = pd.DataFrame(y_test.T)
-    n.columns = gift_list
-    print(n)
-
+    # 打印结果对比
+    print("预测结果")
+    print(output.T)
+    print("真实结果")
+    print(y_test.T)
+    print_intuitive(output.T, y_test.T)
+    # 打印准确率
     print("准确率：", accuracy_calculate(output.T, y_test.T))
     return output.T
 
