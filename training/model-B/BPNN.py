@@ -144,7 +144,7 @@ def predict(parameters, x_test, y_test):
     print(y_test.T)
     print_intuitive(output.T, y_test.T)
     # 打印准确率
-    print("准确率：", accuracy_calculate(output.T, y_test.T))
+    print("准确率:", accuracy_calculate(output.T, y_test.T))
     return output.T
 
 
@@ -203,5 +203,4 @@ def nn_model(X, Y, n_h, n_input, n_output, num_iterations=20000, print_cost=Fals
             print("迭代第%i次，代价函数为：%f" % (i, cost), "学习率：" + str(learning_rate))
             # 学习率梯度下降
             learning_rate = 0.8 * learning_rate
-
     return parameters
