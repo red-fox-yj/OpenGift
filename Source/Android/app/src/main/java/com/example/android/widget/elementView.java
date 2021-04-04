@@ -26,6 +26,8 @@ public class elementView extends RelativeLayout {
         String text = typedArray.getString(R.styleable.elementView_mText);
         TextView item = (TextView)findViewById(R.id.item);
         item.setText(text);
+        int color=typedArray.getColor(R.styleable.elementView_mColor,getResources().getColor(R.color.transparent));
+        item.setBackgroundColor(color);
     }
 
     public elementView (Context context, AttributeSet attrs, int defStyleAttr){

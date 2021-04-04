@@ -24,6 +24,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:mText="幼年"
+            app:mColor="@color/transparent"
             android:layout_gravity="center" />
 
         <com.example.android.widget.elementView
@@ -31,13 +32,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:mText="少年"
+            app:mColor="@color/transparent"
             android:layout_gravity="center" />
+
 
         <com.example.android.widget.elementView
             android:id="@+id/elementView6"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:mText="青年"
+            app:mColor="@color/transparent"
             android:layout_gravity="center" />
 
         <com.example.android.widget.elementView
@@ -45,6 +49,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:mText="中年"
+            app:mColor="@color/transparent"
             android:layout_gravity="center" />
 
         <com.example.android.widget.elementView
@@ -52,6 +57,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:mText="老年"
+            app:mColor="@color/transparent"
             android:layout_gravity="center" />
     </LinearLayout>
 </ScrollView>

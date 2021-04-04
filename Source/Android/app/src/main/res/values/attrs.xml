@@ -2,5 +2,6 @@
 <resources>
     <declare-styleable name="elementView">
         <attr name="mText" format="string"/>
+        <attr name="mColor" format="color"/>
     </declare-styleable>
 </resources>
