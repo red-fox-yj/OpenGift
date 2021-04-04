@@ -8,7 +8,11 @@
         android:id="@+id/item"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:text="555"/>
+        android:textSize="@dimen/_20sdp"
+        android:background="@drawable/item_shape"
+        android:text="NULL"
+        android:gravity="center"
+        android:textStyle="bold"/>
 
     <ImageView
         android:id="@+id/is_chose"

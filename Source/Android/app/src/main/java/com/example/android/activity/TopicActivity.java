@@ -3,12 +3,14 @@ package com.example.android.activity;
 import android.app.FragmentManager;
 import android.app.FragmentTransaction;
 import android.os.Bundle;
-
+import android.app.Fragment;
 import androidx.appcompat.app.AppCompatActivity;
-
 import com.example.android.R;
 import com.example.android.fragment.*;
 
+/*
+答题活动
+ */
 public class TopicActivity  extends AppCompatActivity {
     FragmentManager mFragmentManager;
     FragmentTransaction mFragmentTransaction;
@@ -63,7 +65,7 @@ public class TopicActivity  extends AppCompatActivity {
         ageFragment = new age_fragment();
         //通过添加（事务处理的方式）将fragment加到对应的布局中
         mFragmentTransaction.add(R.id.fragment,ageFragment);
-//        //事务处理完需要提交
+        //事务处理完需要提交
         mFragmentTransaction.commit();
     }
 
@@ -71,9 +73,9 @@ public class TopicActivity  extends AppCompatActivity {
     切换性别答题
      */
     private void toSexPage(){
-        mFragmentTransaction = mFragmentManager.beginTransaction();
-        mFragmentTransaction.remove(ageFragment);
-        mFragmentTransaction.commit();
+        //清除年龄答题
+        remove(ageFragment);
+        //重新进行提交
         mFragmentTransaction = mFragmentManager.beginTransaction();
         //实例化要管理的fragment
         sexFragment = new sex_fragment();
@@ -85,5 +87,14 @@ public class TopicActivity  extends AppCompatActivity {
 
     private void save(){
 
+    }
+
+    /*
+    清除Fragment
+     */
+    private void remove(Fragment f){
+        mFragmentTransaction = mFragmentManager.beginTransaction();
+        mFragmentTransaction.remove(f);
+        mFragmentTransaction.commit();
     }
 }

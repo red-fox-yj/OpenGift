@@ -13,7 +13,7 @@ import com.example.android.R;
 public class age_fragment  extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState){
-        return inflater.inflate(R.layout.age_fragment, container,false);
+        return inflater.inflate(R.layout.fragment_age, container,false);
     }
 
 }

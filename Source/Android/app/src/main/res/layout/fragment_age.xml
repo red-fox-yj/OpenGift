@@ -14,39 +14,44 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="您的年龄是："
             android:textAlignment="center"
             android:textSize="@dimen/_20sdp"
+            android:text="他（她）的年龄是："
             android:textStyle="bold" />
 
         <com.example.android.widget.elementView
             android:id="@+id/elementView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            app:mText="幼年"
             android:layout_gravity="center" />
 
         <com.example.android.widget.elementView
             android:id="@+id/elementView5"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            app:mText="少年"
             android:layout_gravity="center" />
 
         <com.example.android.widget.elementView
             android:id="@+id/elementView6"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            app:mText="青年"
             android:layout_gravity="center" />
 
         <com.example.android.widget.elementView
             android:id="@+id/elementView7"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            app:mText="中年"
             android:layout_gravity="center" />
 
         <com.example.android.widget.elementView
             android:id="@+id/elementView8"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            app:mText="老年"
             android:layout_gravity="center" />
     </LinearLayout>
 </ScrollView>
