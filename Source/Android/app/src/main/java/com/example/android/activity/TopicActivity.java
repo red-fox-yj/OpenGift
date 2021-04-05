@@ -21,6 +21,7 @@ public class TopicActivity  extends AppCompatActivity {
     sexTopicView sexTopic;
     ageTopicView ageTopic;
     colorTopicView colorTopic;
+    int index=0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -51,11 +52,39 @@ public class TopicActivity  extends AppCompatActivity {
         ageTopic=findViewById(R.id.ageTopic);
         colorTopic=findViewById(R.id.colorTopic);
         findViewById(R.id.next).setOnClickListener(v->{
-            sexTopic.startAnimation(mHiddenAction);
-            sexTopic.setVisibility(View.GONE);
-            colorTopic.startAnimation(mShowAction);
-            colorTopic.setVisibility(View.VISIBLE);
-            Toast.makeText(this, Arrays.toString(sexTopic.index)+Arrays.toString(ageTopic.index), Toast.LENGTH_SHORT).show();
+            switch (index){
+                case 0:{
+                    if(sexTopic.numNow<1){
+                        Toast.makeText(this, "至少选择一项", Toast.LENGTH_SHORT).show();
+                    }else {
+                        sexTopic.startAnimation(mHiddenAction);
+                        sexTopic.setVisibility(View.GONE);
+                        ageTopic.startAnimation(mShowAction);
+                        ageTopic.setVisibility(View.VISIBLE);
+                        index++;
+                    }
+                    break;
+                }
+                case 1:{
+                    if(ageTopic.numNow<1){
+                        Toast.makeText(this, "至少选择一项", Toast.LENGTH_SHORT).show();
+                    }else {
+                        ageTopic.startAnimation(mHiddenAction);
+                        ageTopic.setVisibility(View.GONE);
+                        colorTopic.startAnimation(mShowAction);
+                        colorTopic.setVisibility(View.VISIBLE);
+                        index++;
+                    }
+                    break;
+                }
+                case 2:{
+                    System.out.println(0);
+                    break;
+                }
+                default:{
+                    break;
+                }
+            }
         });
     }
 }
