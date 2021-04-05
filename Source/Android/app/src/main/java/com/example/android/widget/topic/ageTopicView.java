@@ -6,7 +6,6 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
-
 import androidx.annotation.Nullable;
 import com.example.android.R;
 
@@ -30,6 +29,9 @@ public class ageTopicView extends LinearLayout {
         init();
     }
 
+    /*
+    初始化
+     */
     private void init(){
         inflate = inflate(getContext(), R.layout.topic_age_view, this);
         //控件绑定

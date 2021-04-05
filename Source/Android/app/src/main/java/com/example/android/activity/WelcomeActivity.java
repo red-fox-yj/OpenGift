@@ -34,7 +34,7 @@ public class WelcomeActivity  extends AppCompatActivity {
         textView= findViewById(R.id.textView);
         enter = findViewById(R.id.enter);
         enter.setOnClickListener(v -> {
-            Intent newIntent = new Intent(WelcomeActivity.this, TopicActivity.class);
+            Intent newIntent = new Intent(WelcomeActivity.this, MainActivity.class);
             startActivity(newIntent);
         });
     }
@@ -67,7 +67,7 @@ public class WelcomeActivity  extends AppCompatActivity {
                 while(i<100){
                     i++;
                     try {
-                        Thread.sleep(50);
+                        Thread.sleep(15);
                     } catch (InterruptedException e) {
                         e.printStackTrace();
                     }
@@ -80,7 +80,6 @@ public class WelcomeActivity  extends AppCompatActivity {
                     enter.setVisibility(View.VISIBLE);
                     bar.startAnimation(mHiddenAction);
                     bar.setVisibility(View.INVISIBLE);
-                    textView.startAnimation(mHiddenAction);
                     textView.setVisibility(View.INVISIBLE);
                 });
             }

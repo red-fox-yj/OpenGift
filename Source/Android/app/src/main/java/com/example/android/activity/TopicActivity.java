@@ -24,6 +24,7 @@ public class TopicActivity  extends AppCompatActivity {
         initAnimation();
         init();
     }
+
     /**
      * 初始化动画
      */
