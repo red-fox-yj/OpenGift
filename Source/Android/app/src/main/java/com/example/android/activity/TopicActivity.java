@@ -4,10 +4,13 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.TranslateAnimation;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.android.R;
 import com.example.android.widget.topic.*;
+
+import java.util.Arrays;
 
 /*
 答题活动
@@ -17,6 +20,7 @@ public class TopicActivity  extends AppCompatActivity {
     private TranslateAnimation mShowAction;
     sexTopicView sexTopic;
     ageTopicView ageTopic;
+    colorTopicView colorTopic;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -45,11 +49,13 @@ public class TopicActivity  extends AppCompatActivity {
     public void init(){
         sexTopic=findViewById(R.id.sexTopic);
         ageTopic=findViewById(R.id.ageTopic);
+        colorTopic=findViewById(R.id.colorTopic);
         findViewById(R.id.next).setOnClickListener(v->{
             sexTopic.startAnimation(mHiddenAction);
             sexTopic.setVisibility(View.GONE);
-            ageTopic.startAnimation(mShowAction);
-            ageTopic.setVisibility(View.VISIBLE);
+            colorTopic.startAnimation(mShowAction);
+            colorTopic.setVisibility(View.VISIBLE);
+            Toast.makeText(this, Arrays.toString(sexTopic.index)+Arrays.toString(ageTopic.index), Toast.LENGTH_SHORT).show();
         });
     }
 }

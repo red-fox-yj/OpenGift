@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="他（她）喜欢的颜色有"
+        android:textAlignment="center"
+        android:textSize="@dimen/_15sdp"
+        android:textStyle="bold" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="至少选择一项，至多选择三项"
+        android:textColor="@color/firebrick"
+        android:textAlignment="center"
+        android:textSize="@dimen/_10sdp"
+        android:textStyle="bold" />
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item1">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@color/red" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item1_is_chose"
+            app:srcCompat="@drawable/chosed_black"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item2">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@color/yellow" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item2_is_chose"
+            app:srcCompat="@drawable/chosed_black"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item3">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@color/green" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item3_is_chose"
+            app:srcCompat="@drawable/chosed_black"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item4">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_14sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@color/blue" />
+
+        <ImageView
+            android:id="@+id/item4_is_chose"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="0dp"
+            android:layout_marginBottom="0dp"
+            android:visibility="invisible"
+            app:srcCompat="@drawable/chosed_black" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item5">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@color/black" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item5_is_chose"
+            app:srcCompat="@drawable/chosed_white"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item6">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@color/white" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item6_is_chose"
+            app:srcCompat="@drawable/chosed_black"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item7">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@color/gray" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item7_is_chose"
+            app:srcCompat="@drawable/chosed_black"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item8">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@color/pink" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item8_is_chose"
+            app:srcCompat="@drawable/chosed_black"/>
+    </RelativeLayout>
+
+
+
+
+
+</LinearLayout>

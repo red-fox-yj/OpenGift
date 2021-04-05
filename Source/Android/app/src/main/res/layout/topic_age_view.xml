@@ -16,7 +16,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="最多选择一项"
+        android:text="至少选择一项，至多选择一项"
         android:textColor="@color/firebrick"
         android:textAlignment="center"
         android:textSize="@dimen/_10sdp"
@@ -32,7 +32,7 @@
             android:layout_height="match_parent"
             android:visibility="invisible"
             android:id="@+id/item1_is_chose"
-            app:srcCompat="@drawable/chosed"/>
+            app:srcCompat="@drawable/chosed_black"/>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -65,7 +65,7 @@
             android:layout_height="match_parent"
             android:visibility="invisible"
             android:id="@+id/item2_is_chose"
-            app:srcCompat="@drawable/chosed"/>
+            app:srcCompat="@drawable/chosed_black"/>
     </RelativeLayout>
 
     <RelativeLayout
@@ -87,7 +87,7 @@
             android:layout_height="match_parent"
             android:visibility="invisible"
             android:id="@+id/item3_is_chose"
-            app:srcCompat="@drawable/chosed"/>
+            app:srcCompat="@drawable/chosed_black"/>
     </RelativeLayout>
 
     <RelativeLayout
@@ -113,7 +113,7 @@
             android:layout_marginEnd="0dp"
             android:layout_marginBottom="0dp"
             android:visibility="invisible"
-            app:srcCompat="@drawable/chosed" />
+            app:srcCompat="@drawable/chosed_black" />
     </RelativeLayout>
 
     <RelativeLayout
@@ -135,7 +135,7 @@
             android:layout_height="match_parent"
             android:visibility="invisible"
             android:id="@+id/item5_is_chose"
-            app:srcCompat="@drawable/chosed"/>
+            app:srcCompat="@drawable/chosed_black"/>
     </RelativeLayout>
 
 
