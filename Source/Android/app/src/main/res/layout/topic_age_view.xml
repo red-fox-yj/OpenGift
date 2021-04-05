@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="他（她）的年龄是"
+        android:textAlignment="center"
+        android:textSize="@dimen/_20sdp"
+        android:textStyle="bold" />
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item1">
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item1_is_chose"
+            app:srcCompat="@drawable/qmui_icon_checkmark"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_20sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:id="@+id/eee"
+            android:background="@drawable/item_shape"
+            android:text="幼年"/>
+
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item2">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_20sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@drawable/item_shape"
+            android:text="少年"/>
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item2_is_chose"
+            app:srcCompat="@drawable/qmui_icon_checkmark"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item3">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_20sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@drawable/item_shape"
+            android:text="青年"/>
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item3_is_chose"
+            app:srcCompat="@drawable/qmui_icon_checkmark"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item4">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_20sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@drawable/item_shape"
+            android:text="中年"/>
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item4_is_chose"
+            app:srcCompat="@drawable/qmui_icon_checkmark"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item5">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_20sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@drawable/item_shape"
+            android:text="老年"/>
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item5_is_chose"
+            app:srcCompat="@drawable/qmui_icon_checkmark"/>
+    </RelativeLayout>
+
+
+
+</LinearLayout>
