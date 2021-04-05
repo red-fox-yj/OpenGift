@@ -27,6 +27,12 @@
             android:visibility="gone"
             android:id="@+id/colorTopic"/>
 
+        <com.example.android.widget.topic.hobbyTopicView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:id="@+id/hobbyTopic"/>
+
         <RelativeLayout
             android:id="@+id/relativeLayout"
             android:layout_width="match_parent"

@@ -21,6 +21,7 @@ public class TopicActivity  extends AppCompatActivity {
     sexTopicView sexTopic;
     ageTopicView ageTopic;
     colorTopicView colorTopic;
+    hobbyTopicView hobbyTopic;
     int index=0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +52,8 @@ public class TopicActivity  extends AppCompatActivity {
         sexTopic=findViewById(R.id.sexTopic);
         ageTopic=findViewById(R.id.ageTopic);
         colorTopic=findViewById(R.id.colorTopic);
+        hobbyTopic=findViewById(R.id.hobbyTopic);
+
         findViewById(R.id.next).setOnClickListener(v->{
             switch (index){
                 case 0:{
@@ -78,7 +81,15 @@ public class TopicActivity  extends AppCompatActivity {
                     break;
                 }
                 case 2:{
-                    System.out.println(0);
+                    if(colorTopic.numNow<1){
+                        Toast.makeText(this, "至少选择一项", Toast.LENGTH_SHORT).show();
+                    }else {
+                        colorTopic.startAnimation(mHiddenAction);
+                        colorTopic.setVisibility(View.GONE);
+                        hobbyTopic.startAnimation(mShowAction);
+                        hobbyTopic.setVisibility(View.VISIBLE);
+                        index++;
+                    }
                     break;
                 }
                 default:{
