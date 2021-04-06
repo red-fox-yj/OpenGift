@@ -1,7 +1,9 @@
 package com.example.android.activity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import java.util.ArrayList;
 import android.view.animation.Animation;
 import android.view.animation.TranslateAnimation;
 import android.widget.Toast;
@@ -29,6 +31,16 @@ public class TopicActivity  extends AppCompatActivity {
         setContentView(R.layout.activity_topic);
         initAnimation();
         init();
+    }
+
+    /*
+    整型数组合并
+     */
+    private int[] concat(int[] a, int[] b) {
+        int[] c= new int[a.length+b.length];
+        System.arraycopy(a, 0, c, 0, a.length);
+        System.arraycopy(b, 0, c, a.length, b.length);
+        return c;
     }
 
     /**
@@ -89,6 +101,18 @@ public class TopicActivity  extends AppCompatActivity {
                         hobbyTopic.startAnimation(mShowAction);
                         hobbyTopic.setVisibility(View.VISIBLE);
                         index++;
+                    }
+                    break;
+                }
+                case 3:{
+                    if(hobbyTopic.numNow<1){
+                        Toast.makeText(this, "至少选择一项", Toast.LENGTH_SHORT).show();
+                    }else {
+                        Intent newIntent = new Intent(TopicActivity.this, GiftListActivity.class);
+                        //传递模型输入单元
+                        newIntent.putExtra("model-B1",concat(sexTopic.index,concat(ageTopic.index,hobbyTopic.index)));
+                        newIntent.putExtra("model-B2",concat(sexTopic.index,concat(ageTopic.index,colorTopic.index)));
+                        startActivity(newIntent);
                     }
                     break;
                 }

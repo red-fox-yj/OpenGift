@@ -13,6 +13,8 @@
         </activity>
         <activity android:name=".activity.TopicActivity">
         </activity>
+        <activity android:name=".activity.GiftListActivity">
+        </activity>
 
         <activity android:name=".activity.WelcomeActivity" >
             <intent-filter>
