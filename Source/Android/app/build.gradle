@@ -30,6 +30,7 @@ android {
 
 dependencies {
     implementation 'com.qmuiteam:qmui:2.0.0-alpha10'
+    implementation files('libs/mysql-connector-java-5.1.37.jar')
     dependencies {
         implementation 'com.intuit.sdp:sdp-android:1.0.6'
     }

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ImageView
+        android:layout_width="@dimen/_120sdp"
+        android:layout_height="@dimen/_120sdp"
+        android:layout_gravity="center"
+        android:src="@drawable/ic_opengift"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="用户名:"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:id="@+id/et_user_id"
+            android:layout_width="@dimen/_200sdp"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_15sdp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="邮箱:"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:layout_width="@dimen/_200sdp"
+            android:layout_height="wrap_content"
+            android:id="@+id/et_user_email"
+            android:textSize="@dimen/_15sdp" />
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:text="发送验证码"
+            android:textSize="@dimen/_8sdp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="验证码:"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:layout_width="@dimen/_200sdp"
+            android:layout_height="wrap_content"
+            android:id="@+id/et_verification"
+            android:textSize="@dimen/_15sdp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="密码:"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:layout_width="@dimen/_200sdp"
+            android:layout_height="wrap_content"
+            android:id="@+id/et_user_password"
+            android:textSize="@dimen/_15sdp"
+            android:inputType="textPassword"/>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="no status"
+        android:id="@+id/status"
+        android:textStyle="bold"
+        android:textColor="@color/red"
+        android:textAlignment="center"/>
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="注册"
+        android:textSize="@dimen/_18sdp"
+        android:textStyle="bold"/>
+
+</LinearLayout>

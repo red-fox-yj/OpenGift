@@ -32,8 +32,9 @@
 
         <EditText
             android:layout_width="@dimen/_200sdp"
-            android:layout_height="match_parent"
-            android:id="@+id/et_user_name"/>
+            android:layout_height="wrap_content"
+            android:id="@+id/et_user_id"
+            />
     </LinearLayout>
 
     <TextView
@@ -54,8 +55,10 @@
 
         <EditText
             android:layout_width="@dimen/_200sdp"
-            android:layout_height="match_parent"
-            android:id="@+id/et_user_password"/>
+            android:layout_height="wrap_content"
+            android:id="@+id/et_user_password"
+            android:textSize="@dimen/_15sdp"
+            android:inputType="textPassword"/>
     </LinearLayout>
 
     <TextView
@@ -66,7 +69,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="no status"
-        android:id="@+id/status_user_page"
+        android:id="@+id/status"
         android:textStyle="bold"
         android:textColor="@color/red"
         android:textAlignment="center"/>

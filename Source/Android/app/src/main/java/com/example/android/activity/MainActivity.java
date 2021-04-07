@@ -14,6 +14,10 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.example.android.R;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
 public class MainActivity extends FragmentActivity implements View.OnClickListener {
 
     /**
@@ -196,7 +200,6 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                 }
                 break;
             case 3:
-            default:
                 // 当点击了用户tab时，改变控件的文字颜色
                 userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
                 userText.setTextColor(Color.WHITE);
@@ -232,7 +235,7 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
      */
     private boolean isLogin(){
         SharedPreferences sp = getSharedPreferences("open_gift", Context.MODE_PRIVATE);
-        String sp_user_name = sp.getString("user_name", null);
+        String sp_user_name = sp.getString("user_id", null);
         String sp_user_password = sp.getString("user_password", null);
         return sp_user_name != null && sp_user_password != null;
     }

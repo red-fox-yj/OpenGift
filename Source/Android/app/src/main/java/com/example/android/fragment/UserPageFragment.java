@@ -22,7 +22,7 @@ public class UserPageFragment extends Fragment {
         fragmentView=inflater.inflate(R.layout.fragment_user_page, container, false);
         initView();
         SharedPreferences sp = getActivity().getSharedPreferences("open_gift", Context.MODE_PRIVATE);
-        String sp_user_name = sp.getString("user_name", null);
+        String sp_user_name = sp.getString("user_id", null);
         user_name.setText(sp_user_name);
         fragmentView.findViewById(R.id.logout).setOnClickListener(v->{
             logout();
@@ -43,7 +43,7 @@ public class UserPageFragment extends Fragment {
     private void logout(){
         SharedPreferences sp = getActivity().getSharedPreferences("open_gift", Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = sp.edit();
-        editor.remove("user_name");
+        editor.remove("user_id");
         editor.remove("user_password");
         editor.apply();
         MainActivity activity =(MainActivity)getActivity();
