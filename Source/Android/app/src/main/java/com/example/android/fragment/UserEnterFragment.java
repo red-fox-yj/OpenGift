@@ -8,6 +8,9 @@ import android.os.Message;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.Animation;
+import android.view.animation.CycleInterpolator;
+import android.view.animation.TranslateAnimation;
 import android.widget.EditText;
 import android.widget.TextView;
 
@@ -51,7 +54,7 @@ public class UserEnterFragment extends Fragment {
             public void handleMessage(Message msg) {
                 switch (msg.what){
                     case 1:{
-                        //保存用户名密码到本地
+                        //保存有效的用户名密码到本地
                         SharedPreferences sp = getActivity().getSharedPreferences("open_gift", Context.MODE_PRIVATE);
                         SharedPreferences.Editor editor = sp.edit();
                         editor.putString("user_id", String.valueOf(et_user_id.getText()));
@@ -65,21 +68,25 @@ public class UserEnterFragment extends Fragment {
                     case 2:{
                         //用户名不存在
                         status.setText("用户名不存在");
+                        status.startAnimation(shakeAnimation(3));
                         break;
                     }
                     case 3:{
                         //数据库查询失败
                         status.setText("数据库查询失败");
+                        status.startAnimation(shakeAnimation(3));
                         break;
                     }
                     case 4:{
                         //数据库连接失败
                         status.setText("数据库连接失败");
+                        status.startAnimation(shakeAnimation(3));
                         break;
                     }
                     case 5:{
                         //密码错误
                         status.setText("密码错误");
+                        status.startAnimation(shakeAnimation(3));
                         break;
                     }
                 }
@@ -109,10 +116,12 @@ public class UserEnterFragment extends Fragment {
     private boolean checkEmpty(){
         if(String.valueOf(et_user_id.getText()).equals("")){
             status.setText("用户名不能为空");
+            status.startAnimation(shakeAnimation(3));
             return false;
         }
         if(String.valueOf(et_user_password.getText()).equals("")){
             status.setText("密码不能为空");
+            status.startAnimation(shakeAnimation(3));
             return false;
         }
         return true;
@@ -123,6 +132,16 @@ public class UserEnterFragment extends Fragment {
      */
     private boolean checkLegal(){
         return true;
+    }
+
+    /*
+    抖动动画
+     */
+    public Animation shakeAnimation(int CycleTimes) {
+        Animation translateAnimation = new TranslateAnimation(0, 10, 0, 10);
+        translateAnimation.setInterpolator(new CycleInterpolator(CycleTimes));
+        translateAnimation.setDuration(800);
+        return translateAnimation;
     }
 
     /*
