@@ -2,10 +2,8 @@ package com.example.android.activity;
 
 import android.os.Bundle;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.android.R;
-
 import java.util.Arrays;
 
 public class GiftListActivity extends AppCompatActivity {
