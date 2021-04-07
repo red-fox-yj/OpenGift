@@ -4,6 +4,9 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import com.example.android.fragment.*;
+
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -29,9 +32,14 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
     private InstructionFragment instructionFragment;
 
     /**
-     * 用于展示用户的Fragment
+     * 用于展示用户登录的Fragment
      */
-    private UserFragment userFragment;
+    private UserEnterFragment userEnterFragment;
+
+    /**
+     * 用于展示用户登录的Fragment
+     */
+    private UserPageFragment userPageFragment;
 
     /**
      * 礼物界面布局
@@ -107,8 +115,6 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
         historyLayout.setOnClickListener(this);
         instructionLayout.setOnClickListener(this);
         userLayout.setOnClickListener(this);
-
-
     }
 
     @Override
@@ -141,7 +147,7 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
      * @param index
      *            每个tab页对应的下标。0表示礼物，1表示历史，2表示说明，3表示用户。
      */
-    private void setTabSelection(int index) {
+    public void setTabSelection(int index) {
         // 每次选中之前先清除掉上次的选中状态
         clearSelection();
         // 开启一个Fragment事务
@@ -194,18 +200,41 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                 // 当点击了用户tab时，改变控件的文字颜色
                 userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
                 userText.setTextColor(Color.WHITE);
-                if (userFragment == null) {
-                    // 如果UserFragment为空，则创建一个并添加到界面上
-                    userFragment = new UserFragment();
-                    transaction.add(R.id.fragment, userFragment);
-                } else {
-                    // 如果UserFragment不为空，则直接将它显示出来
-                    transaction.show(userFragment);
+                if(!isLogin()){
+                    //用户已登录
+                    if (userEnterFragment == null) {
+                        // 如果UserFragment为空，则创建一个并添加到界面上
+                        userEnterFragment = new UserEnterFragment();
+                        transaction.add(R.id.fragment, userEnterFragment);
+                    } else {
+                        // 如果UserFragment不为空，则直接将它显示出来
+                        transaction.show(userEnterFragment);
+                    }
+                }else{
+                    //用户未登录
+                    if (userPageFragment == null) {
+                        // 如果UserFragment为空，则创建一个并添加到界面上
+                        userPageFragment = new UserPageFragment();
+                        transaction.add(R.id.fragment, userPageFragment);
+                    } else {
+                        // 如果UserFragment不为空，则直接将它显示出来
+                        transaction.show(userPageFragment);
+                    }
                 }
                 break;
         }
         transaction.commit();
         System.out.println(0);
+    }
+
+    /*
+    判断用户是否登录
+     */
+    private boolean isLogin(){
+        SharedPreferences sp = getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+        String sp_user_name = sp.getString("user_name", null);
+        String sp_user_password = sp.getString("user_password", null);
+        return sp_user_name != null && sp_user_password != null;
     }
 
     /**
@@ -238,8 +267,11 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
         if (instructionFragment != null) {
             transaction.hide(instructionFragment);
         }
-        if (userFragment != null) {
-            transaction.hide(userFragment);
+        if (userEnterFragment != null) {
+            transaction.hide(userEnterFragment);
+        }
+        if (userPageFragment != null) {
+            transaction.hide(userPageFragment                  );
         }
     }
 }
