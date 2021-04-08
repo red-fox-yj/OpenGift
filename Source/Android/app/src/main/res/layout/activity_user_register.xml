@@ -25,8 +25,8 @@
         <EditText
             android:id="@+id/et_user_id"
             android:layout_width="@dimen/_200sdp"
-            android:layout_height="match_parent"
-            android:textSize="@dimen/_15sdp" />
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/_20sdp" />
     </LinearLayout>
 
     <LinearLayout
@@ -45,12 +45,13 @@
             android:layout_width="@dimen/_200sdp"
             android:layout_height="wrap_content"
             android:id="@+id/et_user_email"
-            android:textSize="@dimen/_15sdp" />
+            android:textSize="@dimen/_20sdp" />
 
         <Button
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:text="发送验证码"
+            android:id="@+id/bt_send_verification"
             android:textSize="@dimen/_8sdp"/>
     </LinearLayout>
 
@@ -70,7 +71,7 @@
             android:layout_width="@dimen/_200sdp"
             android:layout_height="wrap_content"
             android:id="@+id/et_verification"
-            android:textSize="@dimen/_15sdp" />
+            android:textSize="@dimen/_20sdp" />
 
     </LinearLayout>
 
@@ -108,6 +109,7 @@
         android:layout_height="wrap_content"
         android:text="注册"
         android:textSize="@dimen/_18sdp"
+        android:id="@+id/bt_register"
         android:textStyle="bold"/>
 
 </LinearLayout>

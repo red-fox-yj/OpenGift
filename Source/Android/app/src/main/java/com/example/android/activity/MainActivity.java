@@ -41,9 +41,14 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
     private UserEnterFragment userEnterFragment;
 
     /**
-     * 用于展示用户登录的Fragment
+     * 用于展示用户页面的Fragment
      */
     private UserPageFragment userPageFragment;
+
+    /**
+     * 用于展示用户注册的Fragment
+     */
+    private UserRegisterFragment userRegisterFragment;
 
     /**
      * 礼物界面布局
@@ -225,6 +230,17 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                     }
                 }
                 break;
+            case 4:
+                //用户注册
+                if (userRegisterFragment == null) {
+                    // 如果userRegisterFragment为空，则创建一个并添加到界面上
+                    userRegisterFragment = new UserRegisterFragment();
+                    transaction.add(R.id.fragment, userRegisterFragment);
+                } else {
+                    // 如果userRegisterFragment不为空，则直接将它显示出来
+                    transaction.show(userRegisterFragment);
+                }
+                break;
         }
         transaction.commit();
         System.out.println(0);
@@ -274,7 +290,10 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
             transaction.hide(userEnterFragment);
         }
         if (userPageFragment != null) {
-            transaction.hide(userPageFragment                  );
+            transaction.hide(userPageFragment);
+        }
+        if (userRegisterFragment != null) {
+            transaction.hide(userRegisterFragment);
         }
     }
 }

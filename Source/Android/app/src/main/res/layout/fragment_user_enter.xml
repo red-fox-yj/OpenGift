@@ -90,6 +90,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="没有帐号？注册一个"
+        android:id="@+id/bt_register"
         android:textStyle="bold"
         android:textSize="@dimen/_14sdp"/>
 

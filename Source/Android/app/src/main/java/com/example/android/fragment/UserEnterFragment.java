@@ -49,6 +49,11 @@ public class UserEnterFragment extends Fragment {
         fragmentView.findViewById(R.id.login).setOnClickListener(v->{
             login();
         });
+        fragmentView.findViewById(R.id.bt_register).setOnClickListener(v->{
+            //跳转到注册片段
+            MainActivity activity = (MainActivity) getActivity();
+            activity.setTabSelection(4);
+        });
         mHandler=new Handler(){
             @Override
             public void handleMessage(Message msg) {
