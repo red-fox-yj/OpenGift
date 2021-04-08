@@ -159,6 +159,12 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
     public void setTabSelection(int index) {
         // 每次选中之前先清除掉上次的选中状态
         clearSelection();
+        // 开启一个Fragment事务来清除注册片段
+        FragmentTransaction removeTransaction = fragmentManager.beginTransaction();
+        if (userRegisterFragment != null) {
+            removeTransaction.remove(userRegisterFragment);
+        }
+        removeTransaction.commit();
         // 开启一个Fragment事务
         FragmentTransaction transaction = fragmentManager.beginTransaction();
         // 先隐藏掉所有的Fragment，以防止有多个Fragment显示在界面上的情况
@@ -234,14 +240,8 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                 userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
                 userText.setTextColor(Color.WHITE);
                 //用户注册
-                if (userRegisterFragment == null) {
-                    // 如果userRegisterFragment为空，则创建一个并添加到界面上
-                    userRegisterFragment = new UserRegisterFragment();
-                    transaction.add(R.id.fragment, userRegisterFragment);
-                } else {
-                    // 如果userRegisterFragment不为空，则直接将它显示出来
-                    transaction.show(userRegisterFragment);
-                }
+                userRegisterFragment = new UserRegisterFragment();
+                transaction.add(R.id.fragment, userRegisterFragment);
                 break;
         }
         transaction.commit();
@@ -293,9 +293,6 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
         }
         if (userPageFragment != null) {
             transaction.hide(userPageFragment);
-        }
-        if (userRegisterFragment != null) {
-            transaction.hide(userRegisterFragment);
         }
     }
 }
