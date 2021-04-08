@@ -1,5 +1,7 @@
 package com.example.android.fragment;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
@@ -11,6 +13,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import androidx.fragment.app.Fragment;
 import com.example.android.R;
+import com.example.android.activity.MainActivity;
 import com.example.android.connect.JWebSocketClient;
 import com.google.gson.Gson;
 import java.net.URI;
@@ -21,6 +24,9 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.HashMap;
 import java.util.Map;
+import static com.example.android.utils.utils.isEmpty;
+import static com.example.android.utils.utils.saveToSp;
+import static com.example.android.utils.utils.setStatus;
 
 public class UserRegisterFragment extends Fragment {
     URI uri;
@@ -40,7 +46,7 @@ public class UserRegisterFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        fragmentView=inflater.inflate(R.layout.activity_user_register, container, false);
+        fragmentView=inflater.inflate(R.layout.fragment_user_register, container, false);
         initView();
         connectServer();
         return fragmentView;
@@ -65,7 +71,7 @@ public class UserRegisterFragment extends Fragment {
         });
         fragmentView.findViewById(R.id.bt_send_verification).setOnClickListener(v->{
             if(isEmpty(et_user_email)){
-                status.setText("邮箱不能为空");
+                setStatus(status,"邮箱不能为空");
             }else {
                 DBisrepeat("email",et_user_email.getText().toString());
             }
@@ -76,31 +82,31 @@ public class UserRegisterFragment extends Fragment {
             public void handleMessage(Message msg){
                 switch (msg.what){
                     case 1:{
-                        status.setText("用户名重复");
+                        setStatus(status,"用户名重复");
                         break;
                     }
                     case 2:{
-                        status.setText("邮箱重复");
+                        setStatus(status,"邮箱重复");
                         break;
                     }
                     case 3:{
-                        status.setText("用户注册中...");
+                        setStatus(status,"用户注册中...");
                         //进一步更新ui
                         send_register_request();
                         break;
                     }
                     case 4:{
-                        status.setText("验证码发送中...");
+                        setStatus(status,"验证码发送中...");
                         //进一步更新ui
                         send_validation_request();
                         break;
                     }
                     case 5:{
-                        status.setText("数据库查询失败");
+                        setStatus(status,"数据库查询失败");
                         break;
                     }
                     case 6:{
-                        status.setText("数据库连接失败");
+                        setStatus(status,"数据库连接失败");
                         break;
                     }
                 }
@@ -140,7 +146,7 @@ public class UserRegisterFragment extends Fragment {
                 Gson gson = new Gson();
                 Map<String, String> map = new HashMap<String, String>();
                 map = gson.fromJson(message, map.getClass());
-                status.setText(map.get("response"));
+                setStatus(status,map.get("response"));
                 Message msg = Message.obtain();
                 if (map.get("response").equals("注册成功")) {
                     new Thread(){
@@ -152,7 +158,10 @@ public class UserRegisterFragment extends Fragment {
                                 et_handler.sendMessage(msg);
                                 //延时两秒之后进行页面跳转
                                 Thread.sleep(2000);
-
+                                //保存有效的用户名密码到本地
+                                saveToSp(getActivity(),et_user_id.getText().toString(),et_user_password.getText().toString());
+                                MainActivity activity =(MainActivity)getActivity();
+                                activity.setTabSelection(3);
                             } catch (InterruptedException e) {
                                 e.printStackTrace();
                             }
@@ -174,9 +183,9 @@ public class UserRegisterFragment extends Fragment {
                 //建立服务器连接
                 try {
                     if(!client.connectBlocking()){
-                        status.setText("服务器连接失败");
+                        setStatus(status,"服务器连接失败");
                     }else {
-                        status.setText("服务器连接成功");
+                        setStatus(status,"服务器连接成功");
                     }
                 } catch (InterruptedException e) {
                     e.printStackTrace();
@@ -193,7 +202,7 @@ public class UserRegisterFragment extends Fragment {
                     e.printStackTrace();
                 }
                 if(client==null||!client.isOpen()){
-                    status.setText("服务器连接超时");
+                    setStatus(status,"服务器连接超时");
                     //杀死连接线程
                     connect_thread.interrupt();
                 }
@@ -226,9 +235,14 @@ public class UserRegisterFragment extends Fragment {
     public void send_validation_request(){
         System.out.println("邮箱验证");
         final Map<String,Object> map=new HashMap<>();
-        map.put("type","validation");
         //使按钮无效
         bt_handler.sendEmptyMessage(3);
+        map.put("type","verification");
+        map.put("email",et_user_email.getText().toString());
+        //map转string
+        Gson gson = new Gson();
+        String map_string = gson.toJson(map);
+        client.send(map_string);
         //开启子线程倒计时更新ui
         new Thread(){
             @Override
@@ -236,11 +250,6 @@ public class UserRegisterFragment extends Fragment {
                 while (num>0){
                     try {
                         Thread.sleep(1000);
-                        map.put("email",et_user_email.getText().toString());
-                        //map转string
-                        Gson gson = new Gson();
-                        String map_string = gson.toJson(map);
-                        client.send(map_string);
                     } catch (InterruptedException e) {
                         e.printStackTrace();
                     }
@@ -255,12 +264,6 @@ public class UserRegisterFragment extends Fragment {
         }.start();
     }
 
-    /**
-     * 判断输入框是否为空
-     */
-    public boolean isEmpty(EditText EditText_input){
-        return EditText_input.getText().toString().equals("");
-    }
 
     /**
      * 空检查
@@ -268,22 +271,22 @@ public class UserRegisterFragment extends Fragment {
     public boolean checkEmpty(){
         if (client != null && client.isOpen()) {//服务器连接成功
             if (isEmpty(et_user_id)) {
-                status.setText("用户名不能为空");
+                setStatus(status,"用户名不能为空");
                 return false;
             }else if (isEmpty(et_user_email)) {
-                status.setText("邮箱不能为空");
+                setStatus(status,"邮箱不能为空");
                 return false;
             }else if(isEmpty(et_verification)){
-                status.setText("验证码不能为空");
+                setStatus(status,"验证码不能为空");
                 return false;
             }else if(isEmpty(et_user_password)){
-                status.setText("密码不能为空");
+                setStatus(status,"密码不能为空");
                 return false;
             }else{
                 return true;
             }
         }else {
-            status.setText("服务器连接失败");
+            setStatus(status,"服务器连接失败");
             return false;
         }
     }
@@ -325,17 +328,16 @@ public class UserRegisterFragment extends Fragment {
                         ResultSet result = stmt.executeQuery(username_sql); //使用executeQury方法执行sql语句 返回ResultSet对象 即查询的结果
                         if(result.next()){
                             //用户名已存在
-                            if(list_name.equals("username")) {
+                            if(list_name.equals("id")) {
                                 msg.what = 1;
                             }//邮箱已经存在
                             else if(list_name.equals("email")){
                                 msg.what = 2;
                             }
-                            tv_handler.sendMessage(msg);
                         }
                         else {
                             //用户名或者邮箱未重复
-                            if(list_name.equals("username")) {
+                            if(list_name.equals("id")) {
                                 //用户注册操作
                                 msg.what = 3;
                             }
@@ -343,8 +345,8 @@ public class UserRegisterFragment extends Fragment {
                                 //发送验证码操作
                                 msg.what = 4;
                             }
-                            tv_handler.sendMessage(msg);
                         }
+                        tv_handler.sendMessage(msg);
                         result.close();
                     } catch (SQLException e) {
                         System.out.println("数据库查询失败：" + e.toString());

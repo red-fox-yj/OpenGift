@@ -1,16 +1,11 @@
 package com.example.android.fragment;
 
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.Animation;
-import android.view.animation.CycleInterpolator;
-import android.view.animation.TranslateAnimation;
 import android.widget.EditText;
 import android.widget.TextView;
 
@@ -24,6 +19,9 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+
+import static com.example.android.utils.utils.saveToSp;
+import static com.example.android.utils.utils.setStatus;
 
 public class UserEnterFragment extends Fragment {
     View fragmentView;
@@ -60,11 +58,7 @@ public class UserEnterFragment extends Fragment {
                 switch (msg.what){
                     case 1:{
                         //保存有效的用户名密码到本地
-                        SharedPreferences sp = getActivity().getSharedPreferences("open_gift", Context.MODE_PRIVATE);
-                        SharedPreferences.Editor editor = sp.edit();
-                        editor.putString("user_id", String.valueOf(et_user_id.getText()));
-                        editor.putString("user_password", String.valueOf(et_user_password.getText()));
-                        editor.apply();
+                        saveToSp(getActivity(),et_user_id.getText().toString(),et_user_password.getText().toString());
                         //密码正确，跳转到用户界面
                         MainActivity activity = (MainActivity) getActivity();
                         activity.setTabSelection(3);
@@ -72,26 +66,22 @@ public class UserEnterFragment extends Fragment {
                     }
                     case 2:{
                         //用户名不存在
-                        status.setText("用户名不存在");
-                        status.startAnimation(shakeAnimation(3));
+                        setStatus(status,"用户名不存在");
                         break;
                     }
                     case 3:{
                         //数据库查询失败
-                        status.setText("数据库查询失败");
-                        status.startAnimation(shakeAnimation(3));
+                        setStatus(status,"数据库查询失败");
                         break;
                     }
                     case 4:{
                         //数据库连接失败
-                        status.setText("数据库连接失败");
-                        status.startAnimation(shakeAnimation(3));
+                        setStatus(status,"数据库连接失败");
                         break;
                     }
                     case 5:{
                         //密码错误
-                        status.setText("密码错误");
-                        status.startAnimation(shakeAnimation(3));
+                        setStatus(status,"密码错误");
                         break;
                     }
                 }
@@ -120,13 +110,11 @@ public class UserEnterFragment extends Fragment {
      */
     private boolean checkEmpty(){
         if(String.valueOf(et_user_id.getText()).equals("")){
-            status.setText("用户名不能为空");
-            status.startAnimation(shakeAnimation(3));
+            setStatus(status,"用户名不能为空");
             return false;
         }
         if(String.valueOf(et_user_password.getText()).equals("")){
-            status.setText("密码不能为空");
-            status.startAnimation(shakeAnimation(3));
+            setStatus(status,"密码不能为空");
             return false;
         }
         return true;
@@ -137,16 +125,6 @@ public class UserEnterFragment extends Fragment {
      */
     private boolean checkLegal(){
         return true;
-    }
-
-    /*
-    抖动动画
-     */
-    public Animation shakeAnimation(int CycleTimes) {
-        Animation translateAnimation = new TranslateAnimation(0, 10, 0, 10);
-        translateAnimation.setInterpolator(new CycleInterpolator(CycleTimes));
-        translateAnimation.setDuration(800);
-        return translateAnimation;
     }
 
     /*
