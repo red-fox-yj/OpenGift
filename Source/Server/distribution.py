@@ -16,7 +16,7 @@ def _distribute(response: str):
         # 验证邮箱
         validation, temp = _send_mail("1461852030@qq.com", response["email"])
         _save_redis(response["email"], validation)
-        result = {"type": "validation", "response": temp}
+        result = {"type": "verification", "response": temp}
     elif response["type"] == "register":
         # 注册账户
         result = {"type": "register", "response": _register(response)}
