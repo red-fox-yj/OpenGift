@@ -231,6 +231,8 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                 }
                 break;
             case 4:
+                userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
+                userText.setTextColor(Color.WHITE);
                 //用户注册
                 if (userRegisterFragment == null) {
                     // 如果userRegisterFragment为空，则创建一个并添加到界面上
