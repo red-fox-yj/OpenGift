@@ -13,7 +13,7 @@ public class hobbyTopicView extends LinearLayout {
     View inflate;
     public int numLimit=12;
     public int numNow=0;
-    public int[] index =new int []{0,0,0,0,0,0,0,0,0,0,0,0};
+    public double[] index =new double []{0,0,0,0,0,0,0,0,0,0,0,0};
     public hobbyTopicView(Context context) {
         super(context);
         init();

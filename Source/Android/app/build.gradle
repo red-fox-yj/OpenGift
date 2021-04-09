@@ -33,8 +33,7 @@ dependencies {
     implementation 'org.java-websocket:Java-WebSocket:1.4.0'
     implementation 'com.qmuiteam:qmui:2.0.0-alpha10'
     implementation files('libs/mysql-connector-java-5.1.37.jar')
-    implementation files('libs\\fastjson-1.2.76.jar')
-    implementation files('libs\\commons-math3-3.6.1.jar')
+    implementation files('libs/commons-math3-3.6.1.jar')
     dependencies {
         implementation 'com.intuit.sdp:sdp-android:1.0.6'
     }

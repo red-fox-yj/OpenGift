@@ -13,7 +13,7 @@ public class ageTopicView extends LinearLayout {
     View inflate;
     public int numLimit=1;
     public int numNow=0;
-    public int[] index =new int []{0,0,0,0,0};
+    public double[] index =new double []{0,0,0};
     public ageTopicView(Context context) {
         super(context);
         init();
@@ -81,40 +81,6 @@ public class ageTopicView extends LinearLayout {
                 if(numNow<numLimit){
                     item3_is_chose.setVisibility(VISIBLE);
                     index[2]=1;
-                    numNow++;
-                }
-            }
-        });
-        //控件绑定
-        RelativeLayout item4=findViewById(R.id.item4);
-        ImageView item4_is_chose=findViewById(R.id.item4_is_chose);
-        //设置监听
-        item4.setOnClickListener(v->{
-            if(item4_is_chose.getVisibility()==View.VISIBLE){
-                item4_is_chose.setVisibility(INVISIBLE);
-                index[3]=0;
-                numNow--;
-            }else{
-                if(numNow<numLimit){
-                    item4_is_chose.setVisibility(VISIBLE);
-                    index[3]=1;
-                    numNow++;
-                }
-            }
-        });
-        //控件绑定
-        RelativeLayout item5=findViewById(R.id.item5);
-        ImageView item5_is_chose=findViewById(R.id.item5_is_chose);
-        //设置监听
-        item5.setOnClickListener(v->{
-            if(item5_is_chose.getVisibility()==View.VISIBLE){
-                item5_is_chose.setVisibility(INVISIBLE);
-                index[4]=0;
-                numNow--;
-            }else{
-                if(numNow<numLimit){
-                    item5_is_chose.setVisibility(VISIBLE);
-                    index[4]=1;
                     numNow++;
                 }
             }

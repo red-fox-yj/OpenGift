@@ -13,7 +13,7 @@ public class colorTopicView extends LinearLayout {
     View inflate;
     public int numLimit=3;
     public int numNow=0;
-    public int[] index =new int []{0,0,0,0,0,0,0,0};
+    public double[] index =new double []{0,0,0,0,0,0,0,0};
     public colorTopicView(Context context) {
         super(context);
         init();

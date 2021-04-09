@@ -14,7 +14,7 @@ public class sexTopicView extends LinearLayout {
     View inflate;
     public int numLimit=1;
     public int numNow=0;
-    public int[] index =new int []{0,0};
+    public double[] index =new double []{0,0};
     public sexTopicView(Context context) {
         super(context);
         init();

@@ -34,10 +34,10 @@ public class TopicActivity  extends AppCompatActivity {
     }
 
     /*
-    整型数组合并
+    double数组合并
      */
-    private int[] concat(int[] a, int[] b) {
-        int[] c= new int[a.length+b.length];
+    private double[] concat(double[] a, double[] b) {
+        double[] c= new double[a.length+b.length];
         System.arraycopy(a, 0, c, 0, a.length);
         System.arraycopy(b, 0, c, a.length, b.length);
         return c;

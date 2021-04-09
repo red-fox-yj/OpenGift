@@ -54,5 +54,4 @@ public class utils {
         translateAnimation.setDuration(800);
         status.startAnimation(translateAnimation);
     }
-
 }
