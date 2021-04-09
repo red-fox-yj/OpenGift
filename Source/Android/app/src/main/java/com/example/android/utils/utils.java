@@ -3,11 +3,23 @@ package com.example.android.utils;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.AssetManager;
 import android.view.animation.Animation;
 import android.view.animation.CycleInterpolator;
 import android.view.animation.TranslateAnimation;
 import android.widget.EditText;
 import android.widget.TextView;
+
+import org.apache.commons.math3.linear.Array2DRowRealMatrix;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 
 /**
 静态方法库
@@ -32,7 +44,7 @@ public class utils {
         return EditText_input.getText().toString().equals("");
     }
 
-    /*
+    /**
     更新status值，加载动画
      */
     public static void setStatus(TextView status,String tip){
