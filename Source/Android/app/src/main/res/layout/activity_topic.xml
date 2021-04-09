@@ -38,11 +38,22 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_50sdp">
 
-            <Button
-                android:id="@+id/next"
+            <com.balysv.materialripple.MaterialRippleLayout
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_40sdp"
-                android:text="next" />
+                android:layout_height="wrap_content"
+                app:mrl_rippleColor="@color/white"
+                app:mrl_rippleOverlay="true">
+
+                <Button
+                    android:id="@+id/next"
+                    android:layout_width="match_parent"
+                    android:background="@drawable/my_button_shape"
+                    android:textColor="@color/white"
+                    android:layout_height="@dimen/_40sdp"
+                    android:text="next" />
+
+            </com.balysv.materialripple.MaterialRippleLayout>
+
         </RelativeLayout>
     </LinearLayout>
 </ScrollView>

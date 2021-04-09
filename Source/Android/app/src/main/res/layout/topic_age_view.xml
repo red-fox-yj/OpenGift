@@ -56,7 +56,7 @@
             android:gravity="center"
             android:textStyle="bold"
             android:background="@drawable/item_shape"
-            android:text="青年\n(18-20)"/>
+            android:text="青年\n(18-40)"/>
 
         <ImageView
             android:layout_width="match_parent"

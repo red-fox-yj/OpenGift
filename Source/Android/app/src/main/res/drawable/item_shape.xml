@@ -5,6 +5,6 @@
 
     <corners android:radius="@dimen/_10sdp"/>
 
-    <stroke android:width="@dimen/_2sdp" android:color="@color/teal_200"/>
+    <stroke android:width="@dimen/_2sdp" android:color="@color/purple_700"/>
 
 </shape>

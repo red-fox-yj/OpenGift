@@ -2,6 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical">
 
     <LinearLayout
@@ -38,7 +39,7 @@
             android:id="@+id/giftList1"
             android:textStyle="bold"
             android:textAlignment="center"
-            android:textColor="@color/red"
+            android:textColor="@color/purple_700"
             android:textSize="@dimen/_12sdp"/>
 
         <TextView
@@ -55,7 +56,7 @@
             android:id="@+id/giftList2"
             android:textStyle="bold"
             android:textAlignment="center"
-            android:textColor="@color/red"
+            android:textColor="@color/purple_700"
             android:textSize="@dimen/_12sdp"/>
 
         <TextView
@@ -72,7 +73,7 @@
             android:id="@+id/giftList3"
             android:textStyle="bold"
             android:textAlignment="center"
-            android:textColor="@color/red"
+            android:textColor="@color/purple_700"
             android:textSize="@dimen/_12sdp"/>
 
         <TextView
@@ -89,21 +90,45 @@
             android:id="@+id/giftList4"
             android:textStyle="bold"
             android:textAlignment="center"
-            android:textColor="@color/teal_200"
+            android:textColor="@color/purple_700"
             android:text="手机\n鲜花\n女装"
             android:textSize="@dimen/_25sdp"/>
 
-        <Button
+        <com.balysv.materialripple.MaterialRippleLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="好的，我要逛逛淘宝"
-            android:textStyle="bold"/>
+            app:mrl_rippleColor="@color/white"
+            app:mrl_rippleOverlay="true">
 
-        <Button
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="好的，我要逛逛淘宝"
+                android:background="@drawable/my_button_shape"
+                android:textColor="@color/white"
+                android:textStyle="bold"/>
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+        <com.balysv.materialripple.MaterialRippleLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="不了，我再想想"
-            android:textStyle="bold"/>
+            app:mrl_rippleColor="@color/white"
+            app:mrl_rippleOverlay="true">
+
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="不了，我再想想"
+                android:background="@drawable/my_button_shape"
+                android:textColor="@color/white"
+                android:textStyle="bold"/>
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+
 
     </LinearLayout>
 

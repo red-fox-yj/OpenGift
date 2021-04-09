@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical">
 
     <ImageView
@@ -47,12 +48,23 @@
             android:id="@+id/et_user_email"
             android:textSize="@dimen/_20sdp" />
 
-        <Button
+        <com.balysv.materialripple.MaterialRippleLayout
             android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:text="发送验证码"
-            android:id="@+id/bt_send_verification"
-            android:textSize="@dimen/_8sdp"/>
+            android:layout_height="wrap_content"
+            app:mrl_rippleColor="@color/white"
+            app:mrl_rippleOverlay="true">
+
+            <Button
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="发送验证码"
+                android:background="@drawable/my_button_shape"
+                android:textColor="@color/white"
+                android:id="@+id/bt_send_verification"
+                android:textSize="@dimen/_8sdp"/>
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
     </LinearLayout>
 
     <LinearLayout
@@ -104,12 +116,21 @@
         android:textColor="@color/red"
         android:textAlignment="center"/>
 
-    <Button
+    <com.balysv.materialripple.MaterialRippleLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="注册"
-        android:textSize="@dimen/_18sdp"
-        android:id="@+id/bt_register"
-        android:textStyle="bold"/>
+        app:mrl_rippleOverlay="true"
+        app:mrl_rippleColor="@color/white">
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="注册"
+            android:background="@drawable/my_button_shape"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_18sdp"
+            android:id="@+id/bt_register"
+            android:textStyle="bold"/>
+    </com.balysv.materialripple.MaterialRippleLayout>
+
 
 </LinearLayout>

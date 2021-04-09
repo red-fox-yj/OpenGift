@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical">
 
     <TextView
@@ -78,27 +79,57 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/_20sdp"/>
 
-    <Button
+    <com.balysv.materialripple.MaterialRippleLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="登录"
-        android:id="@+id/login"
-        android:textStyle="bold"
-        android:textSize="@dimen/_18sdp"/>
+        app:mrl_rippleColor="@color/white"
+        app:mrl_rippleOverlay="true">
 
-    <Button
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="登录"
+            android:background="@drawable/my_button_shape"
+            android:textColor="@color/white"
+            android:id="@+id/login"
+            android:textStyle="bold"
+            android:textSize="@dimen/_18sdp"/>
+
+    </com.balysv.materialripple.MaterialRippleLayout>
+
+
+    <com.balysv.materialripple.MaterialRippleLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="没有帐号？注册一个"
-        android:id="@+id/bt_register"
-        android:textStyle="bold"
-        android:textSize="@dimen/_14sdp"/>
+        app:mrl_rippleColor="@color/white"
+        app:mrl_rippleOverlay="true">
 
-    <Button
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="没有帐号？注册一个"
+            android:background="@drawable/my_button_shape"
+            android:textColor="@color/white"
+            android:id="@+id/bt_register"
+            android:textStyle="bold"
+            android:textSize="@dimen/_14sdp"/>
+
+    </com.balysv.materialripple.MaterialRippleLayout>
+
+    <com.balysv.materialripple.MaterialRippleLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="忘记密码"
-        android:textStyle="bold"
-        android:textSize="@dimen/_16sdp"/>
+        app:mrl_rippleColor="@color/white"
+        app:mrl_rippleOverlay="true">
 
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="忘记密码"
+            android:background="@drawable/my_button_shape"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:textSize="@dimen/_16sdp"/>
+
+    </com.balysv.materialripple.MaterialRippleLayout>
 </LinearLayout>

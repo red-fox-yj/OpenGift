@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical">
 
     <TextView
@@ -31,10 +32,22 @@
         android:textAlignment="center"
         android:textSize="@dimen/_20sdp"/>
 
-    <Button
+    <com.balysv.materialripple.MaterialRippleLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="登出"
-        android:id="@+id/logout"/>
+        app:mrl_rippleColor="@color/white"
+        app:mrl_rippleOverlay="true">
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="登出"
+            android:background="@drawable/my_button_shape"
+            android:textColor="@color/white"
+            android:id="@+id/logout"/>
+
+    </com.balysv.materialripple.MaterialRippleLayout>
+
+
 
 </LinearLayout>
