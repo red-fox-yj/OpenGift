@@ -50,7 +50,7 @@
                     android:background="@drawable/my_button_shape"
                     android:textColor="@color/white"
                     android:layout_height="@dimen/_40sdp"
-                    android:text="next" />
+                    android:text="继续" />
 
             </com.balysv.materialripple.MaterialRippleLayout>
 
