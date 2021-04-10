@@ -4,7 +4,7 @@ import sys
 current_dir = os.getcwd()  # obtain work dir
 sys.path.append(current_dir)  # add work dir to sys path
 
-from Source.Pc.constant import gift_list
+from constant import gift_list
 
 
 def print_intuitive(predict, real):

@@ -8,8 +8,9 @@ from pandas.plotting import radviz
 current_dir = os.getcwd()  # obtain work dir
 sys.path.append(current_dir)  # add work dir to sys path
 
-from Source.Pc.constant import gift_list
-from Source.Pc.utils.utils import print_intuitive
+from constant import gift_list
+from utils.utils import print_intuitive
+import json
 
 
 """
@@ -117,6 +118,11 @@ def predict(parameters, x_test, y_test):
     w2 = parameters["w2"]
     b2 = parameters["b2"]
 
+    print("模型参数如下:")
+    for item in parameters:
+        parameters[item] = parameters[item].tolist()
+    print(json.dumps(parameters))
+    # 计算
     z1 = np.dot(w1, x_test) + b1
     a1 = np.tanh(z1)
     z2 = np.dot(w2, a1) + b2
@@ -128,7 +134,6 @@ def predict(parameters, x_test, y_test):
 
     # 预测值结果存储
     output = np.empty(shape=(n_rows, n_cols), dtype=int)
-    print(a2)
 
     for i in range(n_rows):
         for j in range(n_cols):

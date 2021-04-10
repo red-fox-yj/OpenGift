@@ -1,13 +1,12 @@
 import pandas as pd
 import datetime
 from BPNN import nn_model, predict
+import json
 
 
 if __name__ == "__main__":
     # 读取数据
-    data_train = pd.read_csv(
-        "Source/Pc/samples/model-B/model-B1/B1-train-data.csv", header=None
-    )
+    data_train = pd.read_csv("samples/model-B/model-B1/B1-train-data.csv", header=None)
 
     X = data_train.iloc[:, 0:17].values.T  # 前十七列是特征，T表示转置
     Y = data_train.iloc[:, 17:].values.T  # 后面几列是标签
@@ -30,9 +29,7 @@ if __name__ == "__main__":
     )
 
     # 对训练得到的模型进行测试
-    data_test = pd.read_csv(
-        "Source/Pc/samples/model-B/modeL-B1/B1-test-data.csv", header=None
-    )
+    data_test = pd.read_csv("samples/model-B/modeL-B1/B1-test-data.csv", header=None)
     x_test = data_test.iloc[:, 0:17].values.T
     y_test = data_test.iloc[:, 17:].values.T
     y_test = y_test.astype("uint8")
