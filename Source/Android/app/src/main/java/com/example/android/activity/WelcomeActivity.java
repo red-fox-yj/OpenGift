@@ -9,12 +9,12 @@ import android.widget.TextView;
 import android.widget.ImageButton;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.android.R;
+import com.mikhaellopez.circularprogressbar.CircularProgressBar;
 
 public class WelcomeActivity  extends AppCompatActivity {
     private TranslateAnimation mHiddenAction;
     private TranslateAnimation mShowAction;
-    private ProgressBar bar;
-    private TextView textView;
+    private TextView welcome;
     private ImageButton enter;
 
     @Override
@@ -22,21 +22,22 @@ public class WelcomeActivity  extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_welcome);
         initView();
-        initAnimation();
-        initThread();
     }
 
     /**
      *  界面初始化
      */
     public void initView(){
-        bar = findViewById(R.id.progressBar);
-        textView= findViewById(R.id.textView);
+        CircularProgressBar circularProgressBar = findViewById(R.id.circle);
         enter = findViewById(R.id.enter);
+        welcome=findViewById(R.id.welcome);
         enter.setOnClickListener(v -> {
             Intent newIntent = new Intent(WelcomeActivity.this, MainActivity.class);
             startActivity(newIntent);
         });
+        circularProgressBar.setProgressWithAnimation(100f, (long) 3000);
+        initAnimation();
+        initThread();
     }
 
     /**
@@ -56,31 +57,27 @@ public class WelcomeActivity  extends AppCompatActivity {
         mHiddenAction.setDuration(700);
     }
 
-    /**
-     * 初始化滚动条加载线程
-     */
+//    /**
+//     * 初始化计时线程
+//     */
     public void initThread(){
         new Thread(){
             @Override
             public void run() {
                 int i=0;
-                while(i<100){
+                while(i<3){
                     i++;
                     try {
-                        Thread.sleep(15);
+                        Thread.sleep(1000);
                     } catch (InterruptedException e) {
                         e.printStackTrace();
                     }
-                    final int j=i;
-                    bar.setProgress(i);
-                    runOnUiThread(() -> textView.setText(j+"%"));
                 }
                 runOnUiThread(() -> {
                     enter.startAnimation(mShowAction);
                     enter.setVisibility(View.VISIBLE);
-                    bar.startAnimation(mHiddenAction);
-                    bar.setVisibility(View.INVISIBLE);
-                    textView.setVisibility(View.INVISIBLE);
+                    welcome.startAnimation(mShowAction);
+                    welcome.setVisibility(View.VISIBLE);
                 });
             }
         }.start();
