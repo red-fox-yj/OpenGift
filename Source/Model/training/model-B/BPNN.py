@@ -125,7 +125,9 @@ def predict(parameters, x_test, y_test):
     # 计算
     z1 = np.dot(w1, x_test) + b1
     a1 = np.tanh(z1)
+    # tanh激活函数
     z2 = np.dot(w2, a1) + b2
+    # sigmoid激活函数
     a2 = 1 / (1 + np.exp(-z2))
 
     # 结果的维度
@@ -133,24 +135,28 @@ def predict(parameters, x_test, y_test):
     n_cols = y_test.shape[1]
 
     # 预测值结果存储
-    output = np.empty(shape=(n_rows, n_cols), dtype=int)
+    output = np.empty(shape=(n_rows, n_cols), dtype=float)
 
     for i in range(n_rows):
         for j in range(n_cols):
-            if a2[i][j] > 0.5:
-                output[i][j] = 1
-            else:
-                output[i][j] = 0
+            # 将输出矩阵清0
+            output[i][j] = 0.0
+        # 将最大的前三项置1
+        sorted_nums = sorted(enumerate(list(a2.T[i])), key=lambda x: x[1])
+        idx = [i[0] for i in sorted_nums]
+        output[i][idx[-1]] = a2.T[i][idx[-1]]
+        output[i][idx[-2]] = a2.T[i][idx[-2]]
+        output[i][idx[-3]] = a2.T[i][idx[-3]]
 
     # 打印结果对比
     print("预测结果")
-    print(output.T)
+    print(output)
     print("真实结果")
-    print(y_test.T)
-    print_intuitive(output.T, y_test.T)
+    print(y_test)
+    print_intuitive(output, y_test)
     # 打印准确率
-    print("准确率:", accuracy_calculate(output.T, y_test.T))
-    return output.T
+    print("平均准确率:", accuracy_calculate(output, y_test))
+    return output
 
 
 def accuracy_calculate(predict, real):
@@ -159,13 +165,40 @@ def accuracy_calculate(predict, real):
     n_rows = predict.shape[0]
     n_cols = predict.shape[1]
     accuracy = 0.00
+    hit_num_0 = 0
+    hit_num_1 = 0
+    hit_num_2 = 0
+    hit_num_3 = 0
     for i in range(n_rows):
         count = 0
         for j in range(n_cols):
-            if predict[i][j] == real[i][j]:
-                count += 1
-        print(round(count / n_cols, 2))
-        accuracy += round(count / n_cols, 2)
+            if predict[i][j] != 0:
+                if real[i][j] == 1:
+                    count += 1
+        print(round(count / 3, 2))
+        if count == 0:
+            hit_num_0 += 1
+        elif count == 1:
+            hit_num_1 += 1
+        elif count == 2:
+            hit_num_2 += 1
+        elif count == 3:
+            hit_num_3 += 1
+        accuracy += round(count / 3, 2)
+    print(
+        "0命中："
+        + str(hit_num_0)
+        + "次\n"
+        + "1命中："
+        + str(hit_num_1)
+        + "次\n"
+        + "2命中："
+        + str(hit_num_2)
+        + "次\n"
+        + "3命中："
+        + str(hit_num_3)
+        + "次\n"
+    )
     return round(accuracy / n_rows, 2)
 
 

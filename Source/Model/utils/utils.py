@@ -13,11 +13,14 @@ def print_intuitive(predict, real):
     n_rows = predict.shape[0]
     n_cols = predict.shape[1]
     for i in range(n_rows):
-        temp_predict = []
-        temp_real = []
-        for j in range(len(gift_list)):
-            if predict[i][j] == 1:
-                temp_predict.append(gift_list[j])
+        temp_predict_dict = {}
+        temp_real_list = []
+        for j in range(n_cols):
+            if predict[i][j] != 0:
+                temp_predict_dict[gift_list[j]] = round(predict[i][j], 2)
             if real[i][j] == 1:
-                temp_real.append(gift_list[j])
-        print("|".join(temp_predict) + "<->" + "|".join(temp_real))
+                temp_real_list.append(gift_list[j])
+        temp_predict_dict = sorted(
+            temp_predict_dict.items(), key=lambda x: x[1], reverse=True
+        )
+        print("预测值：" + str(temp_predict_dict) + "<->真实值：" + "|".join(temp_real_list))

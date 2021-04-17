@@ -31,7 +31,7 @@ if __name__ == "__main__":
     # 对训练得到的模型进行测试
     data_test = pd.read_csv("samples/model-B/modeL-B1/B1-test-data.csv", header=None)
     x_test = data_test.iloc[:, 0:17].values.T
-    y_test = data_test.iloc[:, 17:].values.T
+    y_test = data_test.iloc[:, 17:].values
     y_test = y_test.astype("uint8")
 
     result = predict(parameters, x_test, y_test)
