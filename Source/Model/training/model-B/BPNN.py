@@ -47,7 +47,7 @@ def forward_propagation(X, parameters):
     z1 = np.dot(w1, X) + b1  # 这个地方需注意矩阵加法：虽然(w1*X)和b1的维度不同，但可以相加
     a1 = np.tanh(z1)  # 使用tanh作为第一层的激活函数
     z2 = np.dot(w2, a1) + b2
-    a2 = 1 / (1 + np.exp(-z2))  # 使用sigmoid作为第二层的激活函数
+    a2 = np.tanh(z2)  # 使用sigmoid作为第二层的激活函数
 
     # 通过字典存储参数
     cache = {"z1": z1, "a1": a1, "z2": z2, "a2": a2}
@@ -124,11 +124,11 @@ def predict(parameters, x_test, y_test):
     print(json.dumps(parameters))
     # 计算
     z1 = np.dot(w1, x_test) + b1
-    a1 = np.tanh(z1)
     # tanh激活函数
+    a1 = np.tanh(z1)
     z2 = np.dot(w2, a1) + b2
     # sigmoid激活函数
-    a2 = 1 / (1 + np.exp(-z2))
+    a2 = np.tanh(z2)
 
     # 结果的维度
     n_rows = y_test.shape[0]
@@ -157,6 +157,16 @@ def predict(parameters, x_test, y_test):
     # 打印准确率
     print("平均准确率:", accuracy_calculate(output, y_test))
     return output
+
+
+def Leaky_relu(x):
+    """Leaky_relu激活函数"""
+    return np.maximum(0.01 * x, x)
+
+
+def Relu(x):
+    """Relu激活函数"""
+    return np.maximum(0, x)
 
 
 def accuracy_calculate(predict, real):
@@ -230,7 +240,7 @@ def nn_model(X, Y, n_h, n_input, n_output, num_iterations=20000, print_cost=Fals
         # 2.前向传播
         a2, cache = forward_propagation(X, parameters)
         # 3.计算代价函数
-        cost = compute_cost(a2, Y, parameters)
+        # cost = compute_cost(a2, Y, parameters)
         # 4.反向传播
         grads = backward_propagation(parameters, cache, X, Y)
         # 5.更新参数
@@ -238,7 +248,7 @@ def nn_model(X, Y, n_h, n_input, n_output, num_iterations=20000, print_cost=Fals
 
         # 每10000次迭代，输出一次代价函数
         if print_cost and i % 10000 == 0:
-            print("迭代第%i次，代价函数为：%f" % (i, cost), "学习率：" + str(learning_rate))
+            print("迭代第%i次，代价函数为：%f" % (i, 0), "学习率：" + str(learning_rate))
             # 学习率梯度下降
             learning_rate = 0.8 * learning_rate
     return parameters

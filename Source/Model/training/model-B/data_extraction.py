@@ -9,8 +9,10 @@ sys.path.append(current_dir)  # add work dir to sys path
 from constant import (
     B1_label_list,
     B2_label_list,
+    B3_label_list,
     B1_num_input_neurons,
     B2_num_input_neurons,
+    B3_num_input_neurons,
     num_output_neurons,
 )
 
@@ -46,11 +48,17 @@ def B(
 
 
 def B_extract_csv(filepath: str, col_list: list, symbol: str):
-    """从CSV中提取数据到编号二维list"""
+    """从CSV中提取数据到：编号二维list"""
     csv_data = pd.read_csv(filepath, encoding="GB18030")  # 读取训练数据
     temp_1 = csv_data[col_list].values.tolist()
     temp_4 = []
-    label_list = B1_label_list if symbol == "1" else B2_label_list
+    label_list = []
+    if symbol == "1":
+        label_list = B1_label_list
+    elif symbol == "2":
+        label_list = B2_label_list
+    elif symbol == "3":
+        label_list = B3_label_list
     for item in temp_1:
         temp_2 = ("┋".join(item)).split("┋")
         temp_3 = []
@@ -62,9 +70,15 @@ def B_extract_csv(filepath: str, col_list: list, symbol: str):
 
 
 def B_generate_data(temp_4: list, symbol: str):
-    """从编号二维list中激活生成输入输出单元"""
+    """从编号二维list中激活生成：输入输出单元"""
     training_data = []
-    num_input_neurons = B1_num_input_neurons if symbol == "1" else B2_num_input_neurons
+    num_input_neurons = 0
+    if symbol == "1":
+        num_input_neurons = B1_num_input_neurons
+    elif symbol == "2":
+        num_input_neurons = B2_num_input_neurons
+    elif symbol == "3":
+        num_input_neurons = B3_num_input_neurons
     for k in range(len(temp_4)):
         training_data.append([0] * (num_input_neurons + num_output_neurons))
     for i in range(len(temp_4)):
@@ -88,5 +102,13 @@ B(
     "samples\model-B\礼物喜好度调查.csv",
     "2",
     ["您的性别", "您的年龄段", "您喜欢的颜色（至少选择一个，至多选择三个）", "您希望收到的礼物（可多选)"],
+    450,
+)
+
+# B3
+B(
+    "samples\model-B\礼物喜好度调查.csv",
+    "3",
+    ["您的性别", "您的年龄段", "您的爱好（可多选）", "您喜欢的颜色（至少选择一个，至多选择三个）", "您希望收到的礼物（可多选)"],
     450,
 )
