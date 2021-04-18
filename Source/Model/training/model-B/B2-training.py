@@ -16,7 +16,7 @@ if __name__ == "__main__":
     start_time = datetime.datetime.now()
     # 输入13个节点，隐层12个节点，输出16个节点，迭代100000次
     parameters = nn_model(
-        X, Y, n_h=12, n_input=13, n_output=16, num_iterations=100000, print_cost=True
+        X, Y, n_h=12, n_input=13, n_output=16, n_iterations=100000, print_cost=True
     )
     end_time = datetime.datetime.now()
     print(

@@ -55,7 +55,7 @@ def forward_propagation(X, parameters):
     return a2, cache
 
 
-# 3.计算代价函数
+# 计算代价函数
 def compute_cost(a2, Y, parameters):
     m = Y.shape[1]  # Y的列数即为总的样本数
 
@@ -141,22 +141,20 @@ def predict(parameters, x_test, y_test):
         for j in range(n_cols):
             # 将输出矩阵清0
             output[i][j] = 0.0
-        # 将最大的前三项置1
+        # 将最大的前两项
         sorted_nums = sorted(enumerate(list(a2.T[i])), key=lambda x: x[1])
         idx = [i[0] for i in sorted_nums]
         output[i][idx[-1]] = a2.T[i][idx[-1]]
         output[i][idx[-2]] = a2.T[i][idx[-2]]
-        output[i][idx[-3]] = a2.T[i][idx[-3]]
 
     # 打印结果对比
     print("预测结果")
     print(output)
     print("真实结果")
     print(y_test)
+    # 提高更为直观的输出
     print_intuitive(output, y_test)
-    # 打印准确率
-    print("平均准确率:", accuracy_calculate(output, y_test))
-    return output
+    return accuracy_calculate(output, y_test)
 
 
 def Leaky_relu(x):
@@ -178,23 +176,20 @@ def accuracy_calculate(predict, real):
     hit_num_0 = 0
     hit_num_1 = 0
     hit_num_2 = 0
-    hit_num_3 = 0
     for i in range(n_rows):
         count = 0
         for j in range(n_cols):
             if predict[i][j] != 0:
                 if real[i][j] == 1:
                     count += 1
-        print(round(count / 3, 2))
+        print(round(count / 2, 2))
         if count == 0:
             hit_num_0 += 1
         elif count == 1:
             hit_num_1 += 1
         elif count == 2:
             hit_num_2 += 1
-        elif count == 3:
-            hit_num_3 += 1
-        accuracy += round(count / 3, 2)
+        accuracy += round(count / 2, 2)
     print(
         "0命中："
         + str(hit_num_0)
@@ -204,16 +199,14 @@ def accuracy_calculate(predict, real):
         + "次\n"
         + "2命中："
         + str(hit_num_2)
-        + "次\n"
-        + "3命中："
-        + str(hit_num_3)
-        + "次\n"
+        + "次"
     )
-    return round(accuracy / n_rows, 2)
+    print("平均准确率:", round(accuracy / n_rows, 2))
+    return [hit_num_0, hit_num_1, hit_num_2, round(accuracy / n_rows, 2)]
 
 
 # 建立神经网络并进行训练
-def nn_model(X, Y, n_h, n_input, n_output, num_iterations=20000, print_cost=False):
+def nn_model(X, Y, n_h, n_input, n_output, n_iterations=20000, learning_rate=1):
     """建立神经网络并进行训练
     Args:
         X: The path of the file to wrap
@@ -222,7 +215,7 @@ def nn_model(X, Y, n_h, n_input, n_output, num_iterations=20000, print_cost=Fals
         n_input:
         n_output:
         num_iterations:
-        print_cost:
+        learning_rate
 
     Returns:
         函数模型参数矩阵
@@ -234,21 +227,18 @@ def nn_model(X, Y, n_h, n_input, n_output, num_iterations=20000, print_cost=Fals
 
     # 1.初始化参数
     parameters = initialize_parameters(n_x, n_h, n_y)
-    learning_rate = 0.1
     # 梯度下降循环
-    for i in range(0, num_iterations):
+    for i in range(0, n_iterations):
         # 2.前向传播
         a2, cache = forward_propagation(X, parameters)
-        # 3.计算代价函数
-        # cost = compute_cost(a2, Y, parameters)
-        # 4.反向传播
+        # 3.反向传播
         grads = backward_propagation(parameters, cache, X, Y)
-        # 5.更新参数
+        # 4.更新参数
         parameters = update_parameters(parameters, grads, learning_rate)
 
         # 每10000次迭代，输出一次代价函数
-        if print_cost and i % 10000 == 0:
-            print("迭代第%i次，代价函数为：%f" % (i, 0), "学习率：" + str(learning_rate))
+        if i % 10000 == 0:
+            print("迭代第" + str(i) + "次，学习率：" + str(learning_rate))
             # 学习率梯度下降
             learning_rate = 0.8 * learning_rate
     return parameters

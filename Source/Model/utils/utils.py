@@ -5,6 +5,7 @@ current_dir = os.getcwd()  # obtain work dir
 sys.path.append(current_dir)  # add work dir to sys path
 
 from constant import gift_list
+import csv
 
 
 def print_intuitive(predict, real):
@@ -24,3 +25,10 @@ def print_intuitive(predict, real):
             temp_predict_dict.items(), key=lambda x: x[1], reverse=True
         )
         print("预测值：" + str(temp_predict_dict) + "<->真实值：" + "|".join(temp_real_list))
+
+
+def write_csv(aRow: list, filepath: str):
+    """追加行"""
+    with open(filepath, "a+", newline="\n") as f:
+        csv_write = csv.writer(f)
+        csv_write.writerow(aRow)

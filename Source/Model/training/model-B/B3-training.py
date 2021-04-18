@@ -1,7 +1,8 @@
 import pandas as pd
 import datetime
-from BPNN import nn_model, predict
 
+from BPNN import nn_model, predict
+from utils.utils import write_csv
 
 if __name__ == "__main__":
     # 读取数据
@@ -14,14 +15,26 @@ if __name__ == "__main__":
 
     # 开始训练
     start_time = datetime.datetime.now()
-    # 输入25个节点，隐层20个节点，输出16个节点，迭代100000次
+    # 初始化参数
+    num_hide_layer = 1
+    num_hide = 20
+    num_input = 25
+    num_output = 16
+    num_iterations = 160000
+    mlearning_rate = 1
+    # 开始训练
     parameters = nn_model(
-        X, Y, n_h=20, n_input=25, n_output=16, num_iterations=100000, print_cost=True
+        X,
+        Y,
+        n_h=num_hide,
+        n_input=num_input,
+        n_output=num_output,
+        n_iterations=num_iterations,
+        learning_rate=mlearning_rate,
     )
     end_time = datetime.datetime.now()
-    print(
-        "用时："
-        + str((end_time - start_time).seconds)
+    time = (
+        str((end_time - start_time).seconds)
         + "s"
         + str(round((end_time - start_time).microseconds / 1000))
         + "ms"
@@ -32,5 +45,15 @@ if __name__ == "__main__":
     x_test = data_test.iloc[:, 0:25].values.T
     y_test = data_test.iloc[:, 25:].values
     y_test = y_test.astype("uint8")
-
     result = predict(parameters, x_test, y_test)
+    addRow = [
+        num_hide_layer,
+        num_input,
+        num_hide,
+        num_output,
+        num_iterations,
+        mlearning_rate,
+        "y=0.8*x",
+        time,
+    ]
+    write_csv(addRow + result, "models/BP参数调整记录.csv")
