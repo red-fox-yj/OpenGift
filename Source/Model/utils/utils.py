@@ -6,6 +6,8 @@ sys.path.append(current_dir)  # add work dir to sys path
 
 from constant import gift_list
 import csv
+import json
+import time
 
 
 def print_intuitive(predict, real):
@@ -32,3 +34,10 @@ def write_csv(aRow: list, filepath: str):
     with open(filepath, "a+", newline="\n") as f:
         csv_write = csv.writer(f)
         csv_write.writerow(aRow)
+
+
+def save_model_B(data):
+    """Writing JSON data"""
+    now = time.strftime("%Y%m%d%H%M%S", time.localtime())
+    with open("models/model-B/" + now + ".json", "w") as f:
+        json.dump(data, f)

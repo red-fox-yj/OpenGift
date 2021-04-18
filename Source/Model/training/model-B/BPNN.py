@@ -9,7 +9,7 @@ current_dir = os.getcwd()  # obtain work dir
 sys.path.append(current_dir)  # add work dir to sys path
 
 from constant import gift_list
-from utils.utils import print_intuitive
+from utils.utils import print_intuitive, save_model_B
 import json
 
 
@@ -119,9 +119,11 @@ def predict(parameters, x_test, y_test):
     b2 = parameters["b2"]
 
     print("模型参数如下:")
+    # 矩阵转二维列表便于输出保存
     for item in parameters:
         parameters[item] = parameters[item].tolist()
     print(json.dumps(parameters))
+    save_model_B(parameters)
     # 计算
     z1 = np.dot(w1, x_test) + b1
     # tanh激活函数
