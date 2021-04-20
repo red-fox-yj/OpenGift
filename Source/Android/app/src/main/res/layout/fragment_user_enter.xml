@@ -126,6 +126,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="忘记密码"
+            android:id="@+id/bt_forget_password"
             android:background="@drawable/my_button_shape"
             android:textColor="@color/white"
             android:textStyle="bold"

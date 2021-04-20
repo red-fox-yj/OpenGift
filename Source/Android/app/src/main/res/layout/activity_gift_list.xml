@@ -120,6 +120,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="不了，我再想想"
+                android:id="@+id/no"
                 android:background="@drawable/my_button_shape"
                 android:textColor="@color/white"
                 android:textStyle="bold"/>

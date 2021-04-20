@@ -113,6 +113,7 @@ public class TopicActivity  extends AppCompatActivity {
                         newIntent.putExtra("model-B1",concat(sexTopic.index,concat(ageTopic.index,hobbyTopic.index)));
                         newIntent.putExtra("model-B2",concat(sexTopic.index,concat(ageTopic.index,colorTopic.index)));
                         startActivity(newIntent);
+                        finish();//将最上面的Activity移出栈，避免可以返回此页面
                     }
                     break;
                 }

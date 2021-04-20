@@ -58,7 +58,7 @@ public class UserRegisterFragment extends Fragment {
     初始化
      */
     private void initView(){
-        uri= URI.create("ws://10.135.27.68:8001/wss");
+        uri= URI.create("ws://10.128.3.143:8001/wss");
         et_user_id=fragmentView.findViewById(R.id.et_user_id);
         et_user_password=fragmentView.findViewById(R.id.et_user_password);
         et_user_email=fragmentView.findViewById(R.id.et_user_email);
@@ -72,10 +72,14 @@ public class UserRegisterFragment extends Fragment {
             }
         });
         fragmentView.findViewById(R.id.bt_send_verification).setOnClickListener(v->{
-            if(isEmpty(et_user_email)){
-                setStatus(status,"邮箱不能为空");
-            }else {
-                DBisrepeat("email",et_user_email.getText().toString());
+            if (client != null && client.isOpen()) {
+                if(isEmpty(et_user_email)){
+                    setStatus(status,"邮箱不能为空");
+                }else {
+                    DBisrepeat("email",et_user_email.getText().toString());
+                }
+            }else{
+                setStatus(status,"服务器连接失败");
             }
         });
         //更新状态信息的Handler
@@ -294,7 +298,7 @@ public class UserRegisterFragment extends Fragment {
     }
 
     /**
-     * 连接数据库判断注册信息是否重复
+     * 连接数据库判断邮箱是否存在
      */
     public void DBisrepeat(final String list_name, final String value) {
         //开启子线程连接数据库

@@ -52,6 +52,12 @@ public class UserEnterFragment extends Fragment {
             MainActivity activity = (MainActivity) getActivity();
             activity.setTabSelection(4);
         });
+        fragmentView.findViewById(R.id.bt_forget_password).setOnClickListener(v->{
+            //跳转到修改密码片段
+            //跳转到注册片段
+            MainActivity activity = (MainActivity) getActivity();
+            activity.setTabSelection(5);
+        });
         mHandler=new Handler(){
             @Override
             public void handleMessage(Message msg) {

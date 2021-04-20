@@ -1,9 +1,12 @@
 package com.example.android.activity;
 
+import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
+import android.view.KeyEvent;
+import android.widget.Button;
 import android.widget.TextClock;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -31,6 +34,7 @@ public class GiftListActivity extends AppCompatActivity {
     TextView giftList4;
     TextView headLine;
     Handler tv_handler;
+    Button no;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,6 +73,12 @@ public class GiftListActivity extends AppCompatActivity {
         giftList3=findViewById(R.id.giftList3);
         giftList4=findViewById(R.id.giftList4);
         headLine=findViewById(R.id.headLine);
+        no=findViewById(R.id.no);
+        no.setOnClickListener(v->{
+            //返回主页面
+            finish();
+        });
+
         //设置字体
         //汉仪尚巍手书
         headLine.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/HYShangWeiShouShuW.ttf"));
@@ -206,4 +216,12 @@ public class GiftListActivity extends AppCompatActivity {
             }
         }.start();
     }
+//    @Override
+//    public boolean onKeyDown(int keyCode, KeyEvent event) {
+//        if (keyCode == KeyEvent.KEYCODE_BACK) {
+//            //重定向返回键
+//            startActivity(new Intent(GiftListActivity.this,MainActivity.class));
+//        }
+//        return false;//其他事件正常
+//    }
 }
