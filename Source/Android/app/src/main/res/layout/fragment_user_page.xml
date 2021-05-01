@@ -19,9 +19,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Welcome!"
+        android:textColor="@color/purple_700"
         android:textStyle="bold"
         android:textAlignment="center"
-        android:textSize="@dimen/_20sdp"/>
+        android:textSize="@dimen/_25sdp"/>
 
     <TextView
         android:layout_width="match_parent"
@@ -31,6 +32,31 @@
         android:textStyle="bold"
         android:textAlignment="center"
         android:textSize="@dimen/_20sdp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/tv_email"
+        android:text="XiaoGao@whu.edu.cn"
+        android:textStyle="bold"
+        android:textAlignment="center"
+        android:textSize="@dimen/_20sdp"/>
+
+    <com.balysv.materialripple.MaterialRippleLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:mrl_rippleColor="@color/white"
+        app:mrl_rippleOverlay="true">
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="修改用户名密码"
+            android:background="@drawable/my_button_shape"
+            android:textColor="@color/white"
+            android:id="@+id/bt_modify"/>
+
+    </com.balysv.materialripple.MaterialRippleLayout>
 
     <com.balysv.materialripple.MaterialRippleLayout
         android:layout_width="match_parent"
@@ -47,6 +73,26 @@
             android:id="@+id/logout"/>
 
     </com.balysv.materialripple.MaterialRippleLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="礼物挑选记录"
+        android:textStyle="bold"
+        android:textAlignment="center"
+        android:textSize="@dimen/_20sdp"/>
+
+    <EditText
+        android:id="@+id/editTextTextPersonName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:textSize="@dimen/_13sdp"
+        android:clickable="false"
+        android:cursorVisible="false"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:text="2021-04-21-09-50：洗护、美妆、饰品\n2021-04-21-09-56：女装、美妆、饰品\n2021-04-24-08-50：男装、洗护、饰品\n" />
 
 
 

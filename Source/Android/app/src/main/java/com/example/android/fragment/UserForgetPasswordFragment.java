@@ -27,10 +27,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static com.example.android.utils.utils.isEmpty;
-import static com.example.android.utils.utils.saveToSp;
 import static com.example.android.utils.utils.setStatus;
 
-public class UserModifyPasswordFragment extends Fragment {
+public class UserForgetPasswordFragment extends Fragment {
     URI uri;
     View fragmentView;
     Handler tv_handler;
@@ -46,7 +45,7 @@ public class UserModifyPasswordFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        fragmentView=inflater.inflate(R.layout.fragment_user_modify_password, container, false);
+        fragmentView=inflater.inflate(R.layout.fragment_user_forget_password, container, false);
         initView();
         connectServer();
         return fragmentView;
@@ -56,14 +55,14 @@ public class UserModifyPasswordFragment extends Fragment {
     初始化
      */
     private void initView(){
-        uri= URI.create("ws://10.135.27.68:8001/wss");
+        uri= URI.create("ws://10.132.11.22:8001/wss");
         et_user_password=fragmentView.findViewById(R.id.et_user_password);
         et_user_email=fragmentView.findViewById(R.id.et_user_email);
         et_verification=fragmentView.findViewById(R.id.et_verification);
         status=fragmentView.findViewById(R.id.status);
         bt_send_verification=fragmentView.findViewById(R.id.bt_send_verification);
         num=60;
-        fragmentView.findViewById(R.id.bt_register).setOnClickListener(v->{
+        fragmentView.findViewById(R.id.bt_modify).setOnClickListener(v->{
             if(checkEmpty()){
                 send_modify_request();
             }

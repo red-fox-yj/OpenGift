@@ -1,10 +1,8 @@
 package com.example.android.fragment;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
-import android.view.ContextThemeWrapper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -54,11 +52,11 @@ public class UserRegisterFragment extends Fragment {
         return fragmentView;
     }
 
-    /*
+    /**
     初始化
      */
     private void initView(){
-        uri= URI.create("ws://10.128.3.143:8001/wss");
+        uri= URI.create("ws://10.132.11.22:8001/wss");
         et_user_id=fragmentView.findViewById(R.id.et_user_id);
         et_user_password=fragmentView.findViewById(R.id.et_user_password);
         et_user_email=fragmentView.findViewById(R.id.et_user_email);

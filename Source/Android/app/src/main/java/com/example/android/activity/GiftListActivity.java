@@ -1,16 +1,29 @@
 package com.example.android.activity;
 
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.TaskStackBuilder;
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.graphics.Typeface;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
 import android.view.KeyEvent;
 import android.widget.Button;
+import android.widget.RemoteViews;
 import android.widget.TextClock;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.NotificationCompat;
+
 import com.example.android.R;
 
 import org.apache.commons.math3.linear.Array2DRowRealMatrix;
@@ -30,11 +43,14 @@ public class GiftListActivity extends AppCompatActivity {
     HashMap<Integer, String> giftIndex;
     TextView giftList1;
     TextView giftList2;
-    TextView giftList3;
-    TextView giftList4;
+    TextView tv_gift1;
+    TextView tv_gift2;
+    TextView tv_gift3;
     TextView headLine;
     Handler tv_handler;
     Button no;
+    private NotificationManager nm;
+    public static int id = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,31 +86,38 @@ public class GiftListActivity extends AppCompatActivity {
         giftIndex.put(15, "盆栽");
         giftList1=findViewById(R.id.giftList1);
         giftList2=findViewById(R.id.giftList2);
-        giftList3=findViewById(R.id.giftList3);
-        giftList4=findViewById(R.id.giftList4);
+        tv_gift1=findViewById(R.id.tv_gift1);
+        tv_gift2=findViewById(R.id.tv_gift2);
+        tv_gift3=findViewById(R.id.tv_gift3);
         headLine=findViewById(R.id.headLine);
+        nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         no=findViewById(R.id.no);
         no.setOnClickListener(v->{
             //返回主页面
             finish();
+        });
+        findViewById(R.id.bt_to_gift1).setOnClickListener(v->{
+            //跳转到淘宝界面
+            totaoBao();
         });
 
         //设置字体
         //汉仪尚巍手书
         headLine.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/HYShangWeiShouShuW.ttf"));
         //汉仪铸字木头人字体
-        giftList4.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/HYZhuZiMuTouRenW.ttf"));
+        tv_gift1.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/HYZhuZiMuTouRenW.ttf"));
+        tv_gift2.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/HYZhuZiMuTouRenW.ttf"));
+        tv_gift3.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/HYZhuZiMuTouRenW.ttf"));
+
 
         tv_handler=new Handler(){
             @Override
             public void handleMessage(Message msg){
                 switch (msg.what){
                     case 1:{
-                        giftList1.setText(msg.obj.toString());
-                        break;
-                    }
-                    case 2:{
-                        giftList2.setText(msg.obj.toString());
+                        //giftList1.setText(msg.obj.toString());
+                        giftList1.setText("洗护，美妆");
+                        showNotification();
                         break;
                     }
                     default:{
@@ -103,7 +126,45 @@ public class GiftListActivity extends AppCompatActivity {
                 }
             }
         };
+    }
 
+    /**
+     * 显示通知栏
+     */
+    private void  showNotification(){
+        Intent intent = new Intent(this, MainActivity.class);
+        NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        //8.0 以后需要加上channelId 才能正常显示
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O){
+            String channelId = "default";
+            String channelName = "默认通知";
+            manager.createNotificationChannel(new NotificationChannel(channelId, channelName, NotificationManager.IMPORTANCE_HIGH));
+        }
+
+//        //设置TaskStackBuilder
+//        TaskStackBuilder stackBuilder = TaskStackBuilder.create(this);
+//        stackBuilder.addParentStack(MainActivity.class);
+//        stackBuilder.addNextIntent(intent);
+//
+//        PendingIntent pendingIntent1 = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT);
+
+        RemoteViews remoteViews=new RemoteViews(getPackageName(),R.layout.remoteview_notification);
+        remoteViews.setTextViewText(R.id.msg,"这是我");
+        remoteViews.setImageViewResource(R.id.icon,R.drawable.ic_opengift);
+        PendingIntent pendingIntent2=PendingIntent.getActivity(this,0,new Intent(this,TopicActivity.class),PendingIntent.FLAG_UPDATE_CURRENT);
+        remoteViews.setOnClickPendingIntent(R.id.open_activity2,pendingIntent2);
+
+        Notification notification = new NotificationCompat.Builder(this, "default")
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setContentTitle("标题")
+                .setContentText("这是内容，点击我可以跳转")
+                .setAutoCancel(true)
+                .setDefaults(Notification.DEFAULT_ALL)
+                .setWhen(System.currentTimeMillis())
+                .setContent(remoteViews)
+                .build();
+
+        manager.notify(0,notification);
     }
 
     /**
@@ -143,6 +204,39 @@ public class GiftListActivity extends AppCompatActivity {
         double sinhx = ex-ey;
         double coshx = ex+ey;
         return sinhx/coshx;
+    }
+
+    public boolean checkPackage(String packageName)
+    {
+        if (packageName == null || "".equals(packageName))
+            return false;
+        try
+        {
+            this.getPackageManager().getApplicationInfo(packageName, PackageManager
+                    .GET_UNINSTALLED_PACKAGES);
+            return true;
+        }
+        catch (PackageManager.NameNotFoundException e)
+        {
+            return false;
+        }
+    }
+
+    void totaoBao(){
+        if (!checkPackage("com.taobao.taobao")){
+            Toast.makeText(GiftListActivity.this,"请安装淘宝app！",Toast.LENGTH_LONG).show();
+            Intent intent=new Intent(GiftListActivity.this,WebTaobaoActivity.class);
+            intent.putExtra("url","https://item.taobao.com/item.htm?spm=a1z0d.6639537.1997196601.14.45d07484uw9hPZ&id=565080000925");
+            startActivity(intent);
+            return;
+        }
+        String tbPath="https://s.taobao.com/search?q=洗护&imgfile=&commend=all&ssid=s5-e&search_type=item&sourceId=tb.index&spm=a21bo.2017.201856-taobao-item.1&ie=utf8&initiative_id=tbindexz_20170306";
+        Intent intent = new Intent();
+        intent.setAction("Android.intent.action.VIEW");
+        Uri uri = Uri.parse(tbPath); // 商品地址
+        intent.setData(uri);//com.taobao.search.sf.MainSearchResultActivity
+        intent.setClassName("com.taobao.taobao", "com.taobao.search.sf.MainSearchResultActivity");
+        startActivity(intent);
     }
 
     /**

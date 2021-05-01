@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
+
+    <ImageView
+        android:layout_width="@dimen/_120sdp"
+        android:layout_height="@dimen/_120sdp"
+        android:layout_gravity="center"
+        android:src="@drawable/ic_opengift"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="新用户名:"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:id="@+id/et_user_id"
+            android:layout_width="@dimen/_200sdp"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/_20sdp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="邮箱:"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:layout_width="@dimen/_200sdp"
+            android:layout_height="wrap_content"
+            android:id="@+id/et_user_email"
+            android:textSize="@dimen/_20sdp" />
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:mrl_rippleColor="@color/white"
+            app:mrl_rippleOverlay="true">
+
+            <Button
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="发送验证码"
+                android:background="@drawable/my_button_shape"
+                android:textColor="@color/white"
+                android:id="@+id/bt_send_verification"
+                android:textSize="@dimen/_8sdp"/>
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="验证码:"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:layout_width="@dimen/_200sdp"
+            android:layout_height="wrap_content"
+            android:id="@+id/et_verification"
+            android:textSize="@dimen/_20sdp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="新密码:"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:layout_width="@dimen/_200sdp"
+            android:layout_height="wrap_content"
+            android:id="@+id/et_user_password"
+            android:textSize="@dimen/_15sdp"
+            android:inputType="textPassword"/>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="服务器连接成功"
+        android:id="@+id/status"
+        android:textStyle="bold"
+        android:textColor="@color/red"
+        android:textAlignment="center"/>
+
+    <com.balysv.materialripple.MaterialRippleLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:mrl_rippleOverlay="true"
+        app:mrl_rippleColor="@color/white">
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="修改"
+            android:background="@drawable/my_button_shape"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_18sdp"
+            android:id="@+id/bt_register"
+            android:textStyle="bold"/>
+    </com.balysv.materialripple.MaterialRippleLayout>
+
+
+</LinearLayout>

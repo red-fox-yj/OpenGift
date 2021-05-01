@@ -1,6 +1,158 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
-    android:layout_height="match_parent">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textColor="@color/purple_700"
+            android:textSize="25dp"
+            android:text="目录" />
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:cursorVisible="false"
+            android:ems="10"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:gravity="start|top"
+            android:inputType="textMultiLine"
+            android:text="———软件介绍\n———使用指南\n———关于作者\n———更新日志"
+            android:textColor="@color/purple_700"
+            android:textSize="25dp" />
+
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:text="" />
+
+        <ImageView
+            android:layout_width="@dimen/_120sdp"
+            android:layout_height="@dimen/_120sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_opengift"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/purple_700"
+            android:textStyle="bold"
+            android:textSize="25dp"
+            android:text="软件介绍" />
+
+
+        <EditText
+            android:id="@+id/editText8"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:gravity="start|top"
+            android:clickable="false"
+            android:cursorVisible="false"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:text="送礼是普遍存在的社会现象，它存在于人类社会的各个时期、各个地区。一件理想的礼品，对赠送者和接受者来说，都能表达出某种特殊的愿望，传递出某种特殊的信息。送礼不仅能拉近人与人之间的关系，而且能使双方在情感上更觉亲近， 根据不同人的爱好特点，赠予不同的礼物才能真正打动他人，最终让他人愿意接受自己的请求，办成事。然而，有时候，由于送礼者对礼物接收者的认知有限，或者送礼者自身因素的影响，导致礼物的挑选成为了一大难题。"
+            android:textSize="20dp"
+            android:inputType="textMultiLine" />
+
+        <TextView
+            android:id="@+id/textView5"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:text="" />
+
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/darkcyan"
+            android:textStyle="bold"
+            android:textSize="25dp"
+            android:text="使用指南(重要)" />
+
+
+        <EditText
+            android:id="@+id/editText12"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:clickable="false"
+            android:cursorVisible="false"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:text="（1）本应用需要用户手动打开安卓辅助功能。具体操作步骤为：设置->辅助功能->无障碍->(找到应用)Capture->打开。或者也可以点击应用首页右上角箭头直接跳转到设置界面进行设置。作者在开发时选择的测试机为华为nova 6(5G)，不同的手机可能存在差别，但基本步骤大致相同，打开了Capture辅助功能即可。\n\n（2）开启应用之后可以按home键返回桌面开启捕捉，亦可点击中间购物车按钮返回桌面，切记保持应用后台运行才可以正常进行捕捉。\n\n（3）本应用基于淘宝版本9.10.0开发，不同版本可能会发生捕获失败的问题，详情请看更新日志。\n\n（4）捕获记录存储在：SD卡根目录/DataDet/log.txt。"
+            android:textSize="20dp"
+            android:gravity="start|top"
+            android:inputType="textMultiLine" />
+
+        <TextView
+            android:id="@+id/textView6"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:text=""/>
+        <TextView
+            android:id="@+id/textView7"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/darkcyan"
+            android:textStyle="bold"
+            android:textSize="25dp"
+            android:text="关于我们" />
+
+        <EditText
+            android:id="@+id/editText10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:clickable="false"
+            android:cursorVisible="false"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:text="组织：武汉大学计算机学院线上调研大数据时代“算法杀熟”现象及对策研究实践队\n作者：Red-Fox-yj\n联系作者：red-fox-yj@outlook.com"
+            android:textSize="20dp"
+            android:gravity="start|top"
+            android:inputType="textMultiLine" />
+
+        <TextView
+            android:id="@+id/textView8"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:text=""/>
+        <TextView
+            android:id="@+id/textView9"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/darkcyan"
+            android:textStyle="bold"
+            android:textSize="25dp"
+            android:text="更新日志" />
+
+        <EditText
+            android:id="@+id/editText11"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:text="最后更新时间：2020/8/9\n版本：1.1.2\n更新说明：修复了发送数据重复的问题；新增辅助功能快捷按钮；优先适配淘宝版本9.10.0；由于商品原价捕获可信性比较低，已经暂时删除这一捕获项。"
+            android:textSize="20dp"
+            android:gravity="start|top"
+            android:clickable="false"
+            android:cursorVisible="false"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:inputType="textMultiLine" />
+
+
+
+    </LinearLayout>
+</ScrollView>

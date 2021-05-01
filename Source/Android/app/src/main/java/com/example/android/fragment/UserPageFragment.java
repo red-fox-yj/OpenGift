@@ -30,14 +30,18 @@ public class UserPageFragment extends Fragment {
         return fragmentView;
     }
 
-    /*
+    /**
     绑定控件
      */
     private void initView(){
         user_name=fragmentView.findViewById(R.id.user_name);
+        fragmentView.findViewById(R.id.bt_modify).setOnClickListener(v->{
+            MainActivity activity =(MainActivity)getActivity();
+            activity.setTabSelection(6);
+        });
     }
 
-    /*
+    /**
     登出
      */
     private void logout(){

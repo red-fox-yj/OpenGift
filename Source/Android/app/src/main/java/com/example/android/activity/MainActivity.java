@@ -24,7 +24,7 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
     /**
      * 用于展示历史的Fragment
      */
-    private HistoryFragment historyFragment;
+    private UpdateModelFragment updateModelFragment;
 
     /**
      * 用于展示说明的Fragment
@@ -47,9 +47,15 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
     private UserRegisterFragment userRegisterFragment;
 
     /**
-     * 用于展示用户修改密码的Fragment
+     * 用于展示用户忘记密码的Fragment
      */
-    private UserModifyPasswordFragment userModifyPasswordFragment;
+    private UserForgetPasswordFragment userForgetPasswordFragment;
+
+    /**
+     * 用于展示用户修改用户名密码的Fragment
+     */
+    private UserModifyFragment userModifyFragment;
+
 
     /**
      * 礼物界面布局
@@ -160,13 +166,16 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
     public void setTabSelection(int index) {
         // 每次选中之前先清除掉上次的选中状态
         clearSelection();
-        // 开启一个Fragment事务来清除注册和修改密码片段
+        // 开启一个Fragment事务来清除片段
         FragmentTransaction removeTransaction = fragmentManager.beginTransaction();
         if (userRegisterFragment != null) {
             removeTransaction.remove(userRegisterFragment);
         }
-        if (userModifyPasswordFragment != null) {
-            removeTransaction.remove(userModifyPasswordFragment);
+        if (userForgetPasswordFragment != null) {
+            removeTransaction.remove(userForgetPasswordFragment);
+        }
+        if (userModifyFragment != null) {
+            removeTransaction.remove(userModifyFragment);
         }
         removeTransaction.commit();
         // 开启一个Fragment事务
@@ -192,13 +201,13 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                 // 当点击了历史tab时，改变控件的文字颜色
                 historyLayout.setBackgroundColor(Color.parseColor("#afeeee"));
                 historyText.setTextColor(Color.WHITE);
-                if (historyFragment == null) {
+                if (updateModelFragment == null) {
                     // 如果HistoryFragment为空，则创建一个并添加到界面上
-                    historyFragment = new HistoryFragment();
-                    transaction.add(R.id.fragment, historyFragment);
+                    updateModelFragment = new UpdateModelFragment();
+                    transaction.add(R.id.fragment, updateModelFragment);
                 } else {
                     // 如果HistoryFragment不为空，则直接将它显示出来
-                    transaction.show(historyFragment);
+                    transaction.show(updateModelFragment);
                 }
                 break;
             case 2:
@@ -250,9 +259,16 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
             case 5:
                 userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
                 userText.setTextColor(Color.WHITE);
-                //用户注册
-                userModifyPasswordFragment = new UserModifyPasswordFragment();
-                transaction.add(R.id.fragment, userModifyPasswordFragment);
+                //用户忘记密码
+                userForgetPasswordFragment = new UserForgetPasswordFragment();
+                transaction.add(R.id.fragment, userForgetPasswordFragment);
+                break;
+            case 6:
+                userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
+                userText.setTextColor(Color.WHITE);
+                //用户修改用户名密码
+                userModifyFragment = new UserModifyFragment();
+                transaction.add(R.id.fragment, userModifyFragment);
                 break;
         }
         transaction.commit();
@@ -293,8 +309,8 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
         if (giftFragment != null) {
             transaction.hide(giftFragment);
         }
-        if (historyFragment != null) {
-            transaction.hide(historyFragment);
+        if (updateModelFragment != null) {
+            transaction.hide(updateModelFragment);
         }
         if (instructionFragment != null) {
             transaction.hide(instructionFragment);

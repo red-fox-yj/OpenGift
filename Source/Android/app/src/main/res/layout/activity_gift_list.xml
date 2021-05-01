@@ -17,13 +17,13 @@
             android:layout_gravity="center"/>
 
         <TextView
+            android:id="@+id/headLine"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="TA报告单"
-            android:textStyle="bold"
             android:textAlignment="center"
-            android:id="@+id/headLine"
-            android:textSize="@dimen/_35sdp"/>
+            android:textSize="@dimen/_35sdp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
@@ -31,7 +31,7 @@
             android:textAlignment="center"
             android:textStyle="bold"
             android:textSize="@dimen/_20sdp"
-            android:text="根据爱好，我猜TA喜欢："/>
+            android:text="我猜TA喜欢："/>
 
         <TextView
             android:layout_width="match_parent"
@@ -40,24 +40,8 @@
             android:textStyle="bold"
             android:textAlignment="center"
             android:textColor="@color/purple_700"
-            android:textSize="@dimen/_12sdp"/>
+            android:textSize="@dimen/_16sdp"/>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAlignment="center"
-            android:textStyle="bold"
-            android:textSize="@dimen/_20sdp"
-            android:text="根据性格，我猜TA喜欢："/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/giftList2"
-            android:textStyle="bold"
-            android:textAlignment="center"
-            android:textColor="@color/purple_700"
-            android:textSize="@dimen/_12sdp"/>
 
         <TextView
             android:layout_width="match_parent"
@@ -70,11 +54,12 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/giftList3"
+            android:id="@+id/giftList2"
             android:textStyle="bold"
+            android:text="饰品"
             android:textAlignment="center"
             android:textColor="@color/purple_700"
-            android:textSize="@dimen/_12sdp"/>
+            android:textSize="@dimen/_16sdp"/>
 
         <TextView
             android:layout_width="match_parent"
@@ -84,31 +69,104 @@
             android:textSize="@dimen/_20sdp"
             android:text="综上所述，推荐您送："/>
 
-        <TextView
-            android:layout_width="match_parent"
+        <LinearLayout
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:id="@+id/giftList4"
-            android:textStyle="bold"
-            android:textAlignment="center"
-            android:textColor="@color/purple_700"
-            android:text="手机\n鲜花\n女装"
-            android:textSize="@dimen/_25sdp"/>
+            android:layout_gravity="center">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:id="@+id/tv_gift1"
+                android:textStyle="bold"
+                android:textAlignment="center"
+                android:textColor="@color/purple_700"
+                android:textSize="@dimen/_25sdp"
+                android:layout_gravity="center"
+                android:text="洗护"/>
 
-        <com.balysv.materialripple.MaterialRippleLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:mrl_rippleColor="@color/white"
-            app:mrl_rippleOverlay="true">
-
-            <Button
-                android:layout_width="match_parent"
+            <com.balysv.materialripple.MaterialRippleLayout
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="好的，我要逛逛淘宝"
-                android:background="@drawable/my_button_shape"
-                android:textColor="@color/white"
-                android:textStyle="bold"/>
+                app:mrl_rippleColor="@color/white"
+                app:mrl_rippleOverlay="true">
 
-        </com.balysv.materialripple.MaterialRippleLayout>
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="淘宝看看"
+                    android:background="@drawable/my_button_shape"
+                    android:textColor="@color/white"
+                    android:id="@+id/bt_to_gift1"
+                    android:textStyle="bold"/>
+
+            </com.balysv.materialripple.MaterialRippleLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:id="@+id/tv_gift2"
+                android:textStyle="bold"
+                android:textAlignment="center"
+                android:textColor="@color/purple_700"
+                android:textSize="@dimen/_25sdp"
+                android:layout_gravity="center"
+                android:text="美妆"/>
+
+            <com.balysv.materialripple.MaterialRippleLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:mrl_rippleColor="@color/white"
+                app:mrl_rippleOverlay="true">
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="淘宝看看"
+                    android:background="@drawable/my_button_shape"
+                    android:textColor="@color/white"
+                    android:id="@+id/bt_to_gift2"
+                    android:textStyle="bold"/>
+
+            </com.balysv.materialripple.MaterialRippleLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:id="@+id/tv_gift3"
+                android:textStyle="bold"
+                android:textAlignment="center"
+                android:textColor="@color/purple_700"
+                android:textSize="@dimen/_25sdp"
+                android:layout_gravity="center"
+                android:text="饰品"/>
+
+            <com.balysv.materialripple.MaterialRippleLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:mrl_rippleColor="@color/white"
+                app:mrl_rippleOverlay="true">
+
+                <Button
+                    android:id="@+id/bt_to_gift3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/my_button_shape"
+                    android:text="淘宝看看"
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
+
+            </com.balysv.materialripple.MaterialRippleLayout>
+        </LinearLayout>
 
         <com.balysv.materialripple.MaterialRippleLayout
             android:layout_width="match_parent"
@@ -126,11 +184,6 @@
                 android:textStyle="bold"/>
 
         </com.balysv.materialripple.MaterialRippleLayout>
-
-
-
-
-
     </LinearLayout>
 
 </ScrollView>

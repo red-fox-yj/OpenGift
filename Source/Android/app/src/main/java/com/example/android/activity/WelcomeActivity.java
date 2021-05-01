@@ -34,8 +34,9 @@ public class WelcomeActivity  extends AppCompatActivity {
         enter.setOnClickListener(v -> {
             Intent newIntent = new Intent(WelcomeActivity.this, MainActivity.class);
             startActivity(newIntent);
+            finish();//将最上面的Activity移出栈，避免可以返回此页面
         });
-        circularProgressBar.setProgressWithAnimation(100f, (long) 3000);
+        circularProgressBar.setProgressWithAnimation(100f, (long) 2000);
         initAnimation();
         initThread();
     }
@@ -65,7 +66,7 @@ public class WelcomeActivity  extends AppCompatActivity {
             @Override
             public void run() {
                 int i=0;
-                while(i<3){
+                while(i<2){
                     i++;
                     try {
                         Thread.sleep(1000);
