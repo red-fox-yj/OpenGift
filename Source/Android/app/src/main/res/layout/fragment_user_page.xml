@@ -51,7 +51,7 @@
         <Button
             android:id="@+id/bt_modify"
             android:layout_width="match_parent"
-            android:layout_height="61dp"
+            android:layout_height="wrap_content"
             android:background="@drawable/my_button_shape"
             android:text="修改用户名密码"
             android:textColor="@color/white" />

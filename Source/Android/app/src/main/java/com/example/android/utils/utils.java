@@ -17,17 +17,8 @@ import com.example.android.activity.MainActivity;
  */
 public class utils {
 
-    /**
-    将有效的用户名、密码、邮箱保存到本地
-     */
-    public static void saveToSp(Activity activity,String id, String password,String email){
-        SharedPreferences sp = activity.getSharedPreferences("open_gift", Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = sp.edit();
-        editor.putString("id", id);
-        editor.putString("password", password);
-        editor.putString("email", email);
-        editor.apply();
-    }
+    public static String url="ws://10.135.1.183:8001/wss";
+
 
     /**
      * 判断输入框是否为空
@@ -52,8 +43,9 @@ public class utils {
     public static void logout(MainActivity activity){
         SharedPreferences sp = activity.getSharedPreferences("open_gift", Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = sp.edit();
-        editor.remove("user_id");
-        editor.remove("user_password");
+        editor.remove("id");
+        editor.remove("password");
+        editor.remove("email");
         editor.apply();
         activity.setTabSelection(3);
     }

@@ -28,6 +28,8 @@ import java.util.Objects;
 import static com.example.android.utils.utils.isEmpty;
 import static com.example.android.utils.utils.logout;
 import static com.example.android.utils.utils.setStatus;
+import static com.example.android.utils.utils.url;
+
 
 public class UserRegisterFragment extends Fragment {
     URI uri;
@@ -54,7 +56,7 @@ public class UserRegisterFragment extends Fragment {
     初始化
      */
     private void initView(){
-        uri= URI.create("ws://10.132.11.22:8001/wss");
+        uri= URI.create(url);
         et_id=fragmentView.findViewById(R.id.et_id);
         et_password=fragmentView.findViewById(R.id.et_password);
         et_email=fragmentView.findViewById(R.id.et_email);

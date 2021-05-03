@@ -53,8 +53,6 @@ public class UserPageFragment extends Fragment {
         String sp_id = sp.getString("id", null);
         tv_id.setText(sp_id);
         String sp_email = sp.getString("email", null);
-        tv_id.setText(sp_email);
+        tv_email.setText(sp_email);
     }
-
-
 }

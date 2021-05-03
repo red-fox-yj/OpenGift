@@ -34,7 +34,7 @@
         <EditText
             android:layout_width="@dimen/_200sdp"
             android:layout_height="wrap_content"
-            android:id="@+id/et_user_id"
+            android:id="@+id/et_id"
             />
     </LinearLayout>
 
@@ -57,7 +57,7 @@
         <EditText
             android:layout_width="@dimen/_200sdp"
             android:layout_height="wrap_content"
-            android:id="@+id/et_user_password"
+            android:id="@+id/et_password"
             android:textSize="@dimen/_15sdp"
             android:inputType="textPassword"/>
     </LinearLayout>

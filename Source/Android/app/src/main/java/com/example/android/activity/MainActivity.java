@@ -177,6 +177,9 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
         if (userModifyFragment != null) {
             removeTransaction.remove(userModifyFragment);
         }
+        if (userPageFragment != null) {
+            removeTransaction.remove(userPageFragment);
+        }
         removeTransaction.commit();
         // 开启一个Fragment事务
         FragmentTransaction transaction = fragmentManager.beginTransaction();
@@ -239,14 +242,8 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                     }
                 }else{
                     //用户已登录
-                    if (userPageFragment == null) {
-                        // 如果UserFragment为空，则创建一个并添加到界面上
-                        userPageFragment = new UserPageFragment();
-                        transaction.add(R.id.fragment, userPageFragment);
-                    } else {
-                        // 如果UserFragment不为空，则直接将它显示出来
-                        transaction.show(userPageFragment);
-                    }
+                    userPageFragment = new UserPageFragment();
+                    transaction.add(R.id.fragment, userPageFragment);
                 }
                 break;
             case 4:
@@ -280,9 +277,10 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
      */
     private boolean isLogin(){
         SharedPreferences sp = getSharedPreferences("open_gift", Context.MODE_PRIVATE);
-        String sp_user_name = sp.getString("user_id", null);
-        String sp_user_password = sp.getString("user_password", null);
-        return sp_user_name != null && sp_user_password != null;
+        String sp_name = sp.getString("id", null);
+        String sp_password = sp.getString("password", null);
+        String sp_email = sp.getString("email", null);
+        return sp_name != null && sp_password != null&&sp_email!=null;
     }
 
     /**

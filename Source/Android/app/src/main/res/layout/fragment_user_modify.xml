@@ -128,7 +128,7 @@
             android:background="@drawable/my_button_shape"
             android:textColor="@color/white"
             android:textSize="@dimen/_18sdp"
-            android:id="@+id/bt_register"
+            android:id="@+id/bt_modify"
             android:textStyle="bold"/>
     </com.balysv.materialripple.MaterialRippleLayout>
 

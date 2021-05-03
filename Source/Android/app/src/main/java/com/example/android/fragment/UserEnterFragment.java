@@ -1,5 +1,8 @@
 package com.example.android.fragment;
 
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.LayoutInflater;
@@ -20,7 +23,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Objects;
 
-import static com.example.android.utils.utils.saveToSp;
 import static com.example.android.utils.utils.setStatus;
 
 public class UserEnterFragment extends Fragment {
@@ -135,17 +137,12 @@ public class UserEnterFragment extends Fragment {
                             //用户名存在，检查密码是否正确
                             if(result.getString("password").equals(password)){
                                 //密码正确，进行跳转
-                                Objects.requireNonNull(getActivity()).runOnUiThread(()->{
-                                    //保存有效的用户名、密码、邮箱地址到本地
-                                    try {
-                                        saveToSp(getActivity(),result.getString("id"),result.getString("password"),result.getString("email"));
-                                    } catch (SQLException throwables) {
-                                        throwables.printStackTrace();
-                                    }
-                                    //跳转到用户界面
-                                    MainActivity activity = (MainActivity) getActivity();
-                                    activity.setTabSelection(3);
-                                });
+                                //保存有效的用户名、密码、邮箱地址到本地
+                                saveToSp(result.getString("id"),result.getString("password"),result.getString("email"));
+                                //跳转到用户界面
+                                MainActivity activity = (MainActivity) getActivity();
+                                assert activity != null;
+                                activity.setTabSelection(3);
                             }else {
                                 //密码错误，更新ui
                                 setStatus(status,"密码错误");
@@ -173,5 +170,17 @@ public class UserEnterFragment extends Fragment {
                 }
             }
         }.start();
+    }
+
+    /**
+     将有效的用户名、密码、邮箱保存到本地
+     */
+    public void saveToSp( String id, String password, String email){
+        SharedPreferences sp = getActivity().getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = sp.edit();
+        editor.putString("id", id);
+        editor.putString("password", password);
+        editor.putString("email", email);
+        editor.apply();
     }
 }

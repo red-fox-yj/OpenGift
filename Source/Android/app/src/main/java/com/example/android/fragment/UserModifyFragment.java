@@ -28,6 +28,7 @@ import java.util.Objects;
 import static com.example.android.utils.utils.isEmpty;
 import static com.example.android.utils.utils.setStatus;
 import static com.example.android.utils.utils.logout;
+import static com.example.android.utils.utils.url;
 
 public class UserModifyFragment extends Fragment {
     URI uri;
@@ -52,7 +53,7 @@ public class UserModifyFragment extends Fragment {
      初始化
      */
     private void initView(){
-        uri= URI.create("ws://10.135.1.183:8001/wss");
+        uri= URI.create(url);
         et_password=fragmentView.findViewById(R.id.et_password);
         et_id=fragmentView.findViewById(R.id.et_id);
         et_email=fragmentView.findViewById(R.id.et_email);
@@ -153,10 +154,9 @@ public class UserModifyFragment extends Fragment {
     /**
      * 发送用修改用户名密码请求
      */
-    public void send_forget_request(){
-        System.out.println("新用户注册");
+    public void send_modify_request(){
         Map<String, Object> map = new HashMap<>();
-        map.put("type", "forget");
+        map.put("type", "modify");
         map.put("id", et_id.getText().toString());
         map.put("email", et_email.getText().toString());
         map.put("verification", et_verification.getText().toString());
@@ -194,14 +194,20 @@ public class UserModifyFragment extends Fragment {
                         e.printStackTrace();
                     }
                     num=num-1;
-                    Objects.requireNonNull(getActivity()).runOnUiThread(()->{
-                        bt_send_verification.setText("重新发送"+num+"s");
+                    if(getActivity()!=null){
+                        getActivity().runOnUiThread(()->{
+                            bt_send_verification.setText("重新发送"+num+"s");
+                        });
+                    }else {
+                        break;
+                    }
+                }
+                if(getActivity()!=null){
+                    getActivity().runOnUiThread(()->{
+                        bt_send_verification.setText("发送验证码");
+                        bt_send_verification.setEnabled(true);
                     });
                 }
-                Objects.requireNonNull(getActivity()).runOnUiThread(()->{
-                    bt_send_verification.setText("发送验证码");
-                    bt_send_verification.setEnabled(true);
-                });
                 num=60;
             }
         }.start();
@@ -268,7 +274,7 @@ public class UserModifyFragment extends Fragment {
                                 //修改密码
                                 Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
                                     setStatus(status,"用户名密码修改中...");
-                                    send_forget_request();
+                                    send_modify_request();
                                 });
                             }
                             else if(type.equals("validation")){
