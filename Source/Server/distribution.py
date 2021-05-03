@@ -1,5 +1,7 @@
 import ast
 from register import _register
+from modify import _modify
+from forget import _forget
 from validation import _send_mail, _save_redis
 
 
@@ -20,6 +22,12 @@ def _distribute(response: str):
     elif response["type"] == "register":
         # 注册账户
         result = {"type": "register", "response": _register(response)}
+    elif response["type"] == "forget":
+        # 忘记密码
+        result = {"type": "forget", "response": _forget(response)}
+    elif response["type"] == "modify":
+        # 修改用户名密码
+        result = {"type": "modify", "response": _modify(response)}
     else:
         # 无意义
         result = {"type": "meaningless", "response": "null"}
