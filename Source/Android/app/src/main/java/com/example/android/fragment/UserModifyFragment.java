@@ -1,5 +1,7 @@
 package com.example.android.fragment;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -37,7 +39,6 @@ public class UserModifyFragment extends Fragment {
     EditText et_id;
     TextView status;
     EditText et_verification;
-    EditText et_email;
     Button bt_send_verification;
     int num;//用来倒计时的全局变量
     JWebSocketClient client;
@@ -56,7 +57,6 @@ public class UserModifyFragment extends Fragment {
         uri= URI.create(url);
         et_password=fragmentView.findViewById(R.id.et_password);
         et_id=fragmentView.findViewById(R.id.et_id);
-        et_email=fragmentView.findViewById(R.id.et_email);
         et_verification=fragmentView.findViewById(R.id.et_verification);
         status=fragmentView.findViewById(R.id.tv_status);
         bt_send_verification=fragmentView.findViewById(R.id.bt_send_verification);
@@ -65,16 +65,14 @@ public class UserModifyFragment extends Fragment {
 
         fragmentView.findViewById(R.id.bt_modify).setOnClickListener(v->{
             if(checkEmpty()){
-                DB_is_exist("modify");
+                setStatus(status,"用户名密码修改中...");
+                send_modify_request();
             }
         });
         fragmentView.findViewById(R.id.bt_send_verification).setOnClickListener(v->{
             if (client != null && client.isOpen()) {
-                if(isEmpty(et_email)){
-                    setStatus(status,"邮箱不能为空");
-                }else {
-                    DB_is_exist("validation");
-                }
+                setStatus(status,"发送验证码中...");
+                send_validation_request();
             }else{
                 setStatus(status,"服务器连接失败");
             }
@@ -158,9 +156,10 @@ public class UserModifyFragment extends Fragment {
         Map<String, Object> map = new HashMap<>();
         map.put("type", "modify");
         map.put("id", et_id.getText().toString());
-        map.put("email", et_email.getText().toString());
         map.put("verification", et_verification.getText().toString());
         map.put("password", et_password.getText().toString());
+        SharedPreferences sp = Objects.requireNonNull(getActivity()).getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+        map.put("email", sp.getString("email", null));
         //map转string
         Gson gson = new Gson();
         String map_string = gson.toJson(map);
@@ -178,7 +177,8 @@ public class UserModifyFragment extends Fragment {
             bt_send_verification.setEnabled(false);
         });
         map.put("type","verification");
-        map.put("email",et_email.getText().toString());
+        SharedPreferences sp = Objects.requireNonNull(getActivity()).getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+        map.put("email", sp.getString("email", null));
         //map转string
         Gson gson = new Gson();
         String map_string = gson.toJson(map);
@@ -219,14 +219,14 @@ public class UserModifyFragment extends Fragment {
      */
     public boolean checkEmpty(){
         if (client != null && client.isOpen()) {//服务器连接成功
-            if (isEmpty(et_email)) {
-                setStatus(status,"邮箱不能为空");
-                return false;
-            }else if(isEmpty(et_verification)){
-                setStatus(status,"验证码不能为空");
+            if (isEmpty(et_id)) {
+                setStatus(status,"用户名不能为空");
                 return false;
             }else if(isEmpty(et_password)){
                 setStatus(status,"密码不能为空");
+                return false;
+            }else if(isEmpty(et_verification)){
+                setStatus(status,"验证码不能为空");
                 return false;
             }else{
                 return true;
@@ -237,81 +237,81 @@ public class UserModifyFragment extends Fragment {
         }
     }
 
-    /**
-     * 连接数据库判断邮箱是否存在
-     */
-    public void DB_is_exist(String type) {
-        //开启子线程连接数据库
-        new Thread(){
-            @Override
-            public void run() {
-                //连接数据库
-                try {
-                    Class.forName("com.mysql.jdbc.Driver");//动态加载类
-                } catch (ClassNotFoundException e) {
-                    e.printStackTrace();
-                }
-                Connection connection=null;
-                //连接数据库
-                try {
-                    connection = (Connection) DriverManager.getConnection("jdbc:mysql://cdb-g76irqy0.cd.tencentcdb.com:10186/mysql", "root", "red-fox-yj2020");
-                } catch (SQLException e) {
-                    e.printStackTrace();
-                }
-                if(connection!=null){
-                    Statement stmt = null; //根据返回的Connection对象创建 Statement对象
-                    try {
-                        stmt = connection.createStatement();
-                    } catch (SQLException e) {
-                        e.printStackTrace();
-                    }
-                    String username_sql = "SELECT * FROM USER WHERE email =" + "'"+et_email.getText().toString()+"'"; //要执行的sql语句
-                    try {
-                        ResultSet result = stmt.executeQuery(username_sql); //使用executeQury方法执行sql语句 返回ResultSet对象 即查询的结果
-                        if(result.next()){
-                            //邮箱存在
-                            if(type.equals("modify")) {
-                                //修改密码
-                                Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
-                                    setStatus(status,"用户名密码修改中...");
-                                    send_modify_request();
-                                });
-                            }
-                            else if(type.equals("validation")){
-                                //发送验证码
-                                Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
-                                    setStatus(status,"发送验证码中...");
-                                    send_validation_request();
-                                });
-                            }
-                        }
-                        else {
-                            //邮箱不存在
-                            Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
-                                setStatus(status,"此邮箱还未注册");
-                                send_validation_request();
-                            });
-                        }
-                        result.close();
-                    } catch (SQLException e) {
-                        //数据库查询失败
-                        Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
-                            setStatus(status,"数据库查询失败");
-                        });
-                        e.printStackTrace();
-                    }
-                    try {//释放链接
-                        connection.close();
-                    } catch (SQLException e) {
-                        e.printStackTrace();
-                    }
-                }else{
-                    //数据库连接失败
-                    Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
-                        setStatus(status,"数据库连接失败");
-                    });
-                }
-            }
-        }.start();
-    }
+//    /**
+//     * 连接数据库判断邮箱是否存在
+//     */
+//    public void DB_is_exist(String type) {
+//        //开启子线程连接数据库
+//        new Thread(){
+//            @Override
+//            public void run() {
+//                //连接数据库
+//                try {
+//                    Class.forName("com.mysql.jdbc.Driver");//动态加载类
+//                } catch (ClassNotFoundException e) {
+//                    e.printStackTrace();
+//                }
+//                Connection connection=null;
+//                //连接数据库
+//                try {
+//                    connection = (Connection) DriverManager.getConnection("jdbc:mysql://cdb-g76irqy0.cd.tencentcdb.com:10186/mysql", "root", "red-fox-yj2020");
+//                } catch (SQLException e) {
+//                    e.printStackTrace();
+//                }
+//                if(connection!=null){
+//                    Statement stmt = null; //根据返回的Connection对象创建 Statement对象
+//                    try {
+//                        stmt = connection.createStatement();
+//                    } catch (SQLException e) {
+//                        e.printStackTrace();
+//                    }
+//                    String username_sql = "SELECT * FROM USER WHERE email =" + "'"+et_email.getText().toString()+"'"; //要执行的sql语句
+//                    try {
+//                        ResultSet result = stmt.executeQuery(username_sql); //使用executeQury方法执行sql语句 返回ResultSet对象 即查询的结果
+//                        if(result.next()){
+//                            //邮箱存在
+//                            if(type.equals("modify")) {
+//                                //修改密码
+//                                Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
+//                                    setStatus(status,"用户名密码修改中...");
+//                                    send_modify_request();
+//                                });
+//                            }
+//                            else if(type.equals("validation")){
+//                                //发送验证码
+//                                Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
+//                                    setStatus(status,"发送验证码中...");
+//                                    send_validation_request();
+//                                });
+//                            }
+//                        }
+//                        else {
+//                            //邮箱不存在
+//                            Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
+//                                setStatus(status,"此邮箱还未注册");
+//                                send_validation_request();
+//                            });
+//                        }
+//                        result.close();
+//                    } catch (SQLException e) {
+//                        //数据库查询失败
+//                        Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
+//                            setStatus(status,"数据库查询失败");
+//                        });
+//                        e.printStackTrace();
+//                    }
+//                    try {//释放链接
+//                        connection.close();
+//                    } catch (SQLException e) {
+//                        e.printStackTrace();
+//                    }
+//                }else{
+//                    //数据库连接失败
+//                    Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
+//                        setStatus(status,"数据库连接失败");
+//                    });
+//                }
+//            }
+//        }.start();
+//    }
 }

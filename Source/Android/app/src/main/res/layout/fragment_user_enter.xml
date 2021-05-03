@@ -69,7 +69,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="no status"
+        android:text="无状态"
         android:id="@+id/status"
         android:textStyle="bold"
         android:textColor="@color/red"

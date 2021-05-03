@@ -28,7 +28,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/tv_id"
-        android:text="NULL!"
+        android:text="test"
         android:textStyle="bold"
         android:textAlignment="center"
         android:textSize="@dimen/_20sdp"/>
@@ -37,7 +37,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/tv_email"
-        android:text="XiaoGao@whu.edu.cn"
+        android:text="test@whu.edu.cn"
         android:textStyle="bold"
         android:textAlignment="center"
         android:textSize="@dimen/_20sdp"/>
