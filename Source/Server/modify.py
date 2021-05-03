@@ -15,7 +15,7 @@ def _modify(response):
         if result == 1:
             result = "用户名密码修改成功"
         else:
-            result = "数据库插入失败"
+            result = "数据库修改失败"
     elif r.get(response["email"]) != response["verification"]:
         result = "验证码错误"
     return result

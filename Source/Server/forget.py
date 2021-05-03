@@ -15,7 +15,7 @@ def _forget(response):
         if result == 1:
             result = "密码修改成功"
         else:
-            result = "数据库插入失败"
+            result = "数据库修改失败"
     elif r.get(response["email"]) != response["verification"]:
         result = "验证码错误"
     return result
@@ -34,8 +34,8 @@ def _modify_db(response):
     conn = pymysql.connect(**param)  # 连接对象
     cur = conn.cursor()  # 游标对象，采用默认的数据格式
     # SQL 修改语句
-    sql = "update USER set password=%s where id=%s"
-    params = (response["password"], response["id"])
+    sql = "update USER set password=%s where email=%s"
+    params = (response["password"], response["email"])
     # sql语句参数化，防止攻击！
     result = cur.execute(sql, params)
     # pymysql连接数据库默认开启事物，提交之前的操作，使生效！
