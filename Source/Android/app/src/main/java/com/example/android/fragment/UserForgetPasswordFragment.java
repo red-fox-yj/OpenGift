@@ -1,8 +1,6 @@
 package com.example.android.fragment;
 
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Message;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -25,23 +23,22 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 import static com.example.android.utils.utils.isEmpty;
 import static com.example.android.utils.utils.setStatus;
+import static com.example.android.utils.utils.logout;
 
 public class UserForgetPasswordFragment extends Fragment {
     URI uri;
     View fragmentView;
-    Handler tv_handler;
-    Handler bt_handler;
-    Handler et_handler;
-    EditText et_user_password;
+    EditText et_password;
     TextView status;
     EditText et_verification;
-    EditText et_user_email;
+    EditText et_email;
     Button bt_send_verification;
+    int num;//用来倒计时的全局变量
     JWebSocketClient client;
-    int num;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -50,85 +47,35 @@ public class UserForgetPasswordFragment extends Fragment {
         connectServer();
         return fragmentView;
     }
-
-    /*
-    初始化
+    /**
+     初始化
      */
     private void initView(){
-        uri= URI.create("ws://10.132.11.22:8001/wss");
-        et_user_password=fragmentView.findViewById(R.id.et_user_password);
-        et_user_email=fragmentView.findViewById(R.id.et_user_email);
+        uri= URI.create("ws://10.135.1.183:8001/wss");
+        et_password=fragmentView.findViewById(R.id.et_password);
+        et_email=fragmentView.findViewById(R.id.et_email);
         et_verification=fragmentView.findViewById(R.id.et_verification);
-        status=fragmentView.findViewById(R.id.status);
+        status=fragmentView.findViewById(R.id.tv_status);
         bt_send_verification=fragmentView.findViewById(R.id.bt_send_verification);
+
         num=60;
+
         fragmentView.findViewById(R.id.bt_modify).setOnClickListener(v->{
             if(checkEmpty()){
-                send_modify_request();
+                DB_is_exist("forget");
             }
         });
         fragmentView.findViewById(R.id.bt_send_verification).setOnClickListener(v->{
             if (client != null && client.isOpen()) {
-                if(isEmpty(et_user_email)){
+                if(isEmpty(et_email)){
                     setStatus(status,"邮箱不能为空");
                 }else {
-                    //查看是邮箱是否存在，存在则发送验证码
-                    isEmailExist(et_user_email.getText().toString());
+                    DB_is_exist("validation");
                 }
             }else{
                 setStatus(status,"服务器连接失败");
             }
         });
-        //更新状态信息的Handler
-        tv_handler=new Handler(){
-            @Override
-            public void handleMessage(Message msg){
-                switch (msg.what){
-                    case 2:{
-                        setStatus(status,"邮箱不存在");
-                        break;
-                    }
-                    case 4:{
-                        setStatus(status,"验证码发送中...");
-                        //进一步更新ui
-                        send_validation_request();
-                        break;
-                    }
-                    case 5:{
-                        setStatus(status,"数据库查询失败");
-                        break;
-                    }
-                    case 6:{
-                        setStatus(status,"数据库连接失败");
-                        break;
-                    }
-                }
-            }
-        };
-        //更新发送验证码按钮的Handler
-        bt_handler = new Handler(){
-            public void handleMessage(android.os.Message msg) {
-                if(msg.what==2){
-                    bt_send_verification.setText("重新发送"+num+"s");
-                }
-                else if (msg.what==1){
-                    bt_send_verification.setText("发送验证码");
-                    bt_send_verification.setEnabled(true);
-                }
-                else if(msg.what==3){
-                    //使按钮无效
-                    bt_send_verification.setEnabled(false);
-                }
-            };
-        };
-        et_handler = new Handler(){
-            public void handleMessage(android.os.Message msg) {
-                if(msg.what==1){
-                    //禁止输入
-                    et_user_password.setEnabled(false);
-                }
-            };
-        };
         client= new JWebSocketClient(uri) {
             @Override
             public void onMessage(String message) {
@@ -139,20 +86,16 @@ public class UserForgetPasswordFragment extends Fragment {
                 Map<String, String> map = new HashMap<String, String>();
                 map = gson.fromJson(message, map.getClass());
                 setStatus(status,map.get("response"));
-                Message msg = Message.obtain();
-                if (map.get("response").equals("注册成功")) {
+                if (map.get("response").equals("密码修改成功")) {
                     new Thread(){
                         @Override
                         public void run() {
                             try {
-                                //注册成功时禁止输入
-                                msg.what=1;
-                                et_handler.sendMessage(msg);
                                 //延时两秒之后进行页面跳转
                                 Thread.sleep(2000);
-                                //保存有效的用户名密码到本地
-                                //saveToSp(getActivity(),et_user_id.getText().toString(),et_user_password.getText().toString());
                                 MainActivity activity =(MainActivity)getActivity();
+                                assert activity != null;
+                                logout(activity);
                                 activity.setTabSelection(3);
                             } catch (InterruptedException e) {
                                 e.printStackTrace();
@@ -163,6 +106,7 @@ public class UserForgetPasswordFragment extends Fragment {
             }
         };
     }
+
 
     /**
      连接服务器
@@ -205,15 +149,15 @@ public class UserForgetPasswordFragment extends Fragment {
     }
 
     /**
-     * 发送修改密码请求
+     * 发送用户忘记密码请求
      */
-    public void send_modify_request(){
+    public void send_forget_request(){
         System.out.println("新用户注册");
         Map<String, Object> map = new HashMap<>();
-        map.put("type", "modify");
-        map.put("email", et_user_email.getText().toString());
+        map.put("type", "forget");
+        map.put("email", et_email.getText().toString());
         map.put("verification", et_verification.getText().toString());
-        map.put("password", et_user_password.getText().toString());
+        map.put("password", et_password.getText().toString());
         //map转string
         Gson gson = new Gson();
         String map_string = gson.toJson(map);
@@ -227,9 +171,11 @@ public class UserForgetPasswordFragment extends Fragment {
         System.out.println("邮箱验证");
         final Map<String,Object> map=new HashMap<>();
         //使按钮无效
-        bt_handler.sendEmptyMessage(3);
+        Objects.requireNonNull(getActivity()).runOnUiThread(()->{
+            bt_send_verification.setEnabled(false);
+        });
         map.put("type","verification");
-        map.put("email",et_user_email.getText().toString());
+        map.put("email",et_email.getText().toString());
         //map转string
         Gson gson = new Gson();
         String map_string = gson.toJson(map);
@@ -245,11 +191,14 @@ public class UserForgetPasswordFragment extends Fragment {
                         e.printStackTrace();
                     }
                     num=num-1;
-                    //按钮文本倒计时
-                    bt_handler.sendEmptyMessage(2);
+                    Objects.requireNonNull(getActivity()).runOnUiThread(()->{
+                        bt_send_verification.setText("重新发送"+num+"s");
+                    });
                 }
-                //使按钮有效
-                bt_handler.sendEmptyMessage(1);
+                Objects.requireNonNull(getActivity()).runOnUiThread(()->{
+                    bt_send_verification.setText("发送验证码");
+                    bt_send_verification.setEnabled(true);
+                });
                 num=60;
             }
         }.start();
@@ -261,13 +210,13 @@ public class UserForgetPasswordFragment extends Fragment {
      */
     public boolean checkEmpty(){
         if (client != null && client.isOpen()) {//服务器连接成功
-           if (isEmpty(et_user_email)) {
+            if (isEmpty(et_email)) {
                 setStatus(status,"邮箱不能为空");
                 return false;
             }else if(isEmpty(et_verification)){
                 setStatus(status,"验证码不能为空");
                 return false;
-            }else if(isEmpty(et_user_password)){
+            }else if(isEmpty(et_password)){
                 setStatus(status,"密码不能为空");
                 return false;
             }else{
@@ -280,9 +229,9 @@ public class UserForgetPasswordFragment extends Fragment {
     }
 
     /**
-     * 连接数据库判断注册信息是否重复
+     * 连接数据库判断邮箱是否存在
      */
-    public void isEmailExist(final String email) {
+    public void DB_is_exist(String type) {
         //开启子线程连接数据库
         new Thread(){
             @Override
@@ -294,39 +243,52 @@ public class UserForgetPasswordFragment extends Fragment {
                     e.printStackTrace();
                 }
                 Connection connection=null;
+                //连接数据库
                 try {
                     connection = (Connection) DriverManager.getConnection("jdbc:mysql://cdb-g76irqy0.cd.tencentcdb.com:10186/mysql", "root", "red-fox-yj2020");
                 } catch (SQLException e) {
-                    System.out.println("数据库连接失败");
-                    System.out.println(e.toString());
                     e.printStackTrace();
                 }
-                Message msg = Message.obtain();
                 if(connection!=null){
-                    System.out.println("数据库连接成功");
                     Statement stmt = null; //根据返回的Connection对象创建 Statement对象
                     try {
                         stmt = connection.createStatement();
                     } catch (SQLException e) {
                         e.printStackTrace();
                     }
-                    String username_sql = "SELECT * FROM USER WHERE email =" + "'"+email+"'"; //要执行的sql语句
+                    String username_sql = "SELECT * FROM USER WHERE email =" + "'"+et_email.getText().toString()+"'"; //要执行的sql语句
                     try {
                         ResultSet result = stmt.executeQuery(username_sql); //使用executeQury方法执行sql语句 返回ResultSet对象 即查询的结果
                         if(result.next()){
-                            //邮箱存在发送验证码
-                            msg.what=4;
+                            //邮箱存在
+                            if(type.equals("forget")) {
+                                //修改密码
+                                Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
+                                    setStatus(status,"密码重置中...");
+                                    send_forget_request();
+                                });
+                            }
+                            else if(type.equals("validation")){
+                                //发送验证码
+                                Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
+                                    setStatus(status,"发送验证码中...");
+                                    send_validation_request();
+                                });
+                            }
                         }
                         else {
                             //邮箱不存在
-                            msg.what=2;
+                            Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
+                                setStatus(status,"此邮箱还未注册");
+                                send_validation_request();
+                            });
                         }
-                        tv_handler.sendMessage(msg);
                         result.close();
                     } catch (SQLException e) {
-                        System.out.println("数据库查询失败：" + e.toString());
-                        msg.what = 5;
-                        tv_handler.sendMessage(msg);
+                        //数据库查询失败
+                        Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
+                            setStatus(status,"数据库查询失败");
+                        });
                         e.printStackTrace();
                     }
                     try {//释放链接
@@ -335,8 +297,10 @@ public class UserForgetPasswordFragment extends Fragment {
                         e.printStackTrace();
                     }
                 }else{
-                    msg.what = 6;//数据库连接失败
-                    tv_handler.sendMessage(msg);
+                    //数据库连接失败
+                    Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
+                        setStatus(status,"数据库连接失败");
+                    });
                 }
             }
         }.start();

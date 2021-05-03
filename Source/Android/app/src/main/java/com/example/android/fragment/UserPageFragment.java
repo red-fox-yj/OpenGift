@@ -13,44 +13,48 @@ import androidx.fragment.app.Fragment;
 import com.example.android.R;
 import com.example.android.activity.MainActivity;
 
+import java.util.Objects;
+
+import static com.example.android.utils.utils.logout;
+
 public class UserPageFragment extends Fragment {
     View fragmentView;
-    TextView user_name;
+    TextView tv_id;
+    TextView tv_email;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         fragmentView=inflater.inflate(R.layout.fragment_user_page, container, false);
         initView();
-        SharedPreferences sp = getActivity().getSharedPreferences("open_gift", Context.MODE_PRIVATE);
-        String sp_user_name = sp.getString("user_id", null);
-        user_name.setText(sp_user_name);
-        fragmentView.findViewById(R.id.logout).setOnClickListener(v->{
-            logout();
-        });
+        loadInformation();
         return fragmentView;
     }
 
     /**
-    绑定控件
+    初始化控件
      */
     private void initView(){
-        user_name=fragmentView.findViewById(R.id.user_name);
+        tv_id=fragmentView.findViewById(R.id.tv_id);
+        tv_email=fragmentView.findViewById(R.id.tv_email);
         fragmentView.findViewById(R.id.bt_modify).setOnClickListener(v->{
             MainActivity activity =(MainActivity)getActivity();
+            assert activity != null;
             activity.setTabSelection(6);
+        });
+        fragmentView.findViewById(R.id.logout).setOnClickListener(v->{
+            MainActivity activity =(MainActivity)getActivity();
+            assert activity != null;
+            logout(activity);
         });
     }
 
-    /**
-    登出
-     */
-    private void logout(){
-        SharedPreferences sp = getActivity().getSharedPreferences("open_gift", Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = sp.edit();
-        editor.remove("user_id");
-        editor.remove("user_password");
-        editor.apply();
-        MainActivity activity =(MainActivity)getActivity();
-        activity.setTabSelection(3);
+    private void loadInformation(){
+        SharedPreferences sp = Objects.requireNonNull(getActivity()).getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+        String sp_id = sp.getString("id", null);
+        tv_id.setText(sp_id);
+        String sp_email = sp.getString("email", null);
+        tv_id.setText(sp_email);
     }
+
+
 }

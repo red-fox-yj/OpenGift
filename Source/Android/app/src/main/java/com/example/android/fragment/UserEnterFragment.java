@@ -2,7 +2,6 @@ package com.example.android.fragment;
 
 import android.os.Bundle;
 import android.os.Handler;
-import android.os.Message;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,15 +18,15 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.Objects;
 
 import static com.example.android.utils.utils.saveToSp;
 import static com.example.android.utils.utils.setStatus;
 
 public class UserEnterFragment extends Fragment {
     View fragmentView;
-    Handler mHandler;
-    EditText et_user_id;
-    EditText et_user_password;
+    EditText et_id;
+    EditText et_password;
     TextView status;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -37,65 +36,32 @@ public class UserEnterFragment extends Fragment {
         return fragmentView;
     }
 
-    /*
+    /**
     控件绑定
      */
     private void initView(){
         status=fragmentView.findViewById(R.id.status);
-        et_user_id=fragmentView.findViewById(R.id.et_user_id);
-        et_user_password=fragmentView.findViewById(R.id.et_user_password);
+        et_id=fragmentView.findViewById(R.id.et_id);
+        et_password=fragmentView.findViewById(R.id.et_password);
         fragmentView.findViewById(R.id.login).setOnClickListener(v->{
             login();
         });
         fragmentView.findViewById(R.id.bt_register).setOnClickListener(v->{
             //跳转到注册片段
             MainActivity activity = (MainActivity) getActivity();
+            assert activity != null;
             activity.setTabSelection(4);
         });
         fragmentView.findViewById(R.id.bt_forget_password).setOnClickListener(v->{
             //跳转到修改密码片段
             //跳转到注册片段
             MainActivity activity = (MainActivity) getActivity();
+            assert activity != null;
             activity.setTabSelection(5);
         });
-        mHandler=new Handler(){
-            @Override
-            public void handleMessage(Message msg) {
-                switch (msg.what){
-                    case 1:{
-                        //保存有效的用户名密码到本地
-                        saveToSp(getActivity(),et_user_id.getText().toString(),et_user_password.getText().toString());
-                        //密码正确，跳转到用户界面
-                        MainActivity activity = (MainActivity) getActivity();
-                        activity.setTabSelection(3);
-                        break;
-                    }
-                    case 2:{
-                        //用户名不存在
-                        setStatus(status,"用户名不存在");
-                        break;
-                    }
-                    case 3:{
-                        //数据库查询失败
-                        setStatus(status,"数据库查询失败");
-                        break;
-                    }
-                    case 4:{
-                        //数据库连接失败
-                        setStatus(status,"数据库连接失败");
-                        break;
-                    }
-                    case 5:{
-                        //密码错误
-                        setStatus(status,"密码错误");
-                        break;
-                    }
-                }
-            }
-        };
     }
 
-    /*
+    /**
     用户登录
      */
     private void login(){
@@ -108,35 +74,35 @@ public class UserEnterFragment extends Fragment {
             return;
         }
         //链接数据库进行登录
-        loginDB(String.valueOf(et_user_id.getText()),String.valueOf(et_user_password.getText()));
+        loginDB(String.valueOf(et_id.getText()),String.valueOf(et_password.getText()));
     }
 
-    /*
+    /**
     非空检查
      */
     private boolean checkEmpty(){
-        if(String.valueOf(et_user_id.getText()).equals("")){
+        if(String.valueOf(et_id.getText()).equals("")){
             setStatus(status,"用户名不能为空");
             return false;
         }
-        if(String.valueOf(et_user_password.getText()).equals("")){
+        if(String.valueOf(et_password.getText()).equals("")){
             setStatus(status,"密码不能为空");
             return false;
         }
         return true;
     }
 
-    /*
+    /**
     合法性检查
      */
     private boolean checkLegal(){
         return true;
     }
 
-    /*
+    /**
     连接数据库进行登录
      */
-    private void loginDB(String user_id,String user_password){
+    private void loginDB(String id,String password){
         new Thread(){
             @Override
             public void run(){
@@ -154,7 +120,6 @@ public class UserEnterFragment extends Fragment {
                     System.out.println(e.toString());
                     e.printStackTrace();
                 }
-                Message msg = Message.obtain();
                 if(connection!=null){
                     //数据库连接成功
                     Statement stmt = null; //根据返回的Connection对象创建 Statement对象
@@ -163,32 +128,37 @@ public class UserEnterFragment extends Fragment {
                     } catch (SQLException e) {
                         e.printStackTrace();
                     }
-                    String sql_line = "SELECT password FROM USER WHERE id=" + "'"+user_id+"'"; //要执行的sql语句
+                    String sql_line = "SELECT id,password,email FROM USER WHERE id=" + "'"+id+"'"; //要执行的sql语句
                     try {
                         ResultSet result = stmt.executeQuery(sql_line); //使用executeQury方法执行sql语句 返回ResultSet对象 即查询的结果
                         if(result.next()){
                             //用户名存在，检查密码是否正确
-                            System.out.println(result.getString("password")+"---"+user_password);
-                            if(result.getString("password").equals(user_password)){
+                            if(result.getString("password").equals(password)){
                                 //密码正确，进行跳转
-                                msg.what = 1;
-                                mHandler.sendMessage(msg);
+                                Objects.requireNonNull(getActivity()).runOnUiThread(()->{
+                                    //保存有效的用户名、密码、邮箱地址到本地
+                                    try {
+                                        saveToSp(getActivity(),result.getString("id"),result.getString("password"),result.getString("email"));
+                                    } catch (SQLException throwables) {
+                                        throwables.printStackTrace();
+                                    }
+                                    //跳转到用户界面
+                                    MainActivity activity = (MainActivity) getActivity();
+                                    activity.setTabSelection(3);
+                                });
                             }else {
                                 //密码错误，更新ui
-                                msg.what = 5;
-                                mHandler.sendMessage(msg);
+                                setStatus(status,"密码错误");
                             }
                         }
                         else {
                             //用户名不存在，更新ui
-                            msg.what = 2;
-                            mHandler.sendMessage(msg);
+                            setStatus(status,"用户名不存在");
                         }
                         result.close();
                     } catch (SQLException e) {
                         //数据库查询失败，更新ui
-                        msg.what = 3;
-                        mHandler.sendMessage(msg);
+                        setStatus(status,"数据库查询失败");
                         e.printStackTrace();
                     }
                     try {
@@ -199,8 +169,7 @@ public class UserEnterFragment extends Fragment {
                     }
                 }else {
                     //数据库连接失败，更新ui
-                    msg.what = 4;
-                    mHandler.sendMessage(msg);
+                    setStatus(status,"数据库连接失败");
                 }
             }
         }.start();

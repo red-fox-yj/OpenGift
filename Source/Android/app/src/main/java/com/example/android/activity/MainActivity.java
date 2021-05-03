@@ -228,7 +228,7 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                 userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
                 userText.setTextColor(Color.WHITE);
                 if(!isLogin()){
-                    //用户已登录
+                    //用户未登录
                     if (userEnterFragment == null) {
                         // 如果UserFragment为空，则创建一个并添加到界面上
                         userEnterFragment = new UserEnterFragment();
@@ -238,7 +238,7 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                         transaction.show(userEnterFragment);
                     }
                 }else{
-                    //用户未登录
+                    //用户已登录
                     if (userPageFragment == null) {
                         // 如果UserFragment为空，则创建一个并添加到界面上
                         userPageFragment = new UserPageFragment();

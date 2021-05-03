@@ -24,7 +24,7 @@
             android:textStyle="bold"/>
 
         <EditText
-            android:id="@+id/et_user_id"
+            android:id="@+id/et_id"
             android:layout_width="@dimen/_200sdp"
             android:layout_height="wrap_content"
             android:textSize="@dimen/_20sdp" />
@@ -45,7 +45,7 @@
         <EditText
             android:layout_width="@dimen/_200sdp"
             android:layout_height="wrap_content"
-            android:id="@+id/et_user_email"
+            android:id="@+id/et_email"
             android:textSize="@dimen/_20sdp" />
 
         <com.balysv.materialripple.MaterialRippleLayout
@@ -102,7 +102,7 @@
         <EditText
             android:layout_width="@dimen/_200sdp"
             android:layout_height="wrap_content"
-            android:id="@+id/et_user_password"
+            android:id="@+id/et_password"
             android:textSize="@dimen/_15sdp"
             android:inputType="textPassword"/>
     </LinearLayout>
@@ -111,7 +111,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="no status"
-        android:id="@+id/status"
+        android:id="@+id/tv_status"
         android:textStyle="bold"
         android:textColor="@color/red"
         android:textAlignment="center"/>
