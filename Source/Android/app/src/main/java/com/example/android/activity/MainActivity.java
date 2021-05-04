@@ -24,7 +24,7 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
     /**
      * 用于展示历史的Fragment
      */
-    private UpdateModelFragment updateModelFragment;
+    private DownloadModelFragment downloadModelFragment;
 
     /**
      * 用于展示说明的Fragment
@@ -204,13 +204,13 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                 // 当点击了历史tab时，改变控件的文字颜色
                 historyLayout.setBackgroundColor(Color.parseColor("#afeeee"));
                 historyText.setTextColor(Color.WHITE);
-                if (updateModelFragment == null) {
+                if (downloadModelFragment == null) {
                     // 如果HistoryFragment为空，则创建一个并添加到界面上
-                    updateModelFragment = new UpdateModelFragment();
-                    transaction.add(R.id.fragment, updateModelFragment);
+                    downloadModelFragment = new DownloadModelFragment();
+                    transaction.add(R.id.fragment, downloadModelFragment);
                 } else {
                     // 如果HistoryFragment不为空，则直接将它显示出来
-                    transaction.show(updateModelFragment);
+                    transaction.show(downloadModelFragment);
                 }
                 break;
             case 2:
@@ -307,8 +307,8 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
         if (giftFragment != null) {
             transaction.hide(giftFragment);
         }
-        if (updateModelFragment != null) {
-            transaction.hide(updateModelFragment);
+        if (downloadModelFragment != null) {
+            transaction.hide(downloadModelFragment);
         }
         if (instructionFragment != null) {
             transaction.hide(instructionFragment);

@@ -1,0 +1,65 @@
+package com.example.android.fragment;
+
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.fragment.app.Fragment;
+
+import com.example.android.R;
+import com.example.android.connect.DownloadUtil;
+import com.mikhaellopez.circularprogressbar.CircularProgressBar;
+import static com.example.android.utils.utils.setStatus;
+
+public class DownloadModelFragment extends Fragment {
+    CircularProgressBar circularProgressBar;
+    View fragmentView;
+    TextView status;
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        fragmentView=inflater.inflate(R.layout.fragment_download_model, container, false);
+        initView();
+        return fragmentView;
+    }
+    /**
+     初始化
+     */
+    private void initView(){
+        status=fragmentView.findViewById(R.id.tv_status);
+        circularProgressBar=fragmentView.findViewById(R.id.circle);
+        fragmentView.findViewById(R.id.bt_download).setOnClickListener(v->{
+            download();
+        });
+    }
+
+    /**
+     * 文件下载
+     */
+    private void download(){
+        DownloadUtil.get().download("http://10.135.1.183:8001/BPNN", "OpenGift", "BPNN.json",new DownloadUtil.OnDownloadListener() {
+            @Override
+            public void onDownloadSuccess() {
+                //成功
+                setStatus(status,"下载成功");
+            }
+
+            @Override
+            public void onDownloading(int progress) {
+                //进度
+                status.setText(progress+"%");
+                circularProgressBar.setProgress(progress);
+            }
+
+            @Override
+            public void onDownloadFailed() {
+                //失败
+                setStatus(status,"下载失败");
+            }
+        });
+    }
+
+
+}

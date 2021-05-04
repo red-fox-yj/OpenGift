@@ -18,11 +18,6 @@ import com.example.android.connect.JWebSocketClient;
 import com.google.gson.Gson;
 
 import java.net.URI;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -236,82 +231,4 @@ public class UserModifyFragment extends Fragment {
             return false;
         }
     }
-
-//    /**
-//     * 连接数据库判断邮箱是否存在
-//     */
-//    public void DB_is_exist(String type) {
-//        //开启子线程连接数据库
-//        new Thread(){
-//            @Override
-//            public void run() {
-//                //连接数据库
-//                try {
-//                    Class.forName("com.mysql.jdbc.Driver");//动态加载类
-//                } catch (ClassNotFoundException e) {
-//                    e.printStackTrace();
-//                }
-//                Connection connection=null;
-//                //连接数据库
-//                try {
-//                    connection = (Connection) DriverManager.getConnection("jdbc:mysql://cdb-g76irqy0.cd.tencentcdb.com:10186/mysql", "root", "red-fox-yj2020");
-//                } catch (SQLException e) {
-//                    e.printStackTrace();
-//                }
-//                if(connection!=null){
-//                    Statement stmt = null; //根据返回的Connection对象创建 Statement对象
-//                    try {
-//                        stmt = connection.createStatement();
-//                    } catch (SQLException e) {
-//                        e.printStackTrace();
-//                    }
-//                    String username_sql = "SELECT * FROM USER WHERE email =" + "'"+et_email.getText().toString()+"'"; //要执行的sql语句
-//                    try {
-//                        ResultSet result = stmt.executeQuery(username_sql); //使用executeQury方法执行sql语句 返回ResultSet对象 即查询的结果
-//                        if(result.next()){
-//                            //邮箱存在
-//                            if(type.equals("modify")) {
-//                                //修改密码
-//                                Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
-//                                    setStatus(status,"用户名密码修改中...");
-//                                    send_modify_request();
-//                                });
-//                            }
-//                            else if(type.equals("validation")){
-//                                //发送验证码
-//                                Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
-//                                    setStatus(status,"发送验证码中...");
-//                                    send_validation_request();
-//                                });
-//                            }
-//                        }
-//                        else {
-//                            //邮箱不存在
-//                            Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
-//                                setStatus(status,"此邮箱还未注册");
-//                                send_validation_request();
-//                            });
-//                        }
-//                        result.close();
-//                    } catch (SQLException e) {
-//                        //数据库查询失败
-//                        Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
-//                            setStatus(status,"数据库查询失败");
-//                        });
-//                        e.printStackTrace();
-//                    }
-//                    try {//释放链接
-//                        connection.close();
-//                    } catch (SQLException e) {
-//                        e.printStackTrace();
-//                    }
-//                }else{
-//                    //数据库连接失败
-//                    Objects.requireNonNull(getActivity()).runOnUiThread(() -> {
-//                        setStatus(status,"数据库连接失败");
-//                    });
-//                }
-//            }
-//        }.start();
-//    }
 }

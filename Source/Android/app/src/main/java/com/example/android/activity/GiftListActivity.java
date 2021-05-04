@@ -4,21 +4,17 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
-import android.app.TaskStackBuilder;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
-import android.view.KeyEvent;
 import android.widget.Button;
 import android.widget.RemoteViews;
-import android.widget.TextClock;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
@@ -60,7 +56,7 @@ public class GiftListActivity extends AppCompatActivity {
         //获取模型输入单元信息
         Toast.makeText(this, Arrays.toString(getIntent().getDoubleArrayExtra("model-B1")), Toast.LENGTH_SHORT).show();
         Toast.makeText(this, Arrays.toString(getIntent().getDoubleArrayExtra("model-B2")), Toast.LENGTH_SHORT).show();
-        calculateModel_B(new Array2DRowRealMatrix(getIntent().getDoubleArrayExtra("model-B1")),"model-B1.json");
+        calculateModel_B(new Array2DRowRealMatrix(getIntent().getDoubleArrayExtra("model-B1")), "BPNN.json");
     }
 
     /**
@@ -300,7 +296,7 @@ public class GiftListActivity extends AppCompatActivity {
                 System.out.println("b2:"+b2.getRowDimension()+","+b2.getColumnDimension());
                 System.out.println("结果为:"+ result);
                 Message msg=Message.obtain();
-                if(modelPath.equals("model-B1.json")){
+                if(modelPath.equals("BPNN.json")){
                     msg.what=1;
                 }else {
                     msg.what=2;
