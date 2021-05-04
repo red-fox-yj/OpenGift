@@ -1,4 +1,4 @@
-package com.example.android.fragment;
+package com.example.OpenGift.fragment;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -10,12 +10,12 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
-import com.example.android.R;
-import com.example.android.activity.MainActivity;
+import com.example.OpenGift.R;
+import com.example.OpenGift.activity.MainActivity;
 
 import java.util.Objects;
 
-import static com.example.android.utils.utils.logout;
+import static com.example.OpenGift.utils.utils.logout;
 
 public class UserPageFragment extends Fragment {
     View fragmentView;

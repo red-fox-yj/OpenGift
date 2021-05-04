@@ -1,9 +1,9 @@
-package com.example.android.activity;
+package com.example.OpenGift.activity;
 
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
-import com.example.android.fragment.*;
+import com.example.OpenGift.fragment.*;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -12,7 +12,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import com.example.android.R;
+import com.example.OpenGift.R;
 
 public class MainActivity extends FragmentActivity implements View.OnClickListener {
 

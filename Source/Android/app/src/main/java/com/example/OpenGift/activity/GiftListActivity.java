@@ -1,27 +1,17 @@
-package com.example.android.activity;
+package com.example.OpenGift.activity;
 
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.os.Handler;
-import android.os.Message;
 import android.widget.Button;
-import android.widget.RemoteViews;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.NotificationCompat;
 
-import com.example.android.R;
+import com.example.OpenGift.R;
 
 import org.apache.commons.math3.linear.Array2DRowRealMatrix;
 import org.apache.commons.math3.linear.RealMatrix;
@@ -47,8 +37,6 @@ public class GiftListActivity extends AppCompatActivity {
     TextView tv_gift2;
     TextView tv_gift3;
     TextView tv_headLine;
-    Handler tv_handler;
-    Button bt_back;
     public static int id = 0;
 
     @Override
@@ -114,12 +102,11 @@ public class GiftListActivity extends AppCompatActivity {
     读取json文件里面的模型参数数据
      */
     public RealMatrix readParams_BPNN(String param) throws IOException, JSONException {
-        String filepath="/storage/emulated/0/OpenGift/BPNN.json";
-        System.out.println(filepath);
         InputStreamReader inputStreamReader;
-        if(isExistDir(filepath)){
-            //优先读取设备文件夹下的json文件到文件输入流
-            inputStreamReader = new InputStreamReader(new FileInputStream(new File(filepath)), StandardCharsets.UTF_8);
+        File modelFile=new File(getExternalFilesDir("OpenGift").toString()+"/BPNN.json");
+        if(modelFile.exists()){
+            //优先读取sdcard下的json文件到文件输入流
+            inputStreamReader = new InputStreamReader(new FileInputStream(modelFile), StandardCharsets.UTF_8);
         }else {
             inputStreamReader = new InputStreamReader(getAssets().open("BPNN.json"), StandardCharsets.UTF_8);
         }
@@ -153,15 +140,6 @@ public class GiftListActivity extends AppCompatActivity {
         double sinhx = ex-ey;
         double coshx = ex+ey;
         return sinhx/coshx;
-    }
-
-    /**
-     * 判断目录是否存在
-     */
-    private boolean isExistDir(String filePath) throws IOException {
-        // 下载位置
-        File downloadFile = new File(filePath);
-        return downloadFile.exists();
     }
 
     /**

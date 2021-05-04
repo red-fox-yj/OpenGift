@@ -1,4 +1,4 @@
-package com.example.android.widget.topic;
+package com.example.OpenGift.widget.topic;
 
 import android.content.Context;
 import android.util.AttributeSet;
@@ -7,7 +7,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import androidx.annotation.Nullable;
-import com.example.android.R;
+import com.example.OpenGift.R;
 
 public class colorTopicView extends LinearLayout {
     View inflate;

@@ -1,4 +1,4 @@
-package com.example.android.activity;
+package com.example.OpenGift.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -8,7 +8,7 @@ import android.webkit.WebViewClient;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.android.R;
+import com.example.OpenGift.R;
 
 public class WebTaobaoActivity extends AppCompatActivity {
 

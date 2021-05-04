@@ -1,12 +1,12 @@
-package com.example.android.fragment;
+package com.example.OpenGift.fragment;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.fragment.app.Fragment;
-import com.example.android.R;
-import com.example.android.activity.TopicActivity;
+import com.example.OpenGift.R;
+import com.example.OpenGift.activity.TopicActivity;
 
 
 public class GiftFragment extends Fragment {

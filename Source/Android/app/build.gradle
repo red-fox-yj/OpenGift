@@ -7,7 +7,7 @@ android {
     compileSdkVersion 29
 
     defaultConfig {
-        applicationId "com.example.android"
+        applicationId "com.example.OpenGift"
         minSdkVersion 21
         targetSdkVersion 29
         versionCode 1

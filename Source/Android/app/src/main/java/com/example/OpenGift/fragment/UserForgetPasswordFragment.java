@@ -1,4 +1,4 @@
-package com.example.android.fragment;
+package com.example.OpenGift.fragment;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -10,9 +10,9 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
-import com.example.android.R;
-import com.example.android.activity.MainActivity;
-import com.example.android.connect.JWebSocketClient;
+import com.example.OpenGift.R;
+import com.example.OpenGift.activity.MainActivity;
+import com.example.OpenGift.connect.JWebSocketClient;
 import com.google.gson.Gson;
 
 import java.net.URI;
@@ -25,10 +25,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import static com.example.android.utils.utils.isEmpty;
-import static com.example.android.utils.utils.setStatus;
-import static com.example.android.utils.utils.logout;
-import static com.example.android.utils.utils.url;
+import static com.example.OpenGift.utils.utils.isEmpty;
+import static com.example.OpenGift.utils.utils.serverPath;
+import static com.example.OpenGift.utils.utils.setStatus;
+import static com.example.OpenGift.utils.utils.logout;
 
 public class UserForgetPasswordFragment extends Fragment {
     URI uri;
@@ -52,7 +52,7 @@ public class UserForgetPasswordFragment extends Fragment {
      初始化
      */
     private void initView(){
-        uri= URI.create(url);
+        uri= URI.create("ws://"+serverPath+"/wss");
         et_password=fragmentView.findViewById(R.id.et_password);
         et_email=fragmentView.findViewById(R.id.et_email);
         et_verification=fragmentView.findViewById(R.id.et_verification);

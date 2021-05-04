@@ -1,18 +1,15 @@
-package com.example.android.activity;
+package com.example.OpenGift.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import java.util.ArrayList;
 import android.view.animation.Animation;
 import android.view.animation.TranslateAnimation;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.android.R;
-import com.example.android.widget.topic.*;
-
-import java.util.Arrays;
+import com.example.OpenGift.R;
+import com.example.OpenGift.widget.topic.*;
 
 /*
 答题活动

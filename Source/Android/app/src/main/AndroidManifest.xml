@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.android">
+    package="com.example.OpenGift">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
@@ -15,15 +15,15 @@
         android:supportsRtl="true"
         android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/Theme.Android">
-        <activity android:name=".activity.MainActivity">
+        <activity android:name="com.example.OpenGift.activity.MainActivity">
         </activity>
-        <activity android:name=".activity.TopicActivity">
+        <activity android:name="com.example.OpenGift.activity.TopicActivity">
         </activity>
-        <activity android:name=".activity.WebTaobaoActivity">
+        <activity android:name="com.example.OpenGift.activity.WebTaobaoActivity">
         </activity>
-        <activity android:name=".activity.GiftListActivity">
+        <activity android:name="com.example.OpenGift.activity.GiftListActivity">
         </activity>
-        <activity android:name=".activity.WelcomeActivity" >
+        <activity android:name="com.example.OpenGift.activity.WelcomeActivity" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

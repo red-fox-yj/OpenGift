@@ -1,10 +1,8 @@
-package com.example.android.fragment;
+package com.example.OpenGift.fragment;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,17 +11,16 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
-import com.example.android.R;
-import com.example.android.activity.MainActivity;
+import com.example.OpenGift.R;
+import com.example.OpenGift.activity.MainActivity;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.Objects;
 
-import static com.example.android.utils.utils.setStatus;
+import static com.example.OpenGift.utils.utils.setStatus;
 
 public class UserEnterFragment extends Fragment {
     View fragmentView;

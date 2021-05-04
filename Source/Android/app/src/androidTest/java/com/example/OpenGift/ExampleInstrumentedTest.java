@@ -1,4 +1,4 @@
-package com.example.android;
+package com.example.OpenGift;
 
 import android.content.Context;
 

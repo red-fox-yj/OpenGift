@@ -1,4 +1,4 @@
-package com.example.android.utils;
+package com.example.OpenGift.utils;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -8,7 +8,7 @@ import android.view.animation.TranslateAnimation;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import com.example.android.activity.MainActivity;
+import com.example.OpenGift.activity.MainActivity;
 
 
 /**
@@ -16,7 +16,7 @@ import com.example.android.activity.MainActivity;
  */
 public class utils {
 
-    public static String url="ws://10.135.1.183:8001/wss";
+    public static String serverPath="10.132.11.22:8001";
 
 
     /**

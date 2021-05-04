@@ -62,9 +62,6 @@
             android:inputType="textPassword"/>
     </LinearLayout>
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_20sdp"/>
 
     <TextView
         android:layout_width="match_parent"
@@ -74,10 +71,6 @@
         android:textStyle="bold"
         android:textColor="@color/red"
         android:textAlignment="center"/>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_20sdp"/>
 
     <com.balysv.materialripple.MaterialRippleLayout
         android:layout_width="match_parent"

@@ -1,4 +1,4 @@
-package com.example.android.connect;
+package com.example.OpenGift.connect;
 
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.drafts.Draft_6455;

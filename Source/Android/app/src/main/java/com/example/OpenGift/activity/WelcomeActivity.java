@@ -1,14 +1,13 @@
-package com.example.android.activity;
+package com.example.OpenGift.activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.TranslateAnimation;
-import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.ImageButton;
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.android.R;
+import com.example.OpenGift.R;
 import com.mikhaellopez.circularprogressbar.CircularProgressBar;
 
 public class WelcomeActivity  extends AppCompatActivity {

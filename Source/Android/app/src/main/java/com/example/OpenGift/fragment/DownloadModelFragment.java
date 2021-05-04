@@ -1,4 +1,4 @@
-package com.example.android.fragment;
+package com.example.OpenGift.fragment;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -8,10 +8,12 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
-import com.example.android.R;
-import com.example.android.connect.DownloadUtil;
+import com.example.OpenGift.R;
+import com.example.OpenGift.connect.DownloadUtil;
 import com.mikhaellopez.circularprogressbar.CircularProgressBar;
-import static com.example.android.utils.utils.setStatus;
+
+import static com.example.OpenGift.utils.utils.serverPath;
+import static com.example.OpenGift.utils.utils.setStatus;
 
 public class DownloadModelFragment extends Fragment {
     CircularProgressBar circularProgressBar;
@@ -39,7 +41,7 @@ public class DownloadModelFragment extends Fragment {
      * 文件下载
      */
     private void download(){
-        DownloadUtil.get().download("http://10.135.1.183:8001/BPNN", "/storage/emulated/0/OpenGift/BPNN.json",new DownloadUtil.OnDownloadListener() {
+        DownloadUtil.get().download("http://"+serverPath+"/BPNN", getContext().getExternalFilesDir("OpenGift").toString(),"BPNN.json",new DownloadUtil.OnDownloadListener() {
             @Override
             public void onDownloadSuccess() {
                 //成功
