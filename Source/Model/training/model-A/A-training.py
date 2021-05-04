@@ -19,7 +19,7 @@ def _train_model(num_v, num_h):
     r.train(training_data, max_epochs=5000)
     # # 保存模型
     # _save_weights_csv(r.weights)
-    user = np.array([[0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0]])
+    user = np.array([[1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1]])
     print(type(r.weights))
     # 根据输入的电影刻画人物偏好模型
     user_hidden = r.run_visible(user)
