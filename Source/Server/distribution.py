@@ -3,6 +3,7 @@ from register import _register
 from modify import _modify
 from forget import _forget
 from validation import _send_mail, _save_redis
+from starlette.responses import FileResponse
 
 
 def _distribute(response: str):
@@ -16,7 +17,7 @@ def _distribute(response: str):
     response = ast.literal_eval(response)
     if response["type"] == "verification":
         # 验证邮箱
-        validation, temp = _send_mail("1461852030@qq.com", response["email"])
+        validation, temp = _send_mail("red_fox_yj@163.com", response["email"])
         _save_redis(response["email"], validation)
         result = {"type": "verification", "response": temp}
     elif response["type"] == "register":
@@ -28,6 +29,12 @@ def _distribute(response: str):
     elif response["type"] == "modify":
         # 修改用户名密码
         result = {"type": "modify", "response": _modify(response)}
+    elif response["type"] == "update":
+        # 更新模型参数
+        result = {
+            "type": "update",
+            "response": FileResponse("./test.py", filename="test.py"),
+        }
     else:
         # 无意义
         result = {"type": "meaningless", "response": "null"}

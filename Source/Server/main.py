@@ -2,6 +2,7 @@ from fastapi import FastAPI, WebSocket
 from fastapi.responses import HTMLResponse
 import uvicorn
 from distribution import _distribute
+from starlette.responses import FileResponse
 
 app = FastAPI()
 
@@ -18,6 +19,11 @@ async def websocket_endpoint(websocket: WebSocket):
         data = await websocket.receive()
         print(data)
         await websocket.send_json(_distribute(data["text"]))
+
+
+@app.get("/BPNN")
+def file():
+    return FileResponse("./BPNN.json", filename="BPNN.json")
 
 
 # 程序入口

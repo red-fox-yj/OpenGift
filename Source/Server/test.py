@@ -1,5 +1,6 @@
 import csv
 import redis
+import struct
 
 temp_list = []
 
@@ -57,8 +58,14 @@ def _modify(names_str: str):
 # print(temp_list)
 # _WriteToCsv(temp_list)
 
-r = redis.Redis(
-    host="127.0.0.1", port=6379, decode_responses=True
-)  # host是redis主机，需要redis服务端和客户端都启动 redis默认端口是6379
-r.set("111", "222", ex=60)
-print(r.get("111"))
+# r = redis.Redis(
+#     host="127.0.0.1", port=6379, decode_responses=True
+# )  # host是redis主机，需要redis服务端和客户端都启动 redis默认端口是6379
+# r.set("111", "222", ex=60)
+# print(r.get("111"))
+
+model_path = open("test.py", "r", encoding="utf-8")
+aa = model_path.read()
+bt = struct.unpack(len(aa.encode()) * "B", aa.encode())
+model_path.close()
+print(type(aa.encode()))

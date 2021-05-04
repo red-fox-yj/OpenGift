@@ -7,8 +7,8 @@ import redis
 
 def _send_mail(from_addr, to_addr):
     """发送邮箱验证码"""
-    password = "kwrwnikjztexiefa"
-    smtp_server = "smtp.qq.com"
+    password = "VHEHKYAFIZAUDJOZ"
+    smtp_server = "smtp.163.com"
     # 生成验证码
     validation = _num()
     response = "验证码发送成功"
