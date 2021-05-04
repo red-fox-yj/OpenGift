@@ -47,7 +47,7 @@
                 <Button
                     android:id="@+id/next"
                     android:layout_width="match_parent"
-                    android:background="@drawable/my_button_shape"
+                    android:background="@drawable/shape_button"
                     android:textColor="@color/white"
                     android:layout_height="@dimen/_40sdp"
                     android:text="继续" />

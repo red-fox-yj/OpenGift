@@ -39,7 +39,7 @@ public class DownloadModelFragment extends Fragment {
      * 文件下载
      */
     private void download(){
-        DownloadUtil.get().download("http://10.135.1.183:8001/BPNN", "OpenGift", "BPNN.json",new DownloadUtil.OnDownloadListener() {
+        DownloadUtil.get().download("http://10.135.1.183:8001/BPNN", "/storage/emulated/0/OpenGift/BPNN.json",new DownloadUtil.OnDownloadListener() {
             @Override
             public void onDownloadSuccess() {
                 //成功

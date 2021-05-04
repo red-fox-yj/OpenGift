@@ -52,7 +52,7 @@
             android:id="@+id/bt_modify"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/my_button_shape"
+            android:background="@drawable/shape_button"
             android:text="修改用户名密码"
             android:textColor="@color/white" />
 
@@ -68,7 +68,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="登出"
-            android:background="@drawable/my_button_shape"
+            android:background="@drawable/shape_button"
             android:textColor="@color/white"
             android:id="@+id/logout"/>
 

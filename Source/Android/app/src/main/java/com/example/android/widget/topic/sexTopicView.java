@@ -31,7 +31,7 @@ public class sexTopicView extends LinearLayout {
     }
 
     private void init(){
-        inflate = inflate(getContext(), R.layout.topic_sex_view, this);
+        inflate = inflate(getContext(), R.layout.layout_topic_sex, this);
         //控件绑定
         RelativeLayout item1=findViewById(R.id.item1);
         ImageView item1_is_chose=findViewById(R.id.item1_is_chose);

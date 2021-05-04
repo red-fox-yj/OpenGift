@@ -17,7 +17,7 @@
             android:layout_gravity="center"/>
 
         <TextView
-            android:id="@+id/headLine"
+            android:id="@+id/tv_headLine"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="TA报告单"
@@ -36,7 +36,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/giftList1"
+            android:id="@+id/tv_giftList1"
             android:textStyle="bold"
             android:textAlignment="center"
             android:textColor="@color/purple_700"
@@ -54,7 +54,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/giftList2"
+            android:id="@+id/tv_giftList2"
             android:textStyle="bold"
             android:text="饰品"
             android:textAlignment="center"
@@ -94,7 +94,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="淘宝看看"
-                    android:background="@drawable/my_button_shape"
+                    android:background="@drawable/shape_button"
                     android:textColor="@color/white"
                     android:id="@+id/bt_to_gift1"
                     android:textStyle="bold"/>
@@ -127,7 +127,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="淘宝看看"
-                    android:background="@drawable/my_button_shape"
+                    android:background="@drawable/shape_button"
                     android:textColor="@color/white"
                     android:id="@+id/bt_to_gift2"
                     android:textStyle="bold"/>
@@ -160,7 +160,7 @@
                     android:id="@+id/bt_to_gift3"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:background="@drawable/my_button_shape"
+                    android:background="@drawable/shape_button"
                     android:text="淘宝看看"
                     android:textColor="@color/white"
                     android:textStyle="bold" />
@@ -178,8 +178,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="不了，我再想想"
-                android:id="@+id/no"
-                android:background="@drawable/my_button_shape"
+                android:id="@+id/bt_back"
+                android:background="@drawable/shape_button"
                 android:textColor="@color/white"
                 android:textStyle="bold"/>
 

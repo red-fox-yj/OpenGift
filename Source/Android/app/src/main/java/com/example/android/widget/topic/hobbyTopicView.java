@@ -33,7 +33,7 @@ public class hobbyTopicView extends LinearLayout {
     初始化
      */
     private void init(){
-        inflate = inflate(getContext(), R.layout.topic_hobby_view, this);
+        inflate = inflate(getContext(), R.layout.layout_topic_hobby, this);
         //控件绑定
         RelativeLayout item1=findViewById(R.id.item1);
         ImageView item1_is_chose=findViewById(R.id.item1_is_chose);

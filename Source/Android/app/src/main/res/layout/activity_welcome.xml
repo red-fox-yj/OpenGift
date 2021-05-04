@@ -27,7 +27,7 @@
         android:layout_width="@dimen/_100sdp"
         android:layout_height="@dimen/_100sdp"
         android:background="@color/transparent"
-        android:src="@drawable/enter_image"
+        android:src="@drawable/svg_enter"
         android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="@+id/circle"
         app:layout_constraintEnd_toEndOf="@+id/circle"

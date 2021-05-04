@@ -33,7 +33,7 @@ public class colorTopicView extends LinearLayout {
     初始化
      */
     private void init(){
-        inflate = inflate(getContext(), R.layout.topic_color_view, this);
+        inflate = inflate(getContext(), R.layout.layout_color_view, this);
         //控件绑定
         RelativeLayout item1=findViewById(R.id.item1);
         ImageView item1_is_chose=findViewById(R.id.item1_is_chose);

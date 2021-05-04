@@ -58,7 +58,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:text="发送验证码"
-                android:background="@drawable/my_button_shape"
+                android:background="@drawable/shape_button"
                 android:textColor="@color/white"
                 android:id="@+id/bt_send_verification"
                 android:textSize="@dimen/_8sdp"/>
@@ -125,7 +125,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="注册"
-            android:background="@drawable/my_button_shape"
+            android:background="@drawable/shape_button"
             android:textColor="@color/white"
             android:textSize="@dimen/_18sdp"
             android:id="@+id/bt_register"

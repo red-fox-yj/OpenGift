@@ -9,7 +9,7 @@
         android:id="@+id/gift_select"
         android:layout_width="@dimen/_200sdp"
         android:layout_height="@dimen/_200sdp"
-        android:background="@drawable/open_gift"
+        android:background="@drawable/svg_gift"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

@@ -32,10 +32,10 @@ public class DownloadUtil {
 
     /**
      * @param url 下载连接
-     * @param saveDir 储存下载文件的SDCard目录
+     * @param filePath 储存下载文件的SDCard目录
      * @param listener 下载监听
      */
-    public void download(final String url, final String saveDir,final String fileName, final OnDownloadListener listener) {
+    public void download(final String url, final String filePath, final OnDownloadListener listener) {
         Request request = new Request.Builder().url(url).build();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
@@ -50,12 +50,12 @@ public class DownloadUtil {
                 int len = 0;
                 FileOutputStream fos = null;
                 // 储存下载文件的目录
-                String savePath = isExistDir(saveDir);
-                System.out.println("下载路径"+savePath);
+                String savePath = isExistDir(filePath);
+                System.out.println("下载路径："+savePath);
                 try {
                     is = response.body().byteStream();
                     long total = response.body().contentLength();
-                    File file = new File(savePath, fileName);
+                    File file = new File(savePath);
                     fos = new FileOutputStream(file);
                     long sum = 0;
                     while ((len = is.read(buf)) != -1) {
@@ -87,15 +87,15 @@ public class DownloadUtil {
     }
 
     /**
-     * @param saveDir
+     * @param filePath
      * @return
      * @throws IOException
      * 判断下载目录是否存在
      */
-    private String isExistDir(String saveDir) throws IOException {
+    private String isExistDir(String filePath) throws IOException {
         // 下载位置
-        File downloadFile = new File(Environment.getExternalStorageDirectory(), saveDir);
-        if (!downloadFile.mkdirs()) {
+        File downloadFile = new File(filePath);
+        if (!downloadFile.exists()) {
             downloadFile.createNewFile();
         }
         String savePath = downloadFile.getAbsolutePath();

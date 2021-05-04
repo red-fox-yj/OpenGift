@@ -9,14 +9,14 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="他（她）喜欢的颜色有:"
+        android:text="他（她）的爱好有:"
         android:textAlignment="center"
         android:textSize="@dimen/_15sdp"
         android:textStyle="bold" />
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="至少选择一项，至多选择三项"
+        android:text="至少选择一项"
         android:textColor="@color/firebrick"
         android:textAlignment="center"
         android:textSize="@dimen/_10sdp"
@@ -27,21 +27,23 @@
         android:layout_height="@dimen/_60sdp"
         android:layout_gravity="center_horizontal"
         android:id="@+id/item1">
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item1_is_chose"
+            app:srcCompat="@drawable/svg_close_black"/>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:textSize="@dimen/_15sdp"
             android:gravity="center"
             android:textStyle="bold"
-            android:text="红色"
-            android:background="@color/red" />
+            android:id="@+id/eee"
+            android:background="@drawable/shape_option"
+            android:text="阅读"/>
 
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:visibility="invisible"
-            android:id="@+id/item1_is_chose"
-            app:srcCompat="@drawable/chosed_black"/>
+
     </RelativeLayout>
 
     <RelativeLayout
@@ -55,15 +57,15 @@
             android:textSize="@dimen/_15sdp"
             android:gravity="center"
             android:textStyle="bold"
-            android:text="黄色"
-            android:background="@color/yellow" />
+            android:background="@drawable/shape_option"
+            android:text="运动"/>
 
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="invisible"
             android:id="@+id/item2_is_chose"
-            app:srcCompat="@drawable/chosed_black"/>
+            app:srcCompat="@drawable/svg_close_black"/>
     </RelativeLayout>
 
     <RelativeLayout
@@ -77,15 +79,15 @@
             android:textSize="@dimen/_15sdp"
             android:gravity="center"
             android:textStyle="bold"
-            android:text="绿色"
-            android:background="@color/green" />
+            android:background="@drawable/shape_option"
+            android:text="美食"/>
 
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="invisible"
             android:id="@+id/item3_is_chose"
-            app:srcCompat="@drawable/chosed_black"/>
+            app:srcCompat="@drawable/svg_close_black"/>
     </RelativeLayout>
 
     <RelativeLayout
@@ -99,8 +101,8 @@
             android:textSize="@dimen/_14sdp"
             android:gravity="center"
             android:textStyle="bold"
-            android:text="蓝色"
-            android:background="@color/blue" />
+            android:background="@drawable/shape_option"
+            android:text="旅游"/>
 
         <ImageView
             android:id="@+id/item4_is_chose"
@@ -111,7 +113,7 @@
             android:layout_marginEnd="0dp"
             android:layout_marginBottom="0dp"
             android:visibility="invisible"
-            app:srcCompat="@drawable/chosed_black" />
+            app:srcCompat="@drawable/svg_close_black" />
     </RelativeLayout>
 
     <RelativeLayout
@@ -125,16 +127,15 @@
             android:textSize="@dimen/_15sdp"
             android:gravity="center"
             android:textStyle="bold"
-            android:text="黑色"
-            android:textColor="@color/white"
-            android:background="@color/black" />
+            android:background="@drawable/shape_option"
+            android:text="音乐"/>
 
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="invisible"
             android:id="@+id/item5_is_chose"
-            app:srcCompat="@drawable/chosed_white"/>
+            app:srcCompat="@drawable/svg_close_black"/>
     </RelativeLayout>
 
     <RelativeLayout
@@ -148,15 +149,15 @@
             android:textSize="@dimen/_15sdp"
             android:gravity="center"
             android:textStyle="bold"
-            android:text="白色"
-            android:background="@color/white" />
+            android:background="@drawable/shape_option"
+            android:text="影视"/>
 
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="invisible"
             android:id="@+id/item6_is_chose"
-            app:srcCompat="@drawable/chosed_black"/>
+            app:srcCompat="@drawable/svg_close_black"/>
     </RelativeLayout>
 
     <RelativeLayout
@@ -170,15 +171,15 @@
             android:textSize="@dimen/_15sdp"
             android:gravity="center"
             android:textStyle="bold"
-            android:text="灰色"
-            android:background="@color/gray" />
+            android:background="@drawable/shape_option"
+            android:text="书画"/>
 
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="invisible"
             android:id="@+id/item7_is_chose"
-            app:srcCompat="@drawable/chosed_black"/>
+            app:srcCompat="@drawable/svg_close_black"/>
     </RelativeLayout>
 
     <RelativeLayout
@@ -192,15 +193,104 @@
             android:textSize="@dimen/_15sdp"
             android:gravity="center"
             android:textStyle="bold"
-            android:text="粉色"
-            android:background="@color/pink" />
+            android:background="@drawable/shape_option"
+            android:text="服饰"/>
 
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="invisible"
             android:id="@+id/item8_is_chose"
-            app:srcCompat="@drawable/chosed_black"/>
+            app:srcCompat="@drawable/svg_close_black"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item9">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@drawable/shape_option"
+            android:text="宠物"/>
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item9_is_chose"
+            app:srcCompat="@drawable/svg_close_black"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item10">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@drawable/shape_option"
+            android:text="美妆"/>
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item10_is_chose"
+            app:srcCompat="@drawable/svg_close_black"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item11">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@drawable/shape_option"
+            android:text="游戏"/>
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item11_is_chose"
+            app:srcCompat="@drawable/svg_close_black"/>
+    </RelativeLayout>
+
+
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item12">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@drawable/shape_option"
+            android:text="园艺"/>
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible"
+            android:id="@+id/item12_is_chose"
+            app:srcCompat="@drawable/svg_close_black"/>
     </RelativeLayout>
 
 

@@ -9,11 +9,10 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="他还是她："
+        android:text="他（她）的年龄是"
         android:textAlignment="center"
-        android:textSize="@dimen/_20sdp"
+        android:textSize="@dimen/_15sdp"
         android:textStyle="bold" />
-
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -28,23 +27,21 @@
         android:layout_height="@dimen/_60sdp"
         android:layout_gravity="center_horizontal"
         android:id="@+id/item1">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@drawable/shape_option"
+            android:text="少年\n(7-17)"/>
+
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="invisible"
             android:id="@+id/item1_is_chose"
-            app:srcCompat="@drawable/chosed_black"/>
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:textSize="@dimen/_20sdp"
-            android:gravity="center"
-            android:textStyle="bold"
-            android:id="@+id/eee"
-            android:background="@drawable/item_shape"
-            android:text="他"/>
-
-
+            app:srcCompat="@drawable/svg_close_black"/>
     </RelativeLayout>
 
     <RelativeLayout
@@ -55,18 +52,43 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:textSize="@dimen/_20sdp"
+            android:textSize="@dimen/_15sdp"
             android:gravity="center"
             android:textStyle="bold"
-            android:background="@drawable/item_shape"
-            android:text="她"/>
+            android:background="@drawable/shape_option"
+            android:text="青年\n(18-40)"/>
 
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="invisible"
             android:id="@+id/item2_is_chose"
-            app:srcCompat="@drawable/chosed_black"/>
+            app:srcCompat="@drawable/svg_close_black"/>
     </RelativeLayout>
 
+    <RelativeLayout
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/item3">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_14sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:background="@drawable/shape_option"
+            android:text="中年\n(41-65)"/>
+
+        <ImageView
+            android:id="@+id/item3_is_chose"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="0dp"
+            android:layout_marginBottom="0dp"
+            android:visibility="invisible"
+            app:srcCompat="@drawable/svg_close_black" />
+    </RelativeLayout>
 </LinearLayout>
