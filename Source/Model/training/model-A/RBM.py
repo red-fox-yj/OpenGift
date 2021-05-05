@@ -37,7 +37,6 @@ class RBM:
         """
 
         num_examples = data.shape[0]
-        print(num_examples)
 
         # 将偏置单位1插入第一列.
         data = np.insert(data, 0, 1, axis=1)
@@ -84,9 +83,7 @@ class RBM:
                 (pos_associations - neg_associations) / num_examples
             )
 
-            error = np.sum((data - neg_visible_probs) ** 2)
-            if self.debug_print:
-                print("Epoch %s: error is %s" % (epoch, error))
+            # print("RBM Epoch %s: error is %s" % (epoch, "null"))
 
     def run_visible(self, data):
         """
@@ -167,51 +164,51 @@ class RBM:
         visible_states = visible_states[:, 1:]
         return visible_states
 
-    def daydream(self, num_samples):
-        """
-        随机初始化可见单位一次，并开始运行交替吉布斯采样步骤
-        (每一步都包含更新所有隐藏单元，然后更新所有可见单元)，
-        在每个步骤中抽取可见单元的样本。
-        注意，我们只初始化网络*一次*，所以这些样本是相关的。
+    # def daydream(self, num_samples):
+    #     """
+    #     随机初始化可见单位一次，并开始运行交替吉布斯采样步骤
+    #     (每一步都包含更新所有隐藏单元，然后更新所有可见单元)，
+    #     在每个步骤中抽取可见单元的样本。
+    #     注意，我们只初始化网络*一次*，所以这些样本是相关的。
 
-        Returns
-        -------
-        samples: A matrix, where each row is a sample of the visible units produced while the network was
-        daydreaming.
-        """
+    #     Returns
+    #     -------
+    #     samples: A matrix, where each row is a sample of the visible units produced while the network was
+    #     daydreaming.
+    #     """
 
-        # Create a matrix, where each row is to be a sample of of the visible units
-        # (with an extra bias unit), initialized to all ones.
-        samples = np.ones((num_samples, self.num_visible + 1))
+    #     # Create a matrix, where each row is to be a sample of of the visible units
+    #     # (with an extra bias unit), initialized to all ones.
+    #     samples = np.ones((num_samples, self.num_visible + 1))
 
-        # Take the first sample from a uniform distribution.
-        samples[0, 1:] = np.random.rand(self.num_visible)
+    #     # Take the first sample from a uniform distribution.
+    #     samples[0, 1:] = np.random.rand(self.num_visible)
 
-        # Start the alternating Gibbs sampling.
-        # Note that we keep the hidden units binary states, but leave the
-        # visible units as real probabilities. See section 3 of Hinton's
-        # "A Practical Guide to Training Restricted Boltzmann Machines"
-        # for more on why.
-        for i in range(1, num_samples):
-            visible = samples[i - 1, :]
+    #     # Start the alternating Gibbs sampling.
+    #     # Note that we keep the hidden units binary states, but leave the
+    #     # visible units as real probabilities. See section 3 of Hinton's
+    #     # "A Practical Guide to Training Restricted Boltzmann Machines"
+    #     # for more on why.
+    #     for i in range(1, num_samples):
+    #         visible = samples[i - 1, :]
 
-            # Calculate the activations of the hidden units.
-            hidden_activations = np.dot(visible, self.weights)
-            # Calculate the probabilities of turning the hidden units on.
-            hidden_probs = self._logistic(hidden_activations)
-            # Turn the hidden units on with their specified probabilities.
-            hidden_states = hidden_probs > np.random.rand(self.num_hidden + 1)
-            # Always fix the bias unit to 1.
-            hidden_states[0] = 1
+    #         # Calculate the activations of the hidden units.
+    #         hidden_activations = np.dot(visible, self.weights)
+    #         # Calculate the probabilities of turning the hidden units on.
+    #         hidden_probs = self._logistic(hidden_activations)
+    #         # Turn the hidden units on with their specified probabilities.
+    #         hidden_states = hidden_probs > np.random.rand(self.num_hidden + 1)
+    #         # Always fix the bias unit to 1.
+    #         hidden_states[0] = 1
 
-            # Recalculate the probabilities that the visible units are on.
-            visible_activations = np.dot(hidden_states, self.weights.T)
-            visible_probs = self._logistic(visible_activations)
-            visible_states = visible_probs > np.random.rand(self.num_visible + 1)
-            samples[i, :] = visible_states
+    #         # Recalculate the probabilities that the visible units are on.
+    #         visible_activations = np.dot(hidden_states, self.weights.T)
+    #         visible_probs = self._logistic(visible_activations)
+    #         visible_states = visible_probs > np.random.rand(self.num_visible + 1)
+    #         samples[i, :] = visible_states
 
-        # Ignore the bias units (the first column), since they're always set to 1.
-        return samples[:, 1:]
+    #     # Ignore the bias units (the first column), since they're always set to 1.
+    #     return samples[:, 1:]
 
     def _logistic(self, x):
         """激活函数"""
