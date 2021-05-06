@@ -36,8 +36,8 @@ def write_csv(aRow: list, filepath: str):
         csv_write.writerow(aRow)
 
 
-def save_model_B(data):
+def save_model_params(data, path):
     """Writing JSON data"""
     now = time.strftime("%Y%m%d%H%M%S", time.localtime())
-    with open("models/model-B/" + now + ".json", "w") as f:
+    with open(path + now + ".json", "w") as f:
         json.dump(data, f)

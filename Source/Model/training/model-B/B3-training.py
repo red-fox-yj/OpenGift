@@ -2,7 +2,7 @@ import pandas as pd
 import datetime
 
 from BPNN import nn_model, predict
-from utils.utils import write_csv
+from utils.utils import write_csv, save_model_params
 
 if __name__ == "__main__":
     # 读取数据
@@ -39,6 +39,11 @@ if __name__ == "__main__":
         + str(round((end_time - start_time).microseconds / 1000))
         + "ms"
     )
+    # 矩阵转二维列表便于输出保存
+    for item in parameters:
+        parameters[item] = parameters[item].tolist()
+    # 保存模型参数
+    save_model_params(parameters, "models/model-B/")
 
     # 对训练得到的模型进行测试
     data_test = pd.read_csv("samples/model-B/model-B3/B3-test-data.csv", header=None)
