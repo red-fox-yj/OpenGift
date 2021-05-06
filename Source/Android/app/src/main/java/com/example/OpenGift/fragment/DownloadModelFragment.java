@@ -41,7 +41,7 @@ public class DownloadModelFragment extends Fragment {
      * 文件下载
      */
     private void download(){
-        DownloadUtil.get().download("http://"+serverPath+"/BPNN", getContext().getExternalFilesDir("OpenGift").toString(),"BPNN.json",new DownloadUtil.OnDownloadListener() {
+        DownloadUtil.get().download("http://"+serverPath+"/model_params", getContext().getExternalFilesDir("OpenGift").toString(),"params.json",new DownloadUtil.OnDownloadListener() {
             @Override
             public void onDownloadSuccess() {
                 //成功

@@ -47,6 +47,8 @@ public class GiftListActivity extends AppCompatActivity {
         //获取模型输入单元信息
         Toast.makeText(this, Arrays.toString(getIntent().getDoubleArrayExtra("BPNN")), Toast.LENGTH_SHORT).show();
         calculate_BPNN(new Array2DRowRealMatrix(Objects.requireNonNull(getIntent().getDoubleArrayExtra("BPNN"))));
+        calculate_RBM(new Array2DRowRealMatrix(new double[][]{{1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1}}));
+
     }
 
     /**
@@ -101,14 +103,14 @@ public class GiftListActivity extends AppCompatActivity {
     /**
     读取json文件里面的模型参数数据
      */
-    public RealMatrix readParams_BPNN(String param) throws IOException, JSONException {
+    public RealMatrix readParams(String param) throws IOException, JSONException {
         InputStreamReader inputStreamReader;
-        File modelFile=new File(getExternalFilesDir("OpenGift").toString()+"/BPNN.json");
+        File modelFile=new File(getExternalFilesDir("OpenGift").toString()+"/params.json");
         if(modelFile.exists()){
             //优先读取sdcard下的json文件到文件输入流
             inputStreamReader = new InputStreamReader(new FileInputStream(modelFile), StandardCharsets.UTF_8);
         }else {
-            inputStreamReader = new InputStreamReader(getAssets().open("BPNN.json"), StandardCharsets.UTF_8);
+            inputStreamReader = new InputStreamReader(getAssets().open("params.json"), StandardCharsets.UTF_8);
         }
         BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
         String line;
@@ -140,6 +142,14 @@ public class GiftListActivity extends AppCompatActivity {
         double sinhx = ex-ey;
         double coshx = ex+ey;
         return sinhx/coshx;
+    }
+
+    /**
+     sigmoid函数
+     */
+    public double sigmoid(double value) {
+        double e = Math.pow(Math.E, -value);//e^(-x)
+        return 1/(1+e);
     }
 
     /**
@@ -184,7 +194,58 @@ public class GiftListActivity extends AppCompatActivity {
     }
 
     /**
-    BPNN计算结果
+    BPM计算结果
+     */
+    private double[] calculate_RBM(RealMatrix input) {
+        RealMatrix w = null;
+        RealMatrix a = null;
+        RealMatrix b = null;
+        try {
+            w = readParams("w");
+            a = readParams("a");
+            b = readParams("b");
+        } catch (IOException | JSONException e) {
+            e.printStackTrace();
+        }
+        //step1
+        RealMatrix hidden_activations = input.multiply(w).add(a);
+        //step2
+        double[][] temp = hidden_activations.getData();//把矩阵转化为数组进行运算
+        for (int i = 0; i < temp.length; i++) {
+            for (int j = 0; j < temp[i].length; j++) {
+                double randNum=Math.random();
+                if(sigmoid(temp[i][j])>randNum){
+                    temp[i][j] = 1;
+                }else {
+                    temp[i][j] = 0;
+                }
+            }
+        }
+        RealMatrix hidden_states = new Array2DRowRealMatrix(temp);
+        //step3
+        RealMatrix visible_activations = hidden_states.multiply(w.transpose()).add(b);
+        //step4
+        temp = visible_activations.getData();//把矩阵转化为数组进行运算
+        for (int i = 0; i < temp.length; i++) {
+            for (int j = 0; j < temp[i].length; j++) {
+                double randNum=Math.random();
+                if(sigmoid(temp[i][j])>randNum){
+                    temp[i][j] = 1;
+                }else {
+                    temp[i][j] = 0;
+                }
+            }
+        }
+        System.out.println("input:" + input.getRowDimension() + "," + input.getColumnDimension());
+        System.out.println("w1:" + w.getRowDimension() + "," + w.getColumnDimension());
+        System.out.println("b1:" + a.getRowDimension() + "," + a.getColumnDimension());
+        System.out.println("w2" + b.getRowDimension() + "," + b.getColumnDimension());
+        System.out.println("结果为:" + Arrays.toString(temp[0]));
+        return temp[0];
+    }
+
+    /**
+     BPNN计算结果
      */
     private double[] calculate_BPNN(RealMatrix input) {
         RealMatrix w1 = null;
@@ -192,10 +253,10 @@ public class GiftListActivity extends AppCompatActivity {
         RealMatrix w2 = null;
         RealMatrix b2 = null;
         try {
-            w1 = readParams_BPNN("w1");
-            b1 = readParams_BPNN("b1");
-            w2 = readParams_BPNN("w2");
-            b2 = readParams_BPNN("b2");
+            w1 = readParams("w1");
+            b1 = readParams("b1");
+            w2 = readParams("w2");
+            b2 = readParams("b2");
         } catch (IOException | JSONException e) {
             e.printStackTrace();
         }

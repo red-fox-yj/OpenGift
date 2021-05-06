@@ -107,7 +107,7 @@ public class TopicActivity  extends AppCompatActivity {
                     }else {
                         Intent newIntent = new Intent(TopicActivity.this, GiftListActivity.class);
                         //传递模型输入单元
-                        newIntent.putExtra("BPNN",concat(sexTopic.index,concat(ageTopic.index,hobbyTopic.index)));
+                        newIntent.putExtra("BPNN",concat(sexTopic.index,concat(ageTopic.index,concat(hobbyTopic.index,colorTopic.index))));
                         startActivity(newIntent);
                         finish();//将最上面的Activity移出栈，避免可以返回此页面
                     }

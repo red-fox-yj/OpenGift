@@ -16,7 +16,7 @@ import com.example.OpenGift.activity.MainActivity;
  */
 public class utils {
 
-    public static String serverPath="10.132.11.22:8001";
+    public static String serverPath="10.128.40.176:8001";
 
 
     /**
