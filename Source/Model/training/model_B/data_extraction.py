@@ -3,8 +3,7 @@ import pandas as pd
 import os
 import sys
 
-current_dir = os.getcwd()  # obtain work dir
-sys.path.append(current_dir)  # add work dir to sys path
+sys.path.append(os.getcwd())  # add work dir to sys path
 
 from constant import (
     B1_label_list,

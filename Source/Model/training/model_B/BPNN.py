@@ -1,14 +1,5 @@
-import pandas as pd
 import numpy as np
-import datetime
-import os
-import sys
-from pandas.plotting import radviz
 
-current_dir = os.getcwd()  # obtain work dir
-sys.path.append(current_dir)  # add work dir to sys path
-
-from constant import gift_list
 from utils.utils import print_intuitive
 import json
 

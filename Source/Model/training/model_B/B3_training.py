@@ -1,10 +1,11 @@
 import pandas as pd
 import datetime
 
-from BPNN import nn_model, predict
-from utils.utils import write_csv, save_model_params
+from .BPNN import nn_model, predict
+from utils.utils import save_model_params, write_csv
 
-if __name__ == "__main__":
+
+def _train_BPNN():
     # 读取数据
     data_train = pd.read_csv("samples/model-B/model-B3/B3-train-data.csv", header=None)
 
@@ -62,3 +63,4 @@ if __name__ == "__main__":
         time,
     ]
     write_csv(addRow + result, "models/BP参数调整记录.csv")
+    return parameters["w1"], parameters["b1"], parameters["w2"], parameters["b2"]
