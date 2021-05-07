@@ -148,6 +148,7 @@
                 android:textColor="@color/purple_700"
                 android:textSize="@dimen/_25sdp"
                 android:layout_gravity="center"
+                android:visibility="gone"
                 android:text="饰品"/>
 
             <com.balysv.materialripple.MaterialRippleLayout
@@ -163,6 +164,7 @@
                     android:background="@drawable/shape_button"
                     android:text="淘宝看看"
                     android:textColor="@color/white"
+                    android:visibility="gone"
                     android:textStyle="bold" />
 
             </com.balysv.materialripple.MaterialRippleLayout>

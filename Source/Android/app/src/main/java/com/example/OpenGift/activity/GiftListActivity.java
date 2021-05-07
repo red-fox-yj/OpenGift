@@ -6,6 +6,7 @@ import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -25,9 +26,12 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Objects;
+
+import static org.apache.commons.math3.stat.StatUtils.max;
 
 public class GiftListActivity extends AppCompatActivity {
     HashMap<Integer, String> giftIndex;
@@ -46,9 +50,9 @@ public class GiftListActivity extends AppCompatActivity {
         initView();
         //获取模型输入单元信息
         Toast.makeText(this, Arrays.toString(getIntent().getDoubleArrayExtra("BPNN")), Toast.LENGTH_SHORT).show();
-        calculate_BPNN(new Array2DRowRealMatrix(Objects.requireNonNull(getIntent().getDoubleArrayExtra("BPNN"))));
-        calculate_RBM(new Array2DRowRealMatrix(new double[][]{{1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1}}));
-
+        double[] result1=calculate_BPNN(new Array2DRowRealMatrix(Objects.requireNonNull(getIntent().getDoubleArrayExtra("BPNN"))));
+        double[] result2=calculate_RBM(new Array2DRowRealMatrix(new double[][]{{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}));
+        giftListCombination(result1,result2);
     }
 
     /**
@@ -289,5 +293,54 @@ public class GiftListActivity extends AppCompatActivity {
         System.out.println("b2:" + b2.getRowDimension() + "," + b2.getColumnDimension());
         System.out.println("结果为:" + Arrays.toString(temp[0]));
         return temp[0];
+    }
+
+    /**
+     * 礼物清单组合
+     * @param giftList_BPNN
+     * @param giftList_BPM
+     */
+    private void giftListCombination(double[] giftList_BPNN,double[] giftList_BPM){
+        // 先查找激活值最大的两个礼物类别
+        int indexMax1=0;
+        double numMax1=-999;
+        for(int i=0;i<giftList_BPNN.length;i++){
+            if(giftList_BPNN[i]>numMax1){
+                numMax1=giftList_BPNN[i];
+                indexMax1=i;
+            }
+        }
+        giftList_BPNN[indexMax1]=-999;
+        int indexMax2=0;
+        double numMax2=-999;
+        for(int i=0;i<giftList_BPNN.length;i++){
+            if(giftList_BPNN[i]>numMax2){
+                numMax2=giftList_BPNN[i];
+                indexMax2=i;
+            }
+        }
+        giftList_BPNN[indexMax1]=numMax1;
+        tv_giftList1.setText(giftIndex.get(indexMax1)+"、"+giftIndex.get(indexMax2));
+        tv_gift1.setText(giftIndex.get(indexMax1));
+        tv_gift2.setText(giftIndex.get(indexMax2));
+        //判断是否有习惯预测礼物类别生成
+        int indexMax3=-1;
+        double numMax3=-999;
+        for(int i=0;i<giftList_BPM.length;i++){
+            if(giftList_BPM[i]==1){
+                if(giftList_BPNN[i]>numMax3){
+                    numMax3=giftList_BPNN[i];
+                    indexMax3=i;
+                }
+            }
+        }
+        if(indexMax3==-1){
+            tv_giftList2.setText("未识别出您的礼物挑选习惯呢，多挑点礼物试试吧！");
+        }else {
+            tv_giftList2.setText(giftIndex.get(indexMax3));
+            tv_gift3.setVisibility(View.VISIBLE);
+            tv_gift3.setText(giftIndex.get(indexMax3));
+            findViewById(R.id.bt_to_gift3).setVisibility(View.VISIBLE);
+        }
     }
 }
