@@ -1,15 +1,16 @@
 package com.example.OpenGift.activity;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.View;
-import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.OpenGift.R;
@@ -26,12 +27,15 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Objects;
 
-import static org.apache.commons.math3.stat.StatUtils.max;
 
 public class GiftListActivity extends AppCompatActivity {
     HashMap<Integer, String> giftIndex;
@@ -48,18 +52,14 @@ public class GiftListActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gift_list);
         initView();
-        //获取模型输入单元信息
-        Toast.makeText(this, Arrays.toString(getIntent().getDoubleArrayExtra("BPNN")), Toast.LENGTH_SHORT).show();
-        double[] result1=calculate_BPNN(new Array2DRowRealMatrix(Objects.requireNonNull(getIntent().getDoubleArrayExtra("BPNN"))));
-        double[] result2=calculate_RBM(new Array2DRowRealMatrix(new double[][]{{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}));
-        giftListCombination(result1,result2);
+        generateGiftListMain();
     }
 
     /**
-    初始化
+     * 初始化
      */
-    private void initView(){
-        giftIndex= new HashMap<Integer, String>();
+    private void initView() {
+        giftIndex = new HashMap<Integer, String>();
         giftIndex.put(0, "洗护");
         giftIndex.put(1, "美妆用品");
         giftIndex.put(2, "男装");
@@ -76,23 +76,23 @@ public class GiftListActivity extends AppCompatActivity {
         giftIndex.put(13, "保健");
         giftIndex.put(14, "鲜花");
         giftIndex.put(15, "盆栽");
-        tv_giftList1=findViewById(R.id.tv_giftList1);
-        tv_giftList2=findViewById(R.id.tv_giftList2);
-        tv_gift1=findViewById(R.id.tv_gift1);
-        tv_gift2=findViewById(R.id.tv_gift2);
-        tv_gift3=findViewById(R.id.tv_gift3);
-        tv_headLine=findViewById(R.id.tv_headLine);
-        findViewById(R.id.bt_back).setOnClickListener(v->{
+        tv_giftList1 = findViewById(R.id.tv_giftList1);
+        tv_giftList2 = findViewById(R.id.tv_giftList2);
+        tv_gift1 = findViewById(R.id.tv_gift1);
+        tv_gift2 = findViewById(R.id.tv_gift2);
+        tv_gift3 = findViewById(R.id.tv_gift3);
+        tv_headLine = findViewById(R.id.tv_headLine);
+        findViewById(R.id.bt_back).setOnClickListener(v -> {
             //返回主页面
             finish();
         });
-        findViewById(R.id.bt_to_gift1).setOnClickListener(v->{
+        findViewById(R.id.bt_to_gift1).setOnClickListener(v -> {
             toTaoBao(tv_gift1.getText().toString());
         });
-        findViewById(R.id.bt_to_gift2).setOnClickListener(v->{
+        findViewById(R.id.bt_to_gift2).setOnClickListener(v -> {
             toTaoBao(tv_gift2.getText().toString());
         });
-        findViewById(R.id.bt_to_gift3).setOnClickListener(v->{
+        findViewById(R.id.bt_to_gift3).setOnClickListener(v -> {
             toTaoBao(tv_gift3.getText().toString());
         });
         //设置字体
@@ -105,21 +105,21 @@ public class GiftListActivity extends AppCompatActivity {
     }
 
     /**
-    读取json文件里面的模型参数数据
+     * 读取json文件里面的模型参数数据
      */
     public RealMatrix readParams(String param) throws IOException, JSONException {
         InputStreamReader inputStreamReader;
-        File modelFile=new File(getExternalFilesDir("OpenGift").toString()+"/params.json");
-        if(modelFile.exists()){
+        File modelFile = new File(getExternalFilesDir("OpenGift").toString() + "/params.json");
+        if (modelFile.exists()) {
             //优先读取sdcard下的json文件到文件输入流
             inputStreamReader = new InputStreamReader(new FileInputStream(modelFile), StandardCharsets.UTF_8);
-        }else {
+        } else {
             inputStreamReader = new InputStreamReader(getAssets().open("params.json"), StandardCharsets.UTF_8);
         }
         BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
         String line;
         StringBuilder stringBuilder = new StringBuilder();
-        while((line = bufferedReader.readLine()) != null) {
+        while ((line = bufferedReader.readLine()) != null) {
             stringBuilder.append(line);
         }
         bufferedReader.close();
@@ -129,76 +129,17 @@ public class GiftListActivity extends AppCompatActivity {
         //将JSONArray转数组
         double[][] params = new double[jsonArray.length()][jsonArray.getJSONArray(0).length()];
         for (int i = 0; i < jsonArray.length(); i++) {
-            for(int j=0;j<jsonArray.getJSONArray(i).length();j++){
-                params[i][j]=jsonArray.getJSONArray(i).getDouble(j);
+            for (int j = 0; j < jsonArray.getJSONArray(i).length(); j++) {
+                params[i][j] = jsonArray.getJSONArray(i).getDouble(j);
             }
         }
         //将数组转化为矩阵
         return new Array2DRowRealMatrix(params);
     }
 
-    /**
-    双曲正切函数
-     */
-    public double tanh(double value) {
-        double ex = Math.pow(Math.E, value);// e^x
-        double ey = Math.pow(Math.E, -value);//e^(-x)
-        double sinhx = ex-ey;
-        double coshx = ex+ey;
-        return sinhx/coshx;
-    }
 
     /**
-     sigmoid函数
-     */
-    public double sigmoid(double value) {
-        double e = Math.pow(Math.E, -value);//e^(-x)
-        return 1/(1+e);
-    }
-
-    /**
-     * 检查是否安装了淘宝
-     * @param packageName
-     * @return
-     */
-    public boolean checkPackage(String packageName)
-    {
-        if (packageName == null || "".equals(packageName))
-            return false;
-        try
-        {
-            this.getPackageManager().getApplicationInfo(packageName, PackageManager
-                    .GET_UNINSTALLED_PACKAGES);
-            return true;
-        }
-        catch (PackageManager.NameNotFoundException e)
-        {
-            return false;
-        }
-    }
-
-    /**
-     * 跳转淘宝
-     */
-    void toTaoBao(String giftClass){
-        if (!checkPackage("com.taobao.taobao")){
-            Toast.makeText(GiftListActivity.this,"请安装淘宝app！",Toast.LENGTH_LONG).show();
-            Intent intent=new Intent(GiftListActivity.this,WebTaobaoActivity.class);
-            intent.putExtra("url","https://item.taobao.com/item.htm?spm=a1z0d.6639537.1997196601.14.45d07484uw9hPZ&id=565080000925");
-            startActivity(intent);
-            return;
-        }
-        String tbPath="https://s.taobao.com/search?q="+giftClass+"&imgfile=&commend=all&ssid=s5-e&search_type=item&sourceId=tb.index&spm=a21bo.2017.201856-taobao-item.1&ie=utf8&initiative_id=tbindexz_20170306";
-        Intent intent = new Intent();
-        intent.setAction("Android.intent.action.VIEW");
-        Uri uri = Uri.parse(tbPath); // 商品地址
-        intent.setData(uri);//com.taobao.search.sf.MainSearchResultActivity
-        intent.setClassName("com.taobao.taobao", "com.taobao.search.sf.MainSearchResultActivity");
-        startActivity(intent);
-    }
-
-    /**
-    BPM计算结果
+     * BPM计算结果
      */
     private double[] calculate_RBM(RealMatrix input) {
         RealMatrix w = null;
@@ -217,10 +158,10 @@ public class GiftListActivity extends AppCompatActivity {
         double[][] temp = hidden_activations.getData();//把矩阵转化为数组进行运算
         for (int i = 0; i < temp.length; i++) {
             for (int j = 0; j < temp[i].length; j++) {
-                double randNum=Math.random();
-                if(sigmoid(temp[i][j])>randNum){
+                double randNum = Math.random();
+                if (sigmoid(temp[i][j]) > randNum) {
                     temp[i][j] = 1;
-                }else {
+                } else {
                     temp[i][j] = 0;
                 }
             }
@@ -232,10 +173,10 @@ public class GiftListActivity extends AppCompatActivity {
         temp = visible_activations.getData();//把矩阵转化为数组进行运算
         for (int i = 0; i < temp.length; i++) {
             for (int j = 0; j < temp[i].length; j++) {
-                double randNum=Math.random();
-                if(sigmoid(temp[i][j])>randNum){
+                double randNum = Math.random();
+                if (sigmoid(temp[i][j]) > randNum) {
                     temp[i][j] = 1;
-                }else {
+                } else {
                     temp[i][j] = 0;
                 }
             }
@@ -249,7 +190,7 @@ public class GiftListActivity extends AppCompatActivity {
     }
 
     /**
-     BPNN计算结果
+     * BPNN计算结果
      */
     private double[] calculate_BPNN(RealMatrix input) {
         RealMatrix w1 = null;
@@ -296,51 +237,252 @@ public class GiftListActivity extends AppCompatActivity {
     }
 
     /**
-     * 礼物清单组合
-     * @param giftList_BPNN
-     * @param giftList_BPM
+     * 生成礼物清单统一入口
      */
-    private void giftListCombination(double[] giftList_BPNN,double[] giftList_BPM){
+    private void generateGiftListMain() {
+        //BPNN计算
+        double[] giftList_BPNN = calculate_BPNN(new Array2DRowRealMatrix(Objects.requireNonNull(getIntent().getDoubleArrayExtra("BPNN"))));
         // 先查找激活值最大的两个礼物类别
-        int indexMax1=0;
-        double numMax1=-999;
-        for(int i=0;i<giftList_BPNN.length;i++){
-            if(giftList_BPNN[i]>numMax1){
-                numMax1=giftList_BPNN[i];
-                indexMax1=i;
+        int indexMax1 = 0;
+        double numMax1 = -999;
+        for (int i = 0; i < giftList_BPNN.length; i++) {
+            if (giftList_BPNN[i] > numMax1) {
+                numMax1 = giftList_BPNN[i];
+                indexMax1 = i;
             }
         }
-        giftList_BPNN[indexMax1]=-999;
-        int indexMax2=0;
-        double numMax2=-999;
-        for(int i=0;i<giftList_BPNN.length;i++){
-            if(giftList_BPNN[i]>numMax2){
-                numMax2=giftList_BPNN[i];
-                indexMax2=i;
+        giftList_BPNN[indexMax1] = -999;
+        int indexMax2 = 0;
+        double numMax2 = -999;
+        for (int i = 0; i < giftList_BPNN.length; i++) {
+            if (giftList_BPNN[i] > numMax2) {
+                numMax2 = giftList_BPNN[i];
+                indexMax2 = i;
             }
         }
-        giftList_BPNN[indexMax1]=numMax1;
-        tv_giftList1.setText(giftIndex.get(indexMax1)+"、"+giftIndex.get(indexMax2));
+        giftList_BPNN[indexMax1] = numMax1;
+        //更新UI
+        tv_giftList1.setText(giftIndex.get(indexMax1) + "、" + giftIndex.get(indexMax2));
         tv_gift1.setText(giftIndex.get(indexMax1));
         tv_gift2.setText(giftIndex.get(indexMax2));
+
+        //新建线程查询礼物挑选记录并生成计算结果
+        Thread dbThread = new Thread() {
+            @Override
+            public void run() {
+                //连接数据库
+                try {
+                    Class.forName("com.mysql.jdbc.Driver");//动态加载类
+                } catch (ClassNotFoundException e) {
+                    e.printStackTrace();
+                }
+                Connection connection = null;
+                //连接数据库
+                try {
+                    connection = (Connection) DriverManager.getConnection("jdbc:mysql://cdb-g76irqy0.cd.tencentcdb.com:10186/mysql", "root", "red-fox-yj2020");
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+                if (connection != null) {
+                    Statement stmt = null; //根据返回的Connection对象创建 Statement对象
+                    try {
+                        stmt = connection.createStatement();
+                    } catch (SQLException e) {
+                        e.printStackTrace();
+                    }
+                    SharedPreferences sp = Objects.requireNonNull(getSharedPreferences("open_gift", Context.MODE_PRIVATE));
+                    String sp_id = sp.getString("id", null);
+                    String sql = "SELECT record FROM GIFT_RECORDS WHERE  id =" + "'" + sp_id + "'"; //要执行的sql语句
+                    System.out.println(sql);
+                    try {
+                        ResultSet result = stmt.executeQuery(sql); //使用executeQury方法执行sql语句 返回ResultSet对象 即查询的结果
+                        if (result.next()) {
+                            result.first();//恢复游标位置
+                            //在UI线程中执行
+                            statisticsGenerateGiftHabitList(result, giftList_BPNN);
+                        } else {
+                            runOnUiThread(() -> {
+                                tv_giftList2.setText("未识别出您的礼物挑选习惯呢，多挑点礼物试试吧！");
+                            });
+                        }
+                        result.close();
+                    } catch (SQLException e) {
+                        //数据库查询失败
+                        runOnUiThread(() -> {
+                            tv_giftList2.setText("数据库查询失败," + e.toString());
+                            e.printStackTrace();
+                        });
+                    }
+                    try {//释放链接
+                        connection.close();
+                    } catch (SQLException e) {
+                        e.printStackTrace();
+                    }
+                } else {
+                    runOnUiThread(() -> {
+                        tv_giftList2.setText("数据库连接失败");
+                    });
+                }
+            }
+        };
+        if (isLogin()) {
+            dbThread.start();
+        } else {
+            tv_giftList2.setText("您还未登录哦！");
+        }
+    }
+
+
+    /**
+     * 根据统计得到的礼物挑选记录生成礼物习惯
+     *
+     * @param giftHabit
+     * @return
+     */
+    private double[] generateGiftHabitList(int[] giftHabit) {
+        // 查找礼物挑选次数最多的三个礼物类别
+        int indexMax1 = 0;
+        int numMax1 = -999;
+        for (int i = 0; i < giftHabit.length; i++) {
+            if (giftHabit[i] > numMax1) {
+                numMax1 = giftHabit[i];
+                indexMax1 = i;
+            }
+        }
+        giftHabit[indexMax1] = -999;
+        int indexMax2 = 0;
+        int numMax2 = -999;
+        for (int i = 0; i < giftHabit.length; i++) {
+            if (giftHabit[i] > numMax2) {
+                numMax2 = giftHabit[i];
+                indexMax2 = i;
+            }
+        }
+        giftHabit[indexMax2] = -999;
+        int indexMax3 = 0;
+        int numMax3 = -999;
+        for (int i = 0; i < giftHabit.length; i++) {
+            if (giftHabit[i] > numMax3) {
+                numMax3 = giftHabit[i];
+                indexMax3 = i;
+            }
+        }
+        double[] habitGenerate = new double[]{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+        habitGenerate[indexMax1] = 1;
+        habitGenerate[indexMax2] = 1;
+        habitGenerate[indexMax3] = 1;
+        return habitGenerate;
+    }
+
+    /**
+     * 统计生成送礼习惯礼物清单，并更新UI
+     *
+     * @param result
+     * @param giftList_BPNN
+     * @throws SQLException
+     */
+    private void statisticsGenerateGiftHabitList(ResultSet result, double[] giftList_BPNN) throws SQLException {
+        int[] giftHabit = new int[]{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+        //统计礼物挑选记录
+        do {
+            for (int i = 0; i < 16; i++) {
+                if (result.getObject(1).toString().charAt(i) == '1') {
+                    giftHabit[i]++;
+                }
+            }
+        } while (result.next());
+        //根据送礼习惯生成预测的礼物清单
+        double[] giftList_BPM = calculate_RBM(new Array2DRowRealMatrix(new double[][]{generateGiftHabitList(giftHabit)}));
         //判断是否有习惯预测礼物类别生成
-        int indexMax3=-1;
-        double numMax3=-999;
-        for(int i=0;i<giftList_BPM.length;i++){
-            if(giftList_BPM[i]==1){
-                if(giftList_BPNN[i]>numMax3){
-                    numMax3=giftList_BPNN[i];
-                    indexMax3=i;
+        int indexMax = -1;
+        double numMax = -999;
+        for (int i = 0; i < giftList_BPM.length; i++) {
+            if (giftList_BPM[i] == 1) {
+                if (giftList_BPNN[i] > numMax) {
+                    numMax = giftList_BPNN[i];
+                    indexMax = i;
                 }
             }
         }
-        if(indexMax3==-1){
-            tv_giftList2.setText("未识别出您的礼物挑选习惯呢，多挑点礼物试试吧！");
-        }else {
-            tv_giftList2.setText(giftIndex.get(indexMax3));
-            tv_gift3.setVisibility(View.VISIBLE);
-            tv_gift3.setText(giftIndex.get(indexMax3));
-            findViewById(R.id.bt_to_gift3).setVisibility(View.VISIBLE);
+        int finalIndexMax = indexMax;
+        runOnUiThread(() -> {
+            if (finalIndexMax == -1) {
+                tv_giftList2.setText("未识别出您的礼物挑选习惯呢，多挑点礼物试试吧！");
+            } else {
+                tv_giftList2.setText(giftIndex.get(finalIndexMax));
+                tv_gift3.setVisibility(View.VISIBLE);
+                tv_gift3.setText(giftIndex.get(finalIndexMax));
+                findViewById(R.id.bt_to_gift3).setVisibility(View.VISIBLE);
+            }
+        });
+    }
+
+    /**
+     * 双曲正切函数
+     */
+    public double tanh(double value) {
+        double ex = Math.pow(Math.E, value);// e^x
+        double ey = Math.pow(Math.E, -value);//e^(-x)
+        double sinhx = ex - ey;
+        double coshx = ex + ey;
+        return sinhx / coshx;
+    }
+
+    /**
+     * sigmoid函数
+     */
+    public double sigmoid(double value) {
+        double e = Math.pow(Math.E, -value);//e^(-x)
+        return 1 / (1 + e);
+    }
+
+    /**
+     * 检查是否安装了淘宝
+     *
+     * @param packageName
+     * @return
+     */
+    public boolean checkPackage(String packageName) {
+        if (packageName == null || "".equals(packageName))
+            return false;
+        try {
+            this.getPackageManager().getApplicationInfo(packageName, PackageManager
+                    .GET_UNINSTALLED_PACKAGES);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
         }
     }
+
+    /**
+     * 跳转淘宝
+     */
+    void toTaoBao(String giftClass) {
+        if (!checkPackage("com.taobao.taobao")) {
+            Toast.makeText(GiftListActivity.this, "请安装淘宝app！", Toast.LENGTH_LONG).show();
+            Intent intent = new Intent(GiftListActivity.this, WebTaobaoActivity.class);
+            intent.putExtra("url", "https://item.taobao.com/item.htm?spm=a1z0d.6639537.1997196601.14.45d07484uw9hPZ&id=565080000925");
+            startActivity(intent);
+            return;
+        }
+        String tbPath = "https://s.taobao.com/search?q=" + giftClass + "&imgfile=&commend=all&ssid=s5-e&search_type=item&sourceId=tb.index&spm=a21bo.2017.201856-taobao-item.1&ie=utf8&initiative_id=tbindexz_20170306";
+        Intent intent = new Intent();
+        intent.setAction("Android.intent.action.VIEW");
+        Uri uri = Uri.parse(tbPath); // 商品地址
+        intent.setData(uri);//com.taobao.search.sf.MainSearchResultActivity
+        intent.setClassName("com.taobao.taobao", "com.taobao.search.sf.MainSearchResultActivity");
+        startActivity(intent);
+    }
+
+    /**
+     * 判断用户是否登录
+     */
+    private boolean isLogin() {
+        SharedPreferences sp = getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+        String sp_name = sp.getString("id", null);
+        String sp_password = sp.getString("password", null);
+        String sp_email = sp.getString("email", null);
+        return sp_name != null && sp_password != null && sp_email != null;
+    }
+
 }

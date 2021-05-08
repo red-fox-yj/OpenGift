@@ -186,6 +186,7 @@
                 android:textStyle="bold"/>
 
         </com.balysv.materialripple.MaterialRippleLayout>
+
     </LinearLayout>
 
 </ScrollView>
