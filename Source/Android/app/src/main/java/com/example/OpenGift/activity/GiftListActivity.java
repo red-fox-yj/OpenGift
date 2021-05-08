@@ -32,13 +32,16 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.text.SimpleDateFormat;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Objects;
 
 
 public class GiftListActivity extends AppCompatActivity {
     HashMap<Integer, String> giftIndex;
+    HashMap<String, Integer> giftIndexReversal;
     TextView tv_giftList1;
     TextView tv_giftList2;
     TextView tv_gift1;
@@ -76,6 +79,24 @@ public class GiftListActivity extends AppCompatActivity {
         giftIndex.put(13, "保健");
         giftIndex.put(14, "鲜花");
         giftIndex.put(15, "盆栽");
+
+        giftIndexReversal = new HashMap<String, Integer>();
+        giftIndexReversal.put("洗护",0);
+        giftIndexReversal.put("美妆用品",1);
+        giftIndexReversal.put("男装",2);
+        giftIndexReversal.put("女装",3);
+        giftIndexReversal.put("运动用品",4);
+        giftIndexReversal.put("数码",5);
+        giftIndexReversal.put( "手机",6);
+        giftIndexReversal.put( "电器",7);
+        giftIndexReversal.put( "食品",8);
+        giftIndexReversal.put( "箱包",9);
+        giftIndexReversal.put( "鞋靴",10);
+        giftIndexReversal.put("饰品",11);
+        giftIndexReversal.put( "车品",12);
+        giftIndexReversal.put("保健",13);
+        giftIndexReversal.put("鲜花",14);
+        giftIndexReversal.put("盆栽",15);
         tv_giftList1 = findViewById(R.id.tv_giftList1);
         tv_giftList2 = findViewById(R.id.tv_giftList2);
         tv_gift1 = findViewById(R.id.tv_gift1);
@@ -88,12 +109,21 @@ public class GiftListActivity extends AppCompatActivity {
         });
         findViewById(R.id.bt_to_gift1).setOnClickListener(v -> {
             toTaoBao(tv_gift1.getText().toString());
+            if(isLogin()){
+                saveGiftRecords(tv_gift1);
+            }
         });
         findViewById(R.id.bt_to_gift2).setOnClickListener(v -> {
             toTaoBao(tv_gift2.getText().toString());
+            if(isLogin()){
+                saveGiftRecords(tv_gift2);
+            }
         });
         findViewById(R.id.bt_to_gift3).setOnClickListener(v -> {
             toTaoBao(tv_gift3.getText().toString());
+            if(isLogin()){
+                saveGiftRecords(tv_gift3);
+            }
         });
         //设置字体
         //汉仪尚巍手书
@@ -415,6 +445,73 @@ public class GiftListActivity extends AppCompatActivity {
                 findViewById(R.id.bt_to_gift3).setVisibility(View.VISIBLE);
             }
         });
+    }
+
+    /**
+     * 保存用户的礼物挑选记录
+     * @param tv_gift
+     */
+    private void saveGiftRecords(TextView tv_gift){
+        StringBuilder record = new StringBuilder("0000000000000000");
+        record.replace(giftIndexReversal.get(tv_gift.getText().toString()),giftIndexReversal.get(tv_gift.getText().toString())+1,"1");
+        //新建线程插入礼物挑选记录
+        new Thread() {
+            @Override
+            public void run() {
+                //连接数据库
+                try {
+                    Class.forName("com.mysql.jdbc.Driver");//动态加载类
+                } catch (ClassNotFoundException e) {
+                    e.printStackTrace();
+                }
+                Connection connection = null;
+                //连接数据库
+                try {
+                    connection = (Connection) DriverManager.getConnection("jdbc:mysql://cdb-g76irqy0.cd.tencentcdb.com:10186/mysql", "root", "red-fox-yj2020");
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+                if (connection != null) {
+                    Statement stmt = null; //根据返回的Connection对象创建 Statement对象
+                    try {
+                        stmt = connection.createStatement();
+                    } catch (SQLException e) {
+                        e.printStackTrace();
+                    }
+                    SharedPreferences sp = Objects.requireNonNull(getSharedPreferences("open_gift", Context.MODE_PRIVATE));
+                    String sp_id = sp.getString("id", null);
+                    Date time=new Date();
+                    SimpleDateFormat timeFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                    String sql = "INSERT INTO GIFT_RECORDS (id,record,time) VALUES ("+ "'" + sp_id + "',"+"'" + record + "',"+"'" + timeFormat.format(time) + "'"+")"; //要执行的sql语句
+                    System.out.println(sql);
+                    try {
+                        if (stmt.executeUpdate(sql)==1) {
+                            runOnUiThread(()->{
+                                Toast.makeText(getApplicationContext(), "礼物挑选记录上传成功", Toast.LENGTH_SHORT).show();
+                            });
+                        } else {runOnUiThread(()->{
+                                Toast.makeText(getApplicationContext(), "未知原因，数据库插入失败", Toast.LENGTH_SHORT).show();
+                            });
+                        }
+                    } catch (SQLException e) {
+                        //数据库插入失败
+                        runOnUiThread(()->{
+                            Toast.makeText(getApplicationContext(), "数据库插入失败"+e.toString(), Toast.LENGTH_SHORT).show();
+                        });
+                        e.printStackTrace();
+                    }
+                    try {//释放链接
+                        connection.close();
+                    } catch (SQLException e) {
+                        e.printStackTrace();
+                    }
+                } else {
+                    runOnUiThread(()->{
+                        Toast.makeText(getApplicationContext(), "数据库连接失败", Toast.LENGTH_SHORT).show();
+                    });
+                }
+            }
+        }.start();
     }
 
     /**

@@ -1,6 +1,7 @@
 package com.example.OpenGift.fragment;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -13,6 +14,8 @@ import androidx.fragment.app.Fragment;
 
 import com.example.OpenGift.R;
 import com.example.OpenGift.activity.MainActivity;
+import com.example.OpenGift.activity.UserForgetActivity;
+import com.example.OpenGift.activity.UserRegisterActivity;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -46,17 +49,14 @@ public class UserEnterFragment extends Fragment {
             login();
         });
         fragmentView.findViewById(R.id.bt_register).setOnClickListener(v->{
-            //跳转到注册片段
-            MainActivity activity = (MainActivity) getActivity();
-            assert activity != null;
-            activity.setTabSelection(4);
+            //跳转到注册页面
+            Intent newIntent =new Intent(getActivity(), UserRegisterActivity.class);
+            startActivity(newIntent);
         });
         fragmentView.findViewById(R.id.bt_forget_password).setOnClickListener(v->{
-            //跳转到修改密码片段
-            //跳转到注册片段
-            MainActivity activity = (MainActivity) getActivity();
-            assert activity != null;
-            activity.setTabSelection(5);
+            //跳转到忘记密码页面
+            Intent newIntent =new Intent(getActivity(), UserForgetActivity.class);
+            startActivity(newIntent);
         });
     }
 

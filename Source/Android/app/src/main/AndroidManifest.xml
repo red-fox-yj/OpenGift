@@ -15,7 +15,7 @@
         android:supportsRtl="true"
         android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/Theme.Android">
-        <activity android:name="com.example.OpenGift.activity.MainActivity">
+        <activity android:name="com.example.OpenGift.activity.MainActivity" android:launchMode="singleTask">
         </activity>
         <activity android:name="com.example.OpenGift.activity.TopicActivity">
         </activity>
@@ -23,9 +23,15 @@
         </activity>
         <activity android:name="com.example.OpenGift.activity.GiftListActivity">
         </activity>
+        <activity android:name="com.example.OpenGift.activity.UserModifyActivity">
+        </activity>
+        <activity android:name="com.example.OpenGift.activity.UserForgetActivity">
+        </activity>
+        <activity android:name="com.example.OpenGift.activity.UserRegisterActivity">
+        </activity>
         <activity android:name="com.example.OpenGift.activity.WelcomeActivity" >
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+                <action android:name="android.intent.action.MAIN"/>
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>

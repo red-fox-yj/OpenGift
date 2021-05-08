@@ -81,16 +81,10 @@
         android:textStyle="bold"
         android:textAlignment="center"
         android:textSize="@dimen/_20sdp"/>
-
-    <EditText
-        android:id="@+id/editTextTextPersonName"
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:ems="10"
-        android:textSize="@dimen/_13sdp"
-        android:clickable="false"
-        android:cursorVisible="false"
-        android:focusable="false"
-        android:focusableInTouchMode="false"
-        android:text="2021-04-21-09-50：洗护、美妆、饰品\n2021-04-21-09-56：女装、美妆、饰品\n2021-04-24-08-50：男装、洗护、饰品\n" />
+        android:textStyle="bold"
+        android:text="查询中..."
+        android:id="@+id/tv_records"/>
 </LinearLayout>

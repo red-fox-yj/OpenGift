@@ -14,7 +14,7 @@ import com.example.OpenGift.widget.topic.*;
 /*
 答题活动
  */
-public class TopicActivity  extends AppCompatActivity {
+public class    TopicActivity  extends AppCompatActivity {
     private TranslateAnimation mHiddenAction;
     private TranslateAnimation mShowAction;
     sexTopicView sexTopic;

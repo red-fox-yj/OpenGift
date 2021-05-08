@@ -37,6 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/tv_giftList1"
+            android:text="计算中..."
             android:textStyle="bold"
             android:textAlignment="center"
             android:textColor="@color/purple_700"
@@ -56,7 +57,7 @@
             android:layout_height="wrap_content"
             android:id="@+id/tv_giftList2"
             android:textStyle="bold"
-            android:text="饰品"
+            android:text="计算中..."
             android:textAlignment="center"
             android:textColor="@color/purple_700"
             android:textSize="@dimen/_16sdp"/>
@@ -82,7 +83,7 @@
                 android:textColor="@color/purple_700"
                 android:textSize="@dimen/_25sdp"
                 android:layout_gravity="center"
-                android:text="洗护"/>
+                android:text="计算中..."/>
 
             <com.balysv.materialripple.MaterialRippleLayout
                 android:layout_width="wrap_content"
@@ -115,7 +116,7 @@
                 android:textColor="@color/purple_700"
                 android:textSize="@dimen/_25sdp"
                 android:layout_gravity="center"
-                android:text="美妆"/>
+                android:text="计算中..."/>
 
             <com.balysv.materialripple.MaterialRippleLayout
                 android:layout_width="wrap_content"
@@ -149,7 +150,7 @@
                 android:textSize="@dimen/_25sdp"
                 android:layout_gravity="center"
                 android:visibility="gone"
-                android:text="饰品"/>
+                android:text="计算中..."/>
 
             <com.balysv.materialripple.MaterialRippleLayout
                 android:layout_width="wrap_content"

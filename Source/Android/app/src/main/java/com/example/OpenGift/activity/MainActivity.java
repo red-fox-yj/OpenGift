@@ -166,21 +166,18 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
     public void setTabSelection(int index) {
         // 每次选中之前先清除掉上次的选中状态
         clearSelection();
-        // 开启一个Fragment事务来清除片段
-        FragmentTransaction removeTransaction = fragmentManager.beginTransaction();
-        if (userRegisterFragment != null) {
-            removeTransaction.remove(userRegisterFragment);
-        }
-        if (userForgetPasswordFragment != null) {
-            removeTransaction.remove(userForgetPasswordFragment);
-        }
-        if (userModifyFragment != null) {
-            removeTransaction.remove(userModifyFragment);
-        }
-        if (userPageFragment != null) {
-            removeTransaction.remove(userPageFragment);
-        }
-        removeTransaction.commit();
+//        // 开启一个Fragment事务来清除片段
+//        FragmentTransaction removeTransaction = fragmentManager.beginTransaction();
+//        if (userRegisterFragment != null) {
+//            removeTransaction.remove(userRegisterFragment);
+//        }
+//        if (userForgetPasswordFragment != null) {
+//            removeTransaction.remove(userForgetPasswordFragment);
+//        }
+//        if (userModifyFragment != null) {
+//            removeTransaction.remove(userModifyFragment);
+//        }
+//        removeTransaction.commit();
         // 开启一个Fragment事务
         FragmentTransaction transaction = fragmentManager.beginTransaction();
         // 先隐藏掉所有的Fragment，以防止有多个Fragment显示在界面上的情况
@@ -201,7 +198,7 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                 }
                 break;
             case 1:
-                // 当点击了历史tab时，改变控件的文字颜色
+                // 当点击了模型tab时，改变控件的文字颜色
                 historyLayout.setBackgroundColor(Color.parseColor("#afeeee"));
                 historyText.setTextColor(Color.WHITE);
                 if (downloadModelFragment == null) {
@@ -242,34 +239,39 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                     }
                 }else{
                     //用户已登录
-                    userPageFragment = new UserPageFragment();
-                    transaction.add(R.id.fragment, userPageFragment);
+                    if (userPageFragment == null) {
+                        // 如果UserFragment为空，则创建一个并添加到界面上
+                        userPageFragment = new UserPageFragment();
+                        transaction.add(R.id.fragment, userPageFragment);
+                    } else {
+                        // 如果UserFragment不为空，则直接将它显示出来
+                        transaction.show(userPageFragment);
+                    }
                 }
                 break;
-            case 4:
-                userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
-                userText.setTextColor(Color.WHITE);
-                //用户注册
-                userRegisterFragment = new UserRegisterFragment();
-                transaction.add(R.id.fragment, userRegisterFragment);
-                break;
-            case 5:
-                userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
-                userText.setTextColor(Color.WHITE);
-                //用户忘记密码
-                userForgetPasswordFragment = new UserForgetPasswordFragment();
-                transaction.add(R.id.fragment, userForgetPasswordFragment);
-                break;
-            case 6:
-                userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
-                userText.setTextColor(Color.WHITE);
-                //用户修改用户名密码
-                userModifyFragment = new UserModifyFragment();
-                transaction.add(R.id.fragment, userModifyFragment);
-                break;
+//            case 4:
+//                userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
+//                userText.setTextColor(Color.WHITE);
+//                //用户注册
+//                userRegisterFragment = new UserRegisterFragment();
+//                transaction.add(R.id.fragment, userRegisterFragment);
+//                break;
+//            case 5:
+//                userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
+//                userText.setTextColor(Color.WHITE);
+//                //用户忘记密码
+//                userForgetPasswordFragment = new UserForgetPasswordFragment();
+//                transaction.add(R.id.fragment, userForgetPasswordFragment);
+//                break;
+//            case 6:
+//                userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
+//                userText.setTextColor(Color.WHITE);
+//                //用户修改用户名密码
+//                userModifyFragment = new UserModifyFragment();
+//                transaction.add(R.id.fragment, userModifyFragment);
+//                break;
         }
         transaction.commit();
-        System.out.println(0);
     }
 
     /*
