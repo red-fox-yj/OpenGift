@@ -45,22 +45,6 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
     private UserPageFragment userPageFragment;
 
     /**
-     * 用于展示用户注册的Fragment
-     */
-    private UserRegisterFragment userRegisterFragment;
-
-    /**
-     * 用于展示用户忘记密码的Fragment
-     */
-    private UserForgetPasswordFragment userForgetPasswordFragment;
-
-    /**
-     * 用于展示用户修改用户名密码的Fragment
-     */
-    private UserModifyFragment userModifyFragment;
-
-
-    /**
      * 礼物界面布局
      */
     private RelativeLayout giftLayout;

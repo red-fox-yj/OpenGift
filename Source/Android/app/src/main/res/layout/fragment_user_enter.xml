@@ -34,8 +34,9 @@
         <EditText
             android:layout_width="@dimen/_200sdp"
             android:layout_height="wrap_content"
-            android:id="@+id/et_id"
-            />
+            android:inputType="text"
+            android:lines="1"
+            android:id="@+id/et_id" />
     </LinearLayout>
 
     <TextView

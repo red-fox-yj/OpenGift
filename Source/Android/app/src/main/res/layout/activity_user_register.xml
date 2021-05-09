@@ -19,12 +19,14 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="新用户名:"
+            android:text="用户名:"
             android:textSize="@dimen/_20sdp"
             android:textStyle="bold"/>
 
         <EditText
             android:id="@+id/et_id"
+            android:inputType="text"
+            android:lines="1"
             android:layout_width="@dimen/_200sdp"
             android:layout_height="wrap_content"
             android:textSize="@dimen/_20sdp" />
@@ -38,34 +40,16 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="新密码:"
+            android:text="邮箱:"
             android:textSize="@dimen/_20sdp"
             android:textStyle="bold"/>
 
         <EditText
-            android:id="@+id/et_password"
             android:layout_width="@dimen/_200sdp"
-            android:layout_height="62dp"
-            android:inputType="textPassword"
-            android:textSize="@dimen/_15sdp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <TextView
-            android:layout_width="wrap_content"
+            android:inputType="text"
+            android:lines="1"
             android:layout_height="wrap_content"
-            android:text="验证码:"
-            android:textSize="@dimen/_20sdp"
-            android:textStyle="bold"/>
-
-        <EditText
-            android:layout_width="@dimen/_180sdp"
-            android:layout_height="wrap_content"
-            android:id="@+id/et_verification"
+            android:id="@+id/et_email"
             android:textSize="@dimen/_20sdp" />
 
         <com.balysv.materialripple.MaterialRippleLayout
@@ -86,6 +70,49 @@
         </com.balysv.materialripple.MaterialRippleLayout>
 
     </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="验证码:"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:layout_width="@dimen/_200sdp"
+            android:inputType="text"
+            android:lines="1"
+            android:layout_height="wrap_content"
+            android:id="@+id/et_verification"
+            android:textSize="@dimen/_20sdp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="密码:"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:layout_width="@dimen/_200sdp"
+            android:layout_height="wrap_content"
+            android:id="@+id/et_password"
+            android:textSize="@dimen/_15sdp"
+            android:inputType="textPassword"/>
+    </LinearLayout>
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -103,11 +130,11 @@
         <Button
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="修改"
+            android:text="注册"
             android:background="@drawable/shape_button"
             android:textColor="@color/white"
             android:textSize="@dimen/_18sdp"
-            android:id="@+id/bt_modify"
+            android:id="@+id/bt_register"
             android:textStyle="bold"/>
     </com.balysv.materialripple.MaterialRippleLayout>
 

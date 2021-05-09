@@ -1,90 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_20sdp"/>
-
-    <ImageView
-        android:layout_width="@dimen/_120sdp"
-        android:layout_height="@dimen/_120sdp"
-        android:src="@drawable/ic_opengift"
-        android:layout_gravity="center"/>
-
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Welcome!"
-        android:textColor="@color/purple_700"
-        android:textStyle="bold"
-        android:textAlignment="center"
-        android:textSize="@dimen/_25sdp"/>
+        android:orientation="vertical">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:id="@+id/tv_id"
-        android:text="test"
-        android:textStyle="bold"
-        android:textAlignment="center"
-        android:textSize="@dimen/_20sdp"/>
+        <ImageView
+            android:layout_width="@dimen/_120sdp"
+            android:layout_height="@dimen/_120sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_opengift" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:id="@+id/tv_email"
-        android:text="test@whu.edu.cn"
-        android:textStyle="bold"
-        android:textAlignment="center"
-        android:textSize="@dimen/_20sdp"/>
-
-    <com.balysv.materialripple.MaterialRippleLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:mrl_rippleColor="@color/white"
-        app:mrl_rippleOverlay="true">
-
-        <Button
-            android:id="@+id/bt_modify"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/shape_button"
-            android:text="修改用户名密码"
-            android:textColor="@color/white" />
+            android:text="Welcome!"
+            android:textAlignment="center"
+            android:textColor="@color/purple_700"
+            android:textSize="@dimen/_25sdp"
+            android:textStyle="bold" />
 
-    </com.balysv.materialripple.MaterialRippleLayout>
-
-    <com.balysv.materialripple.MaterialRippleLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:mrl_rippleColor="@color/white"
-        app:mrl_rippleOverlay="true">
-
-        <Button
+        <TextView
+            android:id="@+id/tv_id"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="登出"
-            android:background="@drawable/shape_button"
-            android:textColor="@color/white"
-            android:id="@+id/logout"/>
+            android:text="test"
+            android:textAlignment="center"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold" />
 
-    </com.balysv.materialripple.MaterialRippleLayout>
+        <TextView
+            android:id="@+id/tv_email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="test@whu.edu.cn"
+            android:textAlignment="center"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="礼物挑选记录"
-        android:textStyle="bold"
-        android:textAlignment="center"
-        android:textSize="@dimen/_20sdp"/>
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textStyle="bold"
-        android:text="查询中..."
-        android:id="@+id/tv_records"/>
-</LinearLayout>
+        <com.balysv.materialripple.MaterialRippleLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:mrl_rippleColor="@color/white"
+            app:mrl_rippleOverlay="true">
+
+            <Button
+                android:id="@+id/bt_modify"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/shape_button"
+                android:text="修改用户名密码"
+                android:textColor="@color/white" />
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:mrl_rippleColor="@color/white"
+            app:mrl_rippleOverlay="true">
+
+            <Button
+                android:id="@+id/logout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/shape_button"
+                android:text="登出"
+                android:textColor="@color/white" />
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="礼物挑选记录"
+            android:textAlignment="center"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_records"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="查询中..."
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>
