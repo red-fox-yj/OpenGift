@@ -41,6 +41,10 @@ public class WebTaobaoActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * 获取intent中的url
+     * @return
+     */
     String getUrl(){
         Intent intent=this.getIntent();
         String url= intent.getStringExtra("url");

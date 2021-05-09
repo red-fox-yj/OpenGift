@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.OpenGift.MyApplication;
 import com.example.OpenGift.R;
 import com.example.OpenGift.connect.JWebSocketClient;
 import com.google.gson.Gson;
@@ -24,10 +25,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static com.example.OpenGift.utils.utils.isEmpty;
-import static com.example.OpenGift.utils.utils.serverPath;
 import static com.example.OpenGift.utils.utils.setStatus;
 
 public class UserRegisterActivity extends AppCompatActivity {
+    MyApplication app;
     URI uri;
     EditText et_id;
     EditText et_password;
@@ -49,7 +50,8 @@ public class UserRegisterActivity extends AppCompatActivity {
      初始化
      */
     private void initView(){
-        uri= URI.create("ws://"+serverPath+"/wss");
+        app=(MyApplication)getApplication();
+        uri= URI.create("ws://"+app.serverPath+"/wss");
         et_id=findViewById(R.id.et_id);
         et_password=findViewById(R.id.et_password);
         et_email=findViewById(R.id.et_email);
@@ -61,7 +63,7 @@ public class UserRegisterActivity extends AppCompatActivity {
 
         findViewById(R.id.bt_register).setOnClickListener(v->{
             if(checkEmpty()){
-                DB_is_repeat("id",et_id.getText().toString());
+                dbRepeat("id",et_id.getText().toString());
             }
         });
         findViewById(R.id.bt_send_verification).setOnClickListener(v->{
@@ -69,7 +71,7 @@ public class UserRegisterActivity extends AppCompatActivity {
                 if(isEmpty(et_email)){
                     setStatus(status,"邮箱不能为空");
                 }else {
-                    DB_is_repeat("email",et_email.getText().toString());
+                    dbRepeat("email",et_email.getText().toString());
                 }
             }else{
                 setStatus(status,"服务器连接失败");
@@ -156,7 +158,7 @@ public class UserRegisterActivity extends AppCompatActivity {
     /**
      * 发送用户注册请求
      */
-    public void send_register_request(){
+    public void sendRegisterRequest(){
         System.out.println("新用户注册");
         Map<String, Object> map = new HashMap<>();
         map.put("type", "register");
@@ -173,7 +175,7 @@ public class UserRegisterActivity extends AppCompatActivity {
     /**
      * 发送邮箱验证请求
      */
-    public void send_validation_request(){
+    public void sendValidationRequest(){
         System.out.println("邮箱验证");
         final Map<String,Object> map=new HashMap<>();
         //使按钮无效
@@ -240,7 +242,7 @@ public class UserRegisterActivity extends AppCompatActivity {
     /**
      * 连接数据库判断邮箱是否存在
      */
-    public void DB_is_repeat(final String list_name, final String value) {
+    public void dbRepeat(final String list_name, final String value) {
         //开启子线程连接数据库
         new Thread(){
             @Override
@@ -280,14 +282,14 @@ public class UserRegisterActivity extends AppCompatActivity {
                                 //用户注册操作
                                 runOnUiThread(() -> {
                                     setStatus(status,"用户注册中...");
-                                    send_register_request();
+                                    sendRegisterRequest();
                                 });
                             }
                             else if(list_name.equals("email")){
                                 //发送验证码操作
                                 runOnUiThread(() -> {
                                     setStatus(status,"发送验证码中...");
-                                    send_validation_request();
+                                    sendValidationRequest();
                                 });
                             }
                         }
@@ -313,5 +315,4 @@ public class UserRegisterActivity extends AppCompatActivity {
             }
         }.start();
     }
-
 }

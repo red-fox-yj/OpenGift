@@ -57,9 +57,9 @@ public class WelcomeActivity  extends AppCompatActivity {
         mHiddenAction.setDuration(700);
     }
 
-//    /**
-//     * 初始化计时线程
-//     */
+    /**
+     * 初始化计时线程
+     */
     public void initThread(){
         new Thread(){
             @Override

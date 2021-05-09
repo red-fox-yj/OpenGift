@@ -66,11 +66,27 @@
             app:mrl_rippleOverlay="true">
 
             <Button
-                android:id="@+id/logout"
+                android:id="@+id/bt_logout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/shape_button"
                 android:text="登出"
+                android:textColor="@color/white" />
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:mrl_rippleColor="@color/white"
+            app:mrl_rippleOverlay="true">
+
+            <Button
+                android:id="@+id/bt_refresh"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/shape_button"
+                android:text="刷新礼物挑选纪录"
                 android:textColor="@color/white" />
 
         </com.balysv.materialripple.MaterialRippleLayout>

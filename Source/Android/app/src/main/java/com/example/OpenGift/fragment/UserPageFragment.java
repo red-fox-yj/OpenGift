@@ -11,10 +11,10 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
+import com.example.OpenGift.MyApplication;
 import com.example.OpenGift.R;
 import com.example.OpenGift.activity.MainActivity;
 import com.example.OpenGift.activity.UserModifyActivity;
-import com.example.OpenGift.activity.UserRegisterActivity;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -23,9 +23,8 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Objects;
 
-import static com.example.OpenGift.utils.utils.logout;
-
 public class UserPageFragment extends Fragment {
+    MyApplication app;
     View fragmentView;
     TextView tv_id;
     TextView tv_email;
@@ -43,6 +42,7 @@ public class UserPageFragment extends Fragment {
     初始化控件
      */
     private void initView(){
+        app=(MyApplication)getActivity().getApplication();
         tv_id=fragmentView.findViewById(R.id.tv_id);
         tv_email=fragmentView.findViewById(R.id.tv_email);
         tv_records=fragmentView.findViewById(R.id.tv_records);
@@ -51,11 +51,20 @@ public class UserPageFragment extends Fragment {
             Intent newIntent =new Intent(getActivity(), UserModifyActivity.class);
             startActivity(newIntent);
         });
-        fragmentView.findViewById(R.id.logout).setOnClickListener(v->{
+        fragmentView.findViewById(R.id.bt_logout).setOnClickListener(v->{
             MainActivity activity =(MainActivity)getActivity();
-            assert activity != null;
-            logout(activity);
+            SharedPreferences sp = activity.getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+            SharedPreferences.Editor editor = sp.edit();
+            editor.remove("id");
+            editor.remove("password");
+            editor.remove("email");
+            editor.apply();
+            activity.setTabSelection(3);
             loadInformation();
+        });
+        fragmentView.findViewById(R.id.bt_refresh).setOnClickListener(v->{
+            tv_records.setText("查询中...");
+            loadGiftRecord();
         });
     }
 
@@ -107,7 +116,7 @@ public class UserPageFragment extends Fragment {
                         if (result.next()) {
                             StringBuilder recordsStr= new StringBuilder(new String(""));
                             do {
-                                recordsStr.append("\n").append(result.getObject(1).toString()).append(" ").append(result.getObject(2).toString());
+                                recordsStr.append("\n").append(result.getObject(1).toString()).append(" ").append(app.indexToGift.get((int)result.getObject(2)));
                             } while (result.next());
                             getActivity().runOnUiThread(()->{
                                 tv_records.setText(recordsStr);

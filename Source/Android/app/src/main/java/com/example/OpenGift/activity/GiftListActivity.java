@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.OpenGift.MyApplication;
 import com.example.OpenGift.R;
 
 import org.apache.commons.math3.linear.Array2DRowRealMatrix;
@@ -35,68 +36,31 @@ import java.sql.Statement;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.Objects;
 
 
 public class GiftListActivity extends AppCompatActivity {
-    HashMap<Integer, String> giftIndex;
-    HashMap<String, Integer> giftIndexReversal;
+    MyApplication app;
     TextView tv_giftList1;
     TextView tv_giftList2;
     TextView tv_gift1;
     TextView tv_gift2;
     TextView tv_gift3;
     TextView tv_headLine;
-    public static int id = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gift_list);
         initView();
-        generateGiftListMain();
+        generateGiftList_BPNN_RBM();
     }
 
     /**
      * 初始化
      */
     private void initView() {
-        giftIndex = new HashMap<Integer, String>();
-        giftIndex.put(0, "洗护");
-        giftIndex.put(1, "美妆用品");
-        giftIndex.put(2, "男装");
-        giftIndex.put(3, "女装");
-        giftIndex.put(4, "运动用品");
-        giftIndex.put(5, "数码");
-        giftIndex.put(6, "手机");
-        giftIndex.put(7, "电器");
-        giftIndex.put(8, "食品");
-        giftIndex.put(9, "箱包");
-        giftIndex.put(10, "鞋靴");
-        giftIndex.put(11, "饰品");
-        giftIndex.put(12, "车品");
-        giftIndex.put(13, "保健");
-        giftIndex.put(14, "鲜花");
-        giftIndex.put(15, "盆栽");
-
-        giftIndexReversal = new HashMap<String, Integer>();
-        giftIndexReversal.put("洗护",0);
-        giftIndexReversal.put("美妆用品",1);
-        giftIndexReversal.put("男装",2);
-        giftIndexReversal.put("女装",3);
-        giftIndexReversal.put("运动用品",4);
-        giftIndexReversal.put("数码",5);
-        giftIndexReversal.put( "手机",6);
-        giftIndexReversal.put( "电器",7);
-        giftIndexReversal.put( "食品",8);
-        giftIndexReversal.put( "箱包",9);
-        giftIndexReversal.put( "鞋靴",10);
-        giftIndexReversal.put("饰品",11);
-        giftIndexReversal.put( "车品",12);
-        giftIndexReversal.put("保健",13);
-        giftIndexReversal.put("鲜花",14);
-        giftIndexReversal.put("盆栽",15);
+        app=(MyApplication)getApplication();
         tv_giftList1 = findViewById(R.id.tv_giftList1);
         tv_giftList2 = findViewById(R.id.tv_giftList2);
         tv_gift1 = findViewById(R.id.tv_gift1);
@@ -269,7 +233,7 @@ public class GiftListActivity extends AppCompatActivity {
     /**
      * 生成礼物清单统一入口
      */
-    private void generateGiftListMain() {
+    private void generateGiftList_BPNN_RBM() {
         //BPNN计算
         double[] giftList_BPNN = calculate_BPNN(new Array2DRowRealMatrix(Objects.requireNonNull(getIntent().getDoubleArrayExtra("BPNN"))));
         // 先查找激活值最大的两个礼物类别
@@ -292,9 +256,9 @@ public class GiftListActivity extends AppCompatActivity {
         }
         giftList_BPNN[indexMax1] = numMax1;
         //更新UI
-        tv_giftList1.setText(giftIndex.get(indexMax1) + "、" + giftIndex.get(indexMax2));
-        tv_gift1.setText(giftIndex.get(indexMax1));
-        tv_gift2.setText(giftIndex.get(indexMax2));
+        tv_giftList1.setText(app.indexToGift.get(indexMax1) + "、" + app.indexToGift.get(indexMax2));
+        tv_gift1.setText(app.indexToGift.get(indexMax1));
+        tv_gift2.setText(app.indexToGift.get(indexMax2));
 
         //新建线程查询礼物挑选记录并生成计算结果
         Thread dbThread = new Thread() {
@@ -329,7 +293,7 @@ public class GiftListActivity extends AppCompatActivity {
                         if (result.next()) {
                             result.first();//恢复游标位置
                             //在UI线程中执行
-                            statisticsGenerateGiftHabitList(result, giftList_BPNN);
+                            statisticsGiftRecord_generateGiftList(result, giftList_BPNN);
                         } else {
                             runOnUiThread(() -> {
                                 tv_giftList2.setText("未识别出您的礼物挑选习惯呢，多挑点礼物试试吧！");
@@ -364,12 +328,51 @@ public class GiftListActivity extends AppCompatActivity {
 
 
     /**
+     * 统计礼物挑选记录并计算生成预测的礼物清单
+     *
+     * @param result
+     * @param giftList_BPNN
+     * @throws SQLException
+     */
+    private void statisticsGiftRecord_generateGiftList(ResultSet result, double[] giftList_BPNN) throws SQLException {
+        int[] giftHabit = new int[]{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+        //统计礼物挑选记录
+        do {
+            giftHabit[(int) result.getObject(1)]++;
+        } while (result.next());
+        //根据送礼习惯生成预测的礼物清单
+        double[] giftList_BPM = calculate_RBM(new Array2DRowRealMatrix(new double[][]{generateGiftHabit(giftHabit)}));
+        //判断是否有习惯预测礼物类别生成
+        int indexMax = -1;
+        double numMax = -999;
+        for (int i = 0; i < giftList_BPM.length; i++) {
+            if (giftList_BPM[i] == 1) {
+                if (giftList_BPNN[i] > numMax) {
+                    numMax = giftList_BPNN[i];
+                    indexMax = i;
+                }
+            }
+        }
+        int finalIndexMax = indexMax;
+        runOnUiThread(() -> {
+            if (finalIndexMax == -1) {
+                tv_giftList2.setText("未识别出您的礼物挑选习惯呢，多挑点礼物试试吧！");
+            } else {
+                tv_giftList2.setText(app.indexToGift.get(finalIndexMax));
+                tv_gift3.setVisibility(View.VISIBLE);
+                tv_gift3.setText(app.indexToGift.get(finalIndexMax));
+                findViewById(R.id.bt_to_gift3).setVisibility(View.VISIBLE);
+            }
+        });
+    }
+
+    /**
      * 根据统计得到的礼物挑选记录生成礼物习惯
      *
      * @param giftHabit
      * @return
      */
-    private double[] generateGiftHabitList(int[] giftHabit) {
+    private double[] generateGiftHabit(int[] giftHabit) {
         // 查找礼物挑选次数最多的三个礼物类别
         int indexMax1 = 0;
         int numMax1 = -999;
@@ -405,55 +408,11 @@ public class GiftListActivity extends AppCompatActivity {
     }
 
     /**
-     * 统计生成送礼习惯礼物清单，并更新UI
-     *
-     * @param result
-     * @param giftList_BPNN
-     * @throws SQLException
-     */
-    private void statisticsGenerateGiftHabitList(ResultSet result, double[] giftList_BPNN) throws SQLException {
-        int[] giftHabit = new int[]{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-        //统计礼物挑选记录
-        do {
-            for (int i = 0; i < 16; i++) {
-                if (result.getObject(1).toString().charAt(i) == '1') {
-                    giftHabit[i]++;
-                }
-            }
-        } while (result.next());
-        //根据送礼习惯生成预测的礼物清单
-        double[] giftList_BPM = calculate_RBM(new Array2DRowRealMatrix(new double[][]{generateGiftHabitList(giftHabit)}));
-        //判断是否有习惯预测礼物类别生成
-        int indexMax = -1;
-        double numMax = -999;
-        for (int i = 0; i < giftList_BPM.length; i++) {
-            if (giftList_BPM[i] == 1) {
-                if (giftList_BPNN[i] > numMax) {
-                    numMax = giftList_BPNN[i];
-                    indexMax = i;
-                }
-            }
-        }
-        int finalIndexMax = indexMax;
-        runOnUiThread(() -> {
-            if (finalIndexMax == -1) {
-                tv_giftList2.setText("未识别出您的礼物挑选习惯呢，多挑点礼物试试吧！");
-            } else {
-                tv_giftList2.setText(giftIndex.get(finalIndexMax));
-                tv_gift3.setVisibility(View.VISIBLE);
-                tv_gift3.setText(giftIndex.get(finalIndexMax));
-                findViewById(R.id.bt_to_gift3).setVisibility(View.VISIBLE);
-            }
-        });
-    }
-
-    /**
      * 保存用户的礼物挑选记录
      * @param tv_gift
      */
     private void saveGiftRecords(TextView tv_gift){
-        StringBuilder record = new StringBuilder("0000000000000000");
-        record.replace(giftIndexReversal.get(tv_gift.getText().toString()),giftIndexReversal.get(tv_gift.getText().toString())+1,"1");
+        int record = app.giftToIndex.get(tv_gift.getText().toString());
         //新建线程插入礼物挑选记录
         new Thread() {
             @Override

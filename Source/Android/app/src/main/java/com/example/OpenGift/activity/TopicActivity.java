@@ -11,10 +11,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.OpenGift.R;
 import com.example.OpenGift.widget.topic.*;
 
-/*
+/**
 答题活动
  */
-public class    TopicActivity  extends AppCompatActivity {
+public class  TopicActivity  extends AppCompatActivity {
     private TranslateAnimation mHiddenAction;
     private TranslateAnimation mShowAction;
     sexTopicView sexTopic;
@@ -27,10 +27,10 @@ public class    TopicActivity  extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_topic);
         initAnimation();
-        init();
+        initView();
     }
 
-    /*
+    /**
     double数组合并
      */
     private double[] concat(double[] a, double[] b) {
@@ -57,12 +57,14 @@ public class    TopicActivity  extends AppCompatActivity {
         mHiddenAction.setDuration(700);
     }
 
-    public void init(){
+    /**
+     * 初始化控件
+     */
+    public void initView(){
         sexTopic=findViewById(R.id.sexTopic);
         ageTopic=findViewById(R.id.ageTopic);
         colorTopic=findViewById(R.id.colorTopic);
         hobbyTopic=findViewById(R.id.hobbyTopic);
-
         findViewById(R.id.next).setOnClickListener(v->{
             switch (index){
                 case 0:{

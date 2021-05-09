@@ -106,33 +106,6 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
         }
     }
 
-    @Override
-    protected void onRestart() {
-//        // 开启一个Fragment事务来清除片段
-//        FragmentTransaction removeTransaction = fragmentManager.beginTransaction();
-//        if (userPageFragment != null) {
-//            removeTransaction.remove(userPageFragment);
-//        }
-//        //清除用户信息
-//        removeTransaction.commit();
-//        SharedPreferences sp = getSharedPreferences("open_gift", Context.MODE_PRIVATE);
-//        SharedPreferences.Editor editor = sp.edit();
-//        editor.remove("id");
-//        editor.remove("password");
-//        editor.remove("email");
-//        editor.apply();
-//        //返回用户界面
-//        setTabSelection(3);
-        System.out.println("onRestart");
-        super.onRestart();
-    }
-
-    @Override
-    protected void onSaveInstanceState(@NotNull Bundle outState) {
-        System.out.println("onSaveInstanceState");
-        super.onSaveInstanceState(outState);
-    }
-
 
     /**
      * 在这里获取到每个需要用到的控件的实例，并给它们设置好必要的点击事件。
@@ -187,18 +160,6 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
     public void setTabSelection(int index) {
         // 每次选中之前先清除掉上次的选中状态
         clearSelection();
-//        // 开启一个Fragment事务来清除片段
-//        FragmentTransaction removeTransaction = fragmentManager.beginTransaction();
-//        if (userRegisterFragment != null) {
-//            removeTransaction.remove(userRegisterFragment);
-//        }
-//        if (userForgetPasswordFragment != null) {
-//            removeTransaction.remove(userForgetPasswordFragment);
-//        }
-//        if (userModifyFragment != null) {
-//            removeTransaction.remove(userModifyFragment);
-//        }
-//        removeTransaction.commit();
         // 开启一个Fragment事务
         FragmentTransaction transaction = fragmentManager.beginTransaction();
         // 先隐藏掉所有的Fragment，以防止有多个Fragment显示在界面上的情况
@@ -282,25 +243,11 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                 userPageFragment = new UserPageFragment();
                 transaction.add(R.id.fragment, userPageFragment);
                 break;
-//            case 5:
-//                userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
-//                userText.setTextColor(Color.WHITE);
-//                //用户忘记密码
-//                userForgetPasswordFragment = new UserForgetPasswordFragment();
-//                transaction.add(R.id.fragment, userForgetPasswordFragment);
-//                break;
-//            case 6:
-//                userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
-//                userText.setTextColor(Color.WHITE);
-//                //用户修改用户名密码
-//                userModifyFragment = new UserModifyFragment();
-//                transaction.add(R.id.fragment, userModifyFragment);
-//                break;
         }
         transaction.commit();
     }
 
-    /*
+    /**
     判断用户是否登录
      */
     private boolean isLogin(){

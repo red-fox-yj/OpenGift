@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.OpenGift.MyApplication;
 import com.example.OpenGift.R;
 import com.example.OpenGift.connect.JWebSocketClient;
 import com.google.gson.Gson;
@@ -19,10 +20,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static com.example.OpenGift.utils.utils.isEmpty;
-import static com.example.OpenGift.utils.utils.serverPath;
 import static com.example.OpenGift.utils.utils.setStatus;
 
 public class UserModifyActivity extends AppCompatActivity {
+    MyApplication app;
     URI uri;
     EditText et_password;
     EditText et_id;
@@ -43,7 +44,8 @@ public class UserModifyActivity extends AppCompatActivity {
      初始化
      */
     private void initView(){
-        uri= URI.create("ws://"+serverPath+"/wss");
+        app=(MyApplication)getApplication();
+        uri= URI.create("ws://"+app.serverPath+"/wss");
         et_password=findViewById(R.id.et_password);
         et_id=findViewById(R.id.et_id);
         et_verification=findViewById(R.id.et_verification);
@@ -55,13 +57,13 @@ public class UserModifyActivity extends AppCompatActivity {
         findViewById(R.id.bt_modify).setOnClickListener(v->{
             if(checkEmpty()){
                 setStatus(status,"用户名密码修改中...");
-                send_modify_request();
+                sendModifyRequest();
             }
         });
         findViewById(R.id.bt_send_verification).setOnClickListener(v->{
             if (client != null && client.isOpen()) {
                 setStatus(status,"发送验证码中...");
-                send_validation_request();
+                sendValidationRequest();
             }else{
                 setStatus(status,"服务器连接失败");
             }
@@ -148,7 +150,7 @@ public class UserModifyActivity extends AppCompatActivity {
     /**
      * 发送用修改用户名密码请求
      */
-    public void send_modify_request(){
+    public void sendModifyRequest(){
         Map<String, Object> map = new HashMap<>();
         map.put("type", "modify");
         map.put("id", et_id.getText().toString());
@@ -165,7 +167,7 @@ public class UserModifyActivity extends AppCompatActivity {
     /**
      * 发送邮箱验证请求
      */
-    public void send_validation_request(){
+    public void sendValidationRequest(){
         System.out.println("邮箱验证");
         final Map<String,Object> map=new HashMap<>();
         //使按钮无效

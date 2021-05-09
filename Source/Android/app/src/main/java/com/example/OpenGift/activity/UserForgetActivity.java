@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.OpenGift.MyApplication;
 import com.example.OpenGift.R;
 import com.example.OpenGift.connect.JWebSocketClient;
 import com.google.gson.Gson;
@@ -24,10 +25,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static com.example.OpenGift.utils.utils.isEmpty;
-import static com.example.OpenGift.utils.utils.serverPath;
 import static com.example.OpenGift.utils.utils.setStatus;
 
 public class UserForgetActivity extends AppCompatActivity {
+    MyApplication app;
     URI uri;
     EditText et_password;
     TextView status;
@@ -48,7 +49,8 @@ public class UserForgetActivity extends AppCompatActivity {
      初始化
      */
     private void initView(){
-        uri= URI.create("ws://"+serverPath+"/wss");
+        app=(MyApplication)getApplication();
+        uri= URI.create("ws://"+app.serverPath+"/wss");
         et_password=findViewById(R.id.et_password);
         et_email=findViewById(R.id.et_email);
         et_verification=findViewById(R.id.et_verification);
@@ -59,7 +61,7 @@ public class UserForgetActivity extends AppCompatActivity {
 
         findViewById(R.id.bt_modify).setOnClickListener(v->{
             if(checkEmpty()){
-                DB_is_exist("forget");
+                dbExist("forget");
             }
         });
         findViewById(R.id.bt_send_verification).setOnClickListener(v->{
@@ -67,7 +69,7 @@ public class UserForgetActivity extends AppCompatActivity {
                 if(isEmpty(et_email)){
                     setStatus(status,"邮箱不能为空");
                 }else {
-                    DB_is_exist("validation");
+                    dbExist("validation");
                 }
             }else{
                 setStatus(status,"服务器连接失败");
@@ -233,7 +235,7 @@ public class UserForgetActivity extends AppCompatActivity {
     /**
      * 连接数据库判断邮箱是否存在
      */
-    public void DB_is_exist(String type) {
+    public void dbExist(String type) {
         //开启子线程连接数据库
         new Thread(){
             @Override

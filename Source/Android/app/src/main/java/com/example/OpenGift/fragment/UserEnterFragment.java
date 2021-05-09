@@ -39,7 +39,7 @@ public class UserEnterFragment extends Fragment {
     }
 
     /**
-    控件绑定
+    初始化
      */
     private void initView(){
         status=fragmentView.findViewById(R.id.status);
