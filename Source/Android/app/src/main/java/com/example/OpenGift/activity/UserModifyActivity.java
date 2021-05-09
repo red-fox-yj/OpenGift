@@ -84,7 +84,7 @@ public class UserModifyActivity extends AppCompatActivity {
                             try {
                                 //延时两秒之后进行页面跳转
                                 Thread.sleep(2000);
-                                //清除用户信息
+                                //更新用户信息
                                 SharedPreferences sp = getSharedPreferences("open_gift", Context.MODE_PRIVATE);
                                 SharedPreferences.Editor editor = sp.edit();
                                 editor.remove("id");
@@ -93,6 +93,7 @@ public class UserModifyActivity extends AppCompatActivity {
                                 editor.apply();
                                 //跳转回回主界面
                                 Intent newIntent =new Intent(UserModifyActivity.this,MainActivity.class);
+                                newIntent.putExtra("清除MainActivity",1);
                                 startActivity(newIntent);
                             } catch (InterruptedException e) {
                                 e.printStackTrace();

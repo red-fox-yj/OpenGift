@@ -6,6 +6,7 @@ import androidx.fragment.app.FragmentTransaction;
 import com.example.OpenGift.fragment.*;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -13,6 +14,8 @@ import android.view.View;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.example.OpenGift.R;
+
+import org.jetbrains.annotations.NotNull;
 
 public class MainActivity extends FragmentActivity implements View.OnClickListener {
 
@@ -104,14 +107,48 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        System.out.println("onCreate");
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         // 初始化布局元素
         initViews();
         fragmentManager = getSupportFragmentManager();
         // 第一次启动时选中第0个tab
-        setTabSelection(0);
+        if(getIntent().getIntExtra("清除MainActivity",0)==1){
+            setTabSelection(3);
+        }
+        else {
+            setTabSelection(0);
+        }
     }
+
+    @Override
+    protected void onRestart() {
+//        // 开启一个Fragment事务来清除片段
+//        FragmentTransaction removeTransaction = fragmentManager.beginTransaction();
+//        if (userPageFragment != null) {
+//            removeTransaction.remove(userPageFragment);
+//        }
+//        //清除用户信息
+//        removeTransaction.commit();
+//        SharedPreferences sp = getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+//        SharedPreferences.Editor editor = sp.edit();
+//        editor.remove("id");
+//        editor.remove("password");
+//        editor.remove("email");
+//        editor.apply();
+//        //返回用户界面
+//        setTabSelection(3);
+        System.out.println("onRestart");
+        super.onRestart();
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NotNull Bundle outState) {
+        System.out.println("onSaveInstanceState");
+        super.onSaveInstanceState(outState);
+    }
+
 
     /**
      * 在这里获取到每个需要用到的控件的实例，并给它们设置好必要的点击事件。
@@ -249,13 +286,18 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
                     }
                 }
                 break;
-//            case 4:
-//                userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
-//                userText.setTextColor(Color.WHITE);
-//                //用户注册
-//                userRegisterFragment = new UserRegisterFragment();
-//                transaction.add(R.id.fragment, userRegisterFragment);
-//                break;
+            case 4:
+                //每次登录时都重新创建用户信息片段
+                userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
+                userText.setTextColor(Color.WHITE);
+                if (userPageFragment != null) {
+                    FragmentTransaction removeTransaction = fragmentManager.beginTransaction();
+                    removeTransaction.remove(userPageFragment);
+                    removeTransaction.commit();
+                }
+                userPageFragment = new UserPageFragment();
+                transaction.add(R.id.fragment, userPageFragment);
+                break;
 //            case 5:
 //                userLayout.setBackgroundColor(Color.parseColor("#afeeee"));
 //                userText.setTextColor(Color.WHITE);

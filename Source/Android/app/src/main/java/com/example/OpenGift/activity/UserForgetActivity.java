@@ -100,6 +100,7 @@ public class UserForgetActivity extends AppCompatActivity {
                                 editor.apply();
                                 //跳转回回主界面
                                 Intent newIntent =new Intent(UserForgetActivity.this,MainActivity.class);
+                                newIntent.putExtra("清除MainActivity",1);
                                 startActivity(newIntent);
                             } catch (InterruptedException e) {
                                 e.printStackTrace();

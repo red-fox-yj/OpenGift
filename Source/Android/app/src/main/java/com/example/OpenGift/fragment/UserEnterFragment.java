@@ -139,7 +139,7 @@ public class UserEnterFragment extends Fragment {
                                 //跳转到用户界面
                                 MainActivity activity = (MainActivity) getActivity();
                                 assert activity != null;
-                                activity.setTabSelection(3);
+                                activity.setTabSelection(4);
                             }else {
                                 //密码错误，更新ui
                                 setStatus(status,"密码错误");
