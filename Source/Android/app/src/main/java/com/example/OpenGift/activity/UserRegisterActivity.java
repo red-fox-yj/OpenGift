@@ -95,7 +95,7 @@ public class UserRegisterActivity extends AppCompatActivity {
                                 //延时两秒之后进行页面跳转
                                 Thread.sleep(2000);
                                 //清除用户信息
-                                SharedPreferences sp = getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+                                SharedPreferences sp = getSharedPreferences("OpenGift", Context.MODE_PRIVATE);
                                 SharedPreferences.Editor editor = sp.edit();
                                 editor.remove("id");
                                 editor.remove("password");

@@ -53,7 +53,7 @@ public class UserPageFragment extends Fragment {
         });
         fragmentView.findViewById(R.id.bt_logout).setOnClickListener(v->{
             MainActivity activity =(MainActivity)getActivity();
-            SharedPreferences sp = activity.getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+            SharedPreferences sp = activity.getSharedPreferences("OpenGift", Context.MODE_PRIVATE);
             SharedPreferences.Editor editor = sp.edit();
             editor.remove("id");
             editor.remove("password");
@@ -72,7 +72,7 @@ public class UserPageFragment extends Fragment {
      * 加载用户名密码以及礼物挑选记录信息
      */
     private void loadInformation(){
-        SharedPreferences sp = Objects.requireNonNull(getActivity()).getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+        SharedPreferences sp = Objects.requireNonNull(getActivity()).getSharedPreferences("OpenGift", Context.MODE_PRIVATE);
         String sp_id = sp.getString("id", null);
         tv_id.setText(sp_id);
         String sp_email = sp.getString("email", null);
@@ -107,7 +107,7 @@ public class UserPageFragment extends Fragment {
                     } catch (SQLException e) {
                         e.printStackTrace();
                     }
-                    SharedPreferences sp = Objects.requireNonNull(getActivity().getSharedPreferences("open_gift", Context.MODE_PRIVATE));
+                    SharedPreferences sp = Objects.requireNonNull(getActivity().getSharedPreferences("OpenGift", Context.MODE_PRIVATE));
                     String sp_id = sp.getString("id", null);
                     String sql = "SELECT time , record FROM GIFT_RECORDS WHERE  id =" + "'" + sp_id + "'"; //要执行的sql语句
                     System.out.println(sql);

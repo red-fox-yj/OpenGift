@@ -29,6 +29,11 @@ android {
 }
 
 dependencies {
+    //添加rxjava
+    implementation  'io.reactivex.rxjava2:rxjava:2.0.1'
+    implementation  'io.reactivex.rxjava2:rxandroid:2.0.1'
+    //rxpermission（配套rxjava使用的）
+    implementation 'com.tbruyelle.rxpermissions2:rxpermissions:0.9.5@aar'
     implementation 'com.squareup.okhttp3:okhttp:3.5.0'
     implementation 'com.mikhaellopez:circularprogressbar:3.0.3'
     implementation 'com.balysv:material-ripple:1.0.2'
@@ -51,5 +56,6 @@ dependencies {
 }
 repositories {
     maven { url 'https://dl.bintray.com/kotlin/kotlin-eap' }
+    maven { url 'https://jitpack.io' }
     mavenCentral()
 }

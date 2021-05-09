@@ -5,17 +5,19 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import com.example.OpenGift.fragment.*;
 
+import android.Manifest;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import com.example.OpenGift.R;
+import android.widget.Toast;
 
-import org.jetbrains.annotations.NotNull;
+import com.example.OpenGift.R;
+import com.tbruyelle.rxpermissions2.RxPermissions;
+
 
 public class MainActivity extends FragmentActivity implements View.OnClickListener {
 
@@ -97,6 +99,7 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
         // 初始化布局元素
         initViews();
         fragmentManager = getSupportFragmentManager();
+        askPermission();
         // 第一次启动时选中第0个tab
         if(getIntent().getIntExtra("清除MainActivity",0)==1){
             setTabSelection(3);
@@ -104,6 +107,24 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
         else {
             setTabSelection(0);
         }
+    }
+
+    /**
+     * 权限申请
+     */
+    private void askPermission(){
+        RxPermissions rxPermissions = new RxPermissions(MainActivity.this);
+        rxPermissions
+                .request(Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                        Manifest.permission.READ_EXTERNAL_STORAGE)
+                .subscribe(granted -> {
+                    if (granted) {
+                        //所有权限请求都同意
+                    } else {
+                        Toast.makeText(getApplicationContext(), "权限不全，OpenGift将无法正常工作", Toast.LENGTH_SHORT).show();
+                        //至少有一个权限被拒绝
+                    }
+                });
     }
 
 
@@ -251,7 +272,7 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
     判断用户是否登录
      */
     private boolean isLogin(){
-        SharedPreferences sp = getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+        SharedPreferences sp = getSharedPreferences("OpenGift", Context.MODE_PRIVATE);
         String sp_name = sp.getString("id", null);
         String sp_password = sp.getString("password", null);
         String sp_email = sp.getString("email", null);

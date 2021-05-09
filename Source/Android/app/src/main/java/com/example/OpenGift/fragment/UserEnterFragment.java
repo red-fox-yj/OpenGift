@@ -173,7 +173,7 @@ public class UserEnterFragment extends Fragment {
      将有效的用户名、密码、邮箱保存到本地
      */
     public void saveToSp( String id, String password, String email){
-        SharedPreferences sp = getActivity().getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+        SharedPreferences sp = getActivity().getSharedPreferences("OpenGift", Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = sp.edit();
         editor.putString("id", id);
         editor.putString("password", password);

@@ -86,7 +86,7 @@ public class UserModifyActivity extends AppCompatActivity {
                                 //延时两秒之后进行页面跳转
                                 Thread.sleep(2000);
                                 //更新用户信息
-                                SharedPreferences sp = getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+                                SharedPreferences sp = getSharedPreferences("OpenGift", Context.MODE_PRIVATE);
                                 SharedPreferences.Editor editor = sp.edit();
                                 editor.remove("id");
                                 editor.remove("password");
@@ -156,7 +156,7 @@ public class UserModifyActivity extends AppCompatActivity {
         map.put("id", et_id.getText().toString());
         map.put("verification", et_verification.getText().toString());
         map.put("password", et_password.getText().toString());
-        SharedPreferences sp = getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+        SharedPreferences sp = getSharedPreferences("OpenGift", Context.MODE_PRIVATE);
         map.put("email", sp.getString("email", null));
         //map转string
         Gson gson = new Gson();
@@ -175,7 +175,7 @@ public class UserModifyActivity extends AppCompatActivity {
             bt_send_verification.setEnabled(false);
         });
         map.put("type","verification");
-        SharedPreferences sp = getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+        SharedPreferences sp = getSharedPreferences("OpenGift", Context.MODE_PRIVATE);
         map.put("email", sp.getString("email", null));
         //map转string
         Gson gson = new Gson();

@@ -284,7 +284,7 @@ public class GiftListActivity extends AppCompatActivity {
                     } catch (SQLException e) {
                         e.printStackTrace();
                     }
-                    SharedPreferences sp = Objects.requireNonNull(getSharedPreferences("open_gift", Context.MODE_PRIVATE));
+                    SharedPreferences sp = Objects.requireNonNull(getSharedPreferences("OpenGift", Context.MODE_PRIVATE));
                     String sp_id = sp.getString("id", null);
                     String sql = "SELECT record FROM GIFT_RECORDS WHERE  id =" + "'" + sp_id + "'"; //要执行的sql语句
                     System.out.println(sql);
@@ -437,7 +437,7 @@ public class GiftListActivity extends AppCompatActivity {
                     } catch (SQLException e) {
                         e.printStackTrace();
                     }
-                    SharedPreferences sp = Objects.requireNonNull(getSharedPreferences("open_gift", Context.MODE_PRIVATE));
+                    SharedPreferences sp = Objects.requireNonNull(getSharedPreferences("OpenGift", Context.MODE_PRIVATE));
                     String sp_id = sp.getString("id", null);
                     Date time=new Date();
                     SimpleDateFormat timeFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
@@ -534,7 +534,7 @@ public class GiftListActivity extends AppCompatActivity {
      * 判断用户是否登录
      */
     private boolean isLogin() {
-        SharedPreferences sp = getSharedPreferences("open_gift", Context.MODE_PRIVATE);
+        SharedPreferences sp = getSharedPreferences("OpenGift", Context.MODE_PRIVATE);
         String sp_name = sp.getString("id", null);
         String sp_password = sp.getString("password", null);
         String sp_email = sp.getString("email", null);
