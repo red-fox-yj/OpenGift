@@ -25,12 +25,22 @@
 
         <EditText
             android:id="@+id/et_id"
-            android:inputType="text"
-            android:lines="1"
             android:layout_width="@dimen/_200sdp"
             android:layout_height="wrap_content"
+            android:digits="0123456789abcdefghigklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            android:maxLength = "6"
+            android:inputType="text"
+            android:lines="1"
             android:textSize="@dimen/_20sdp" />
     </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textColor="@color/purple_500"
+        android:textSize="@dimen/_12sdp"
+        android:text="不超过6位(只包含数字、大小写字母)"/>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -48,6 +58,7 @@
             android:layout_width="@dimen/_200sdp"
             android:inputType="text"
             android:lines="1"
+            android:digits="0123456789abcdefghigklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ@._-"
             android:layout_height="wrap_content"
             android:id="@+id/et_email"
             android:textSize="@dimen/_20sdp" />
@@ -87,6 +98,7 @@
             android:layout_width="@dimen/_200sdp"
             android:inputType="text"
             android:lines="1"
+            android:digits="0123456789"
             android:layout_height="wrap_content"
             android:id="@+id/et_verification"
             android:textSize="@dimen/_20sdp" />
@@ -110,8 +122,18 @@
             android:layout_height="wrap_content"
             android:id="@+id/et_password"
             android:textSize="@dimen/_15sdp"
+            android:maxLength = "10"
+            android:digits="0123456789abcdefghigklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
             android:inputType="textPassword"/>
     </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textColor="@color/purple_500"
+        android:textSize="@dimen/_12sdp"
+        android:text="不超过10位(只包含数字、大小写字母)"/>
 
     <TextView
         android:layout_width="match_parent"

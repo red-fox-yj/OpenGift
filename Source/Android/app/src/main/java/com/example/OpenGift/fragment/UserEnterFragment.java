@@ -68,10 +68,6 @@ public class UserEnterFragment extends Fragment {
         if(!checkEmpty()){
             return;
         }
-        //合法性检查
-        if(!checkLegal()){
-            return;
-        }
         //链接数据库进行登录
         loginDB(String.valueOf(et_id.getText()),String.valueOf(et_password.getText()));
     }
@@ -91,12 +87,6 @@ public class UserEnterFragment extends Fragment {
         return true;
     }
 
-    /**
-    合法性检查
-     */
-    private boolean checkLegal(){
-        return true;
-    }
 
     /**
     连接数据库进行登录

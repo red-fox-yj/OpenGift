@@ -27,10 +27,20 @@
             android:id="@+id/et_id"
             android:inputType="text"
             android:lines="1"
+            android:digits="0123456789abcdefghigklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            android:maxLength = "6"
             android:layout_width="@dimen/_200sdp"
             android:layout_height="wrap_content"
             android:textSize="@dimen/_20sdp" />
     </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textColor="@color/purple_500"
+        android:textSize="@dimen/_12sdp"
+        android:text="不超过6位(只包含数字、大小写字母)"/>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -49,6 +59,7 @@
             android:layout_height="wrap_content"
             android:id="@+id/et_verification"
             android:inputType="text"
+            android:digits="0123456789"
             android:lines="1"
             android:textSize="@dimen/_20sdp" />
 
@@ -87,10 +98,19 @@
             android:id="@+id/et_password"
             android:layout_width="@dimen/_200sdp"
             android:layout_height="62dp"
+            android:maxLength = "10"
+            android:digits="0123456789abcdefghigklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
             android:inputType="textPassword"
             android:textSize="@dimen/_15sdp" />
     </LinearLayout>
 
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textColor="@color/purple_500"
+        android:textSize="@dimen/_12sdp"
+        android:text="不超过10位(只包含数字、大小写字母)"/>
 
     <TextView
         android:layout_width="match_parent"
@@ -100,6 +120,7 @@
         android:textStyle="bold"
         android:textColor="@color/red"
         android:textAlignment="center"/>
+
 
     <com.balysv.materialripple.MaterialRippleLayout
         android:layout_width="match_parent"

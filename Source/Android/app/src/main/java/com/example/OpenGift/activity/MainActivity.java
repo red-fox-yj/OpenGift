@@ -87,6 +87,11 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
     private TextView userText;
 
     /**
+     * 第一次按下返回键的时间
+     */
+    private long firstPressedTime;
+
+    /**
      * 用于对Fragment进行管理
      */
     private FragmentManager fragmentManager;
@@ -314,6 +319,17 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
         }
         if (userPageFragment != null) {
             transaction.hide(userPageFragment);
+        }
+    }
+
+    // System.currentTimeMillis() 当前系统的时间
+    @Override
+    public void onBackPressed() {
+        if (System.currentTimeMillis() - firstPressedTime < 2000) {
+            super.onBackPressed();
+        } else {
+            Toast.makeText(MainActivity.this, "再按一次退出", Toast.LENGTH_SHORT).show();
+            firstPressedTime = System.currentTimeMillis();
         }
     }
 }

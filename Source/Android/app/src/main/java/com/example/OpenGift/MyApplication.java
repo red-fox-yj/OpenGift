@@ -11,7 +11,7 @@ public class MyApplication extends Application {
     @Override
     public void onCreate() {
         //初始化
-        serverPath="10.128.8.223:8001";
+        serverPath="81.69.7.50:8001";
         indexToGift = new HashMap<Integer, String>();
         indexToGift.put(0, "洗护");
         indexToGift.put(1, "美妆用品");
