@@ -40,7 +40,7 @@ def _mail_content(from_addr, to_addr, validation):
     msg = MIMEText("您的验证码为：" + validation, "plain", "utf-8")
     msg["From"] = Header("redfox")
     msg["To"] = Header(to_addr)
-    msg["Subject"] = Header("redfox感谢您的注册", "utf-8").encode()
+    msg["Subject"] = Header("redfox感谢您的使用", "utf-8").encode()
     return msg
 
 

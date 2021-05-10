@@ -21,9 +21,9 @@ async def websocket_endpoint(websocket: WebSocket):
         await websocket.send_json(_distribute(data["text"]))
 
 
-@app.get("/BPNN")
+@app.get("/model_params")
 def file():
-    return FileResponse("./BPNN.json", filename="BPNN.json")
+    return FileResponse("./params.json", filename="params.json")
 
 
 # 程序入口
