@@ -515,9 +515,9 @@ public class GiftListActivity extends AppCompatActivity {
      */
     void toTaoBao(String giftClass) {
         if (!checkPackage("com.taobao.taobao")) {
-            Toast.makeText(GiftListActivity.this, "请安装淘宝app！", Toast.LENGTH_LONG).show();
+            Toast.makeText(GiftListActivity.this, "您还没有安装淘宝哦！", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(GiftListActivity.this, WebTaobaoActivity.class);
-            intent.putExtra("url", "https://item.taobao.com/item.htm?spm=a1z0d.6639537.1997196601.14.45d07484uw9hPZ&id=565080000925");
+            intent.putExtra("url", "https://s.taobao.com/search?q=" + giftClass + "&imgfile=&commend=all&ssid=s5-e&search_type=item&sourceId=tb.index&spm=a21bo.2017.201856-taobao-item.1&ie=utf8&initiative_id=tbindexz_20170306");
             startActivity(intent);
             return;
         }

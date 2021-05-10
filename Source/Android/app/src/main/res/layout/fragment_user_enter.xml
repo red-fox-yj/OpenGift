@@ -34,10 +34,10 @@
         <EditText
             android:layout_width="@dimen/_200sdp"
             android:layout_height="wrap_content"
-            android:inputType="text"
-            android:lines="1"
-            android:digits="0123456789abcdefghigklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            android:singleLine="true"
+            android:digits="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
             android:maxLength = "6"
+            android:textSize="@dimen/_18sdp"
             android:id="@+id/et_id" />
     </LinearLayout>
 
@@ -67,7 +67,7 @@
             android:id="@+id/et_password"
             android:textSize="@dimen/_15sdp"
             android:maxLength = "10"
-            android:digits="0123456789abcdefghigklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            android:digits="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
             android:inputType="textPassword"/>
     </LinearLayout>
 

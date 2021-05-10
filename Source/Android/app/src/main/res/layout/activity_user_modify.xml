@@ -25,13 +25,12 @@
 
         <EditText
             android:id="@+id/et_id"
-            android:inputType="text"
-            android:lines="1"
-            android:digits="0123456789abcdefghigklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
-            android:maxLength = "6"
             android:layout_width="@dimen/_200sdp"
             android:layout_height="wrap_content"
-            android:textSize="@dimen/_20sdp" />
+            android:digits="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            android:maxLength="6"
+            android:singleLine="true"
+            android:textSize="@dimen/_18sdp" />
     </LinearLayout>
 
     <TextView
@@ -58,10 +57,9 @@
             android:layout_width="@dimen/_180sdp"
             android:layout_height="wrap_content"
             android:id="@+id/et_verification"
-            android:inputType="text"
             android:digits="0123456789"
-            android:lines="1"
-            android:textSize="@dimen/_20sdp" />
+            android:singleLine="true"
+            android:textSize="@dimen/_18sdp" />
 
         <com.balysv.materialripple.MaterialRippleLayout
             android:layout_width="wrap_content"
