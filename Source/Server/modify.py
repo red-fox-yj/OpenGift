@@ -1,5 +1,6 @@
 import redis
 import pymysql
+from utils import decrypt_string
 
 
 def _modify(response):
@@ -10,13 +11,13 @@ def _modify(response):
     )  # host是redis主机，需要redis服务端和客户端都启动 redis默认端口是6379
     if r.get(response["email"]) is None:
         result = "邮箱验证超时"
-    elif r.get(response["email"]) == response["verification"]:
+    elif r.get(response["email"]) == decrypt_string(response["verification"]):
         result = _modify_db(response)
         if result == 1:
             result = "用户名密码修改成功"
         else:
             result = "数据库修改失败"
-    elif r.get(response["email"]) != response["verification"]:
+    elif r.get(response["email"]) != decrypt_string(response["verification"]):
         result = "验证码错误"
     return result
 
@@ -35,7 +36,11 @@ def _modify_db(response):
     cur = conn.cursor()  # 游标对象，采用默认的数据格式
     # SQL 修改语句
     sql = "update USER set password=%s,id=%s where email=%s"
-    params = (response["password"], response["id"], response["email"])
+    params = (
+        decrypt_string(response["password"]),
+        decrypt_string(response["id"]),
+        response["email"],
+    )
     # sql语句参数化，防止攻击！
     result = cur.execute(sql, params)
     # pymysql连接数据库默认开启事物，提交之前的操作，使生效！
