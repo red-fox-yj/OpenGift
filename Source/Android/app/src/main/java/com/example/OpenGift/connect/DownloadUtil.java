@@ -11,6 +11,12 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :远程文件下载
+ * filename : DownloadUtil.java
+ */
 public class DownloadUtil {
     private static DownloadUtil downloadUtil;
     private final OkHttpClient okHttpClient;

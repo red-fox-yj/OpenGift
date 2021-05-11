@@ -17,6 +17,12 @@ import java.util.Objects;
 
 import static com.example.OpenGift.utils.utils.setStatus;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :模型下载片段
+ * filename : DownLoadModelFragment.java
+ */
 public class DownloadModelFragment extends Fragment {
     MyApplication app;
     CircularProgressBar circularProgressBar;

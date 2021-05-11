@@ -25,6 +25,12 @@ import java.sql.Statement;
 
 import static com.example.OpenGift.utils.utils.setStatus;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :用户登录片段
+ * filename : UserEnterFragment.java
+ */
 public class UserEnterFragment extends Fragment {
     View fragmentView;
     EditText et_id;

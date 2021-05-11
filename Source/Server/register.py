@@ -1,3 +1,11 @@
+"""
+Descripttion: 注册消息的处理
+version: 
+Author: red-fox-yj
+Date: 2021-04-08 09:33:46
+LastEditTime: 2021-05-11 14:07:57
+filename: register.py
+"""
 import redis
 import pymysql
 from utils import decrypt_string

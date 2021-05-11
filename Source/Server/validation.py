@@ -1,3 +1,11 @@
+"""
+Descripttion:邮箱验证消息的处理 
+version: 
+Author: red-fox-yj
+Date: 2021-04-08 09:33:45
+LastEditTime: 2021-05-11 14:08:36
+filename: validation.py
+"""
 from email.header import Header
 from email.mime.text import MIMEText
 import smtplib

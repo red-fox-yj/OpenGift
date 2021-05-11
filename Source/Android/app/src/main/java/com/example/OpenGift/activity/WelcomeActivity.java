@@ -10,6 +10,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.OpenGift.R;
 import com.mikhaellopez.circularprogressbar.CircularProgressBar;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :欢迎活动
+ * filename : WelcomeActivity.java
+ */
 public class WelcomeActivity  extends AppCompatActivity {
     private TranslateAnimation mHiddenAction;
     private TranslateAnimation mShowAction;

@@ -4,6 +4,12 @@ import android.app.Application;
 
 import java.util.HashMap;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :全局
+ * filename : MyApplication.java
+ */
 public class MyApplication extends Application {
     public HashMap<Integer, String> indexToGift;
     public HashMap<String, Integer> giftToIndex;

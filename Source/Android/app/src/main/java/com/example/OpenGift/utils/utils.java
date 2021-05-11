@@ -8,7 +8,10 @@ import android.widget.TextView;
 
 
 /**
-静态方法库
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :静态方法库
+ * filename : utils.java
  */
 public class utils {
 

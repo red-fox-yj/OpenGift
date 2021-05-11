@@ -28,6 +28,12 @@ import static com.example.OpenGift.utils.utils.encryptString;
 import static com.example.OpenGift.utils.utils.isEmpty;
 import static com.example.OpenGift.utils.utils.setStatus;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :忘记密码活动
+ * filename : UserForgetActivity.java
+ */
 public class UserForgetActivity extends AppCompatActivity {
     MyApplication app;
     URI uri;

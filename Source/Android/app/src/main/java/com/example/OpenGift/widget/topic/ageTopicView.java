@@ -9,6 +9,12 @@ import android.widget.RelativeLayout;
 import androidx.annotation.Nullable;
 import com.example.OpenGift.R;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :年龄答题自定义控件
+ * filename : ageTopicView.java
+ */
 public class ageTopicView extends LinearLayout {
     View inflate;
     public int numLimit=1;
@@ -29,7 +35,7 @@ public class ageTopicView extends LinearLayout {
         init();
     }
 
-    /*
+    /**
     初始化
      */
     private void init(){

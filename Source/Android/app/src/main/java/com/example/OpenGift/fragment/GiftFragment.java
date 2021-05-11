@@ -8,7 +8,12 @@ import androidx.fragment.app.Fragment;
 import com.example.OpenGift.R;
 import com.example.OpenGift.activity.TopicActivity;
 
-
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :礼物片段
+ * filename : GiftFragment.java
+ */
 public class GiftFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,

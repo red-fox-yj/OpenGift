@@ -10,6 +10,12 @@ import android.widget.RelativeLayout;
 import androidx.annotation.Nullable;
 import com.example.OpenGift.R;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :性别答题自定义控件
+ * filename : sexTopic.java
+ */
 public class sexTopicView extends LinearLayout {
     View inflate;
     public int numLimit=1;
@@ -30,6 +36,9 @@ public class sexTopicView extends LinearLayout {
         init();
     }
 
+    /**
+     * 初始化
+     */
     private void init(){
         inflate = inflate(getContext(), R.layout.layout_topic_sex, this);
         //控件绑定

@@ -39,6 +39,13 @@ import java.util.Date;
 import java.util.Objects;
 
 
+
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :礼物清单活动
+ * filename : GiftListActivity.java
+ */
 public class GiftListActivity extends AppCompatActivity {
     MyApplication app;
     TextView tv_giftList1;
@@ -60,7 +67,7 @@ public class GiftListActivity extends AppCompatActivity {
      * 初始化
      */
     private void initView() {
-        app=(MyApplication)getApplication();
+        app = (MyApplication) getApplication();
         tv_giftList1 = findViewById(R.id.tv_giftList1);
         tv_giftList2 = findViewById(R.id.tv_giftList2);
         tv_gift1 = findViewById(R.id.tv_gift1);
@@ -73,19 +80,19 @@ public class GiftListActivity extends AppCompatActivity {
         });
         findViewById(R.id.bt_to_gift1).setOnClickListener(v -> {
             toTaoBao(tv_gift1.getText().toString());
-            if(isLogin()){
+            if (isLogin()) {
                 saveGiftRecords(tv_gift1);
             }
         });
         findViewById(R.id.bt_to_gift2).setOnClickListener(v -> {
             toTaoBao(tv_gift2.getText().toString());
-            if(isLogin()){
+            if (isLogin()) {
                 saveGiftRecords(tv_gift2);
             }
         });
         findViewById(R.id.bt_to_gift3).setOnClickListener(v -> {
             toTaoBao(tv_gift3.getText().toString());
-            if(isLogin()){
+            if (isLogin()) {
                 saveGiftRecords(tv_gift3);
             }
         });
@@ -409,9 +416,10 @@ public class GiftListActivity extends AppCompatActivity {
 
     /**
      * 保存用户的礼物挑选记录
+     *
      * @param tv_gift
      */
-    private void saveGiftRecords(TextView tv_gift){
+    private void saveGiftRecords(TextView tv_gift) {
         int record = app.giftToIndex.get(tv_gift.getText().toString());
         //新建线程插入礼物挑选记录
         new Thread() {
@@ -439,23 +447,24 @@ public class GiftListActivity extends AppCompatActivity {
                     }
                     SharedPreferences sp = Objects.requireNonNull(getSharedPreferences("OpenGift", Context.MODE_PRIVATE));
                     String sp_email = sp.getString("email", null);
-                    Date time=new Date();
+                    Date time = new Date();
                     SimpleDateFormat timeFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-                    String sql = "INSERT INTO GIFT_RECORDS (email,record,time) VALUES ("+ "'" + sp_email + "',"+"'" + record + "',"+"'" + timeFormat.format(time) + "'"+")"; //要执行的sql语句
+                    String sql = "INSERT INTO GIFT_RECORDS (email,record,time) VALUES (" + "'" + sp_email + "'," + "'" + record + "'," + "'" + timeFormat.format(time) + "'" + ")"; //要执行的sql语句
                     System.out.println(sql);
                     try {
-                        if (stmt.executeUpdate(sql)==1) {
-                            runOnUiThread(()->{
+                        if (stmt.executeUpdate(sql) == 1) {
+                            runOnUiThread(() -> {
                                 Toast.makeText(getApplicationContext(), "礼物挑选记录上传成功", Toast.LENGTH_SHORT).show();
                             });
-                        } else {runOnUiThread(()->{
+                        } else {
+                            runOnUiThread(() -> {
                                 Toast.makeText(getApplicationContext(), "未知原因，数据库插入失败", Toast.LENGTH_SHORT).show();
                             });
                         }
                     } catch (SQLException e) {
                         //数据库插入失败
-                        runOnUiThread(()->{
-                            Toast.makeText(getApplicationContext(), "数据库插入失败"+e.toString(), Toast.LENGTH_SHORT).show();
+                        runOnUiThread(() -> {
+                            Toast.makeText(getApplicationContext(), "数据库插入失败" + e.toString(), Toast.LENGTH_SHORT).show();
                         });
                         e.printStackTrace();
                     }
@@ -465,7 +474,7 @@ public class GiftListActivity extends AppCompatActivity {
                         e.printStackTrace();
                     }
                 } else {
-                    runOnUiThread(()->{
+                    runOnUiThread(() -> {
                         Toast.makeText(getApplicationContext(), "数据库连接失败", Toast.LENGTH_SHORT).show();
                     });
                 }

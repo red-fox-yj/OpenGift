@@ -1,3 +1,11 @@
+"""
+Descripttion: 忘记密码消息的处理
+version: 
+Author: red-fox-yj
+Date: 2021-05-03 09:50:41
+LastEditTime: 2021-05-11 14:09:53
+filename: forget.py
+"""
 import redis
 import pymysql
 from utils import decrypt_string

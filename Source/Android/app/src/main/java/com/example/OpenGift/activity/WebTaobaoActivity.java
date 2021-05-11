@@ -10,6 +10,12 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.OpenGift.R;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :跳转网页淘宝活动
+ * filename : WebTaoBaoActivity.java
+ */
 public class WebTaobaoActivity extends AppCompatActivity {
 
     WebView webView;

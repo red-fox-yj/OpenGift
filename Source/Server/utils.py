@@ -1,3 +1,11 @@
+"""
+Descripttion: 一些通用的处理函数
+version: 
+Author: red-fox-yj
+Date: 2021-05-11 10:01:12
+LastEditTime: 2021-05-11 14:09:07
+filename: utils.py
+"""
 # 解密
 def decrypt_string(message: str):
     decode_result = ""

@@ -9,6 +9,12 @@ import androidx.fragment.app.Fragment;
 
 import com.example.OpenGift.R;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :说明片段
+ * filename : InstructionFragment.java
+ */
 public class InstructionFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,

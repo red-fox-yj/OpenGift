@@ -1,3 +1,11 @@
+"""
+Descripttion: 用户名密码修改消息的处理
+version: 
+Author: red-fox-yj
+Date: 2021-05-03 10:29:42
+LastEditTime: 2021-05-11 14:07:22
+filename: modify.py
+"""
 import redis
 import pymysql
 from utils import decrypt_string

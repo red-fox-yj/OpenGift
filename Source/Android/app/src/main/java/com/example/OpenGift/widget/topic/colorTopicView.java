@@ -9,6 +9,12 @@ import android.widget.RelativeLayout;
 import androidx.annotation.Nullable;
 import com.example.OpenGift.R;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :颜色答题自定义控件
+ * filename : colorTopic.java
+ */
 public class colorTopicView extends LinearLayout {
     View inflate;
     public int numLimit=3;
@@ -29,7 +35,7 @@ public class colorTopicView extends LinearLayout {
         init();
     }
 
-    /*
+    /**
     初始化
      */
     private void init(){

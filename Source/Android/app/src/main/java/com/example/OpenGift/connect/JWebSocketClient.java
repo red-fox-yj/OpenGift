@@ -6,6 +6,12 @@ import org.java_websocket.handshake.ServerHandshake;
 
 import java.net.URI;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :WebSocket服务
+ * filename : JWebSocketClient.java
+ */
 public class JWebSocketClient extends WebSocketClient {
     public JWebSocketClient(URI serverUri) {
         super(serverUri, new Draft_6455());

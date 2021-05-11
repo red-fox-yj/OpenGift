@@ -18,7 +18,12 @@ import android.widget.Toast;
 import com.example.OpenGift.R;
 import com.tbruyelle.rxpermissions2.RxPermissions;
 
-
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :Fragment管理活动
+ * filename : MainActivity.java
+ */
 public class MainActivity extends FragmentActivity implements View.OnClickListener {
 
     /**

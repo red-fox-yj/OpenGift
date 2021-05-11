@@ -23,6 +23,12 @@ import static com.example.OpenGift.utils.utils.encryptString;
 import static com.example.OpenGift.utils.utils.isEmpty;
 import static com.example.OpenGift.utils.utils.setStatus;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :修改用户名密码活动
+ * filename : UserModifyActivity.java
+ */
 public class UserModifyActivity extends AppCompatActivity {
     MyApplication app;
     URI uri;

@@ -28,6 +28,12 @@ import static com.example.OpenGift.utils.utils.encryptString;
 import static com.example.OpenGift.utils.utils.isEmpty;
 import static com.example.OpenGift.utils.utils.setStatus;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :注册活动
+ * filename : UserRegisterActivity.java
+ */
 public class UserRegisterActivity extends AppCompatActivity {
     MyApplication app;
     URI uri;

@@ -23,6 +23,12 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Objects;
 
+/**
+ * author : red-fox-yj
+ * date : 2021/5/11 14:17
+ * description :用户个人信息片段
+ * filename : UserPageFragment.java
+ */
 public class UserPageFragment extends Fragment {
     MyApplication app;
     View fragmentView;

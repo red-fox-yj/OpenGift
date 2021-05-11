@@ -1,3 +1,11 @@
+"""
+Descripttion: 消息分发
+version: 
+Author: red-fox-yj
+Date: 2021-04-08 09:33:46
+LastEditTime: 2021-05-11 14:10:57
+filename: distribution.py
+"""
 import ast
 from register import _register
 from modify import _modify
