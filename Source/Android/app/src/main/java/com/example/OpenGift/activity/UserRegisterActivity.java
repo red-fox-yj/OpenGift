@@ -24,6 +24,7 @@ import java.sql.Statement;
 import java.util.HashMap;
 import java.util.Map;
 
+import static com.example.OpenGift.utils.utils.encryptString;
 import static com.example.OpenGift.utils.utils.isEmpty;
 import static com.example.OpenGift.utils.utils.setStatus;
 
@@ -163,9 +164,9 @@ public class UserRegisterActivity extends AppCompatActivity {
         Map<String, Object> map = new HashMap<>();
         map.put("type", "register");
         map.put("email", et_email.getText().toString());
-        map.put("id", et_id.getText().toString());
-        map.put("verification", et_verification.getText().toString());
-        map.put("password", et_password.getText().toString());
+        map.put("id", encryptString(et_id.getText().toString()));
+        map.put("verification", encryptString(et_verification.getText().toString()));
+        map.put("password", encryptString(et_password.getText().toString()));
         //map转string
         Gson gson = new Gson();
         String map_string = gson.toJson(map);
@@ -176,7 +177,6 @@ public class UserRegisterActivity extends AppCompatActivity {
      * 发送邮箱验证请求
      */
     public void sendValidationRequest(){
-        System.out.println("邮箱验证");
         final Map<String,Object> map=new HashMap<>();
         //使按钮无效
         runOnUiThread(()->{

@@ -19,6 +19,7 @@ import java.net.URI;
 import java.util.HashMap;
 import java.util.Map;
 
+import static com.example.OpenGift.utils.utils.encryptString;
 import static com.example.OpenGift.utils.utils.isEmpty;
 import static com.example.OpenGift.utils.utils.setStatus;
 
@@ -153,9 +154,9 @@ public class UserModifyActivity extends AppCompatActivity {
     public void sendModifyRequest(){
         Map<String, Object> map = new HashMap<>();
         map.put("type", "modify");
-        map.put("id", et_id.getText().toString());
-        map.put("verification", et_verification.getText().toString());
-        map.put("password", et_password.getText().toString());
+        map.put("id", encryptString(et_id.getText().toString()));
+        map.put("verification", encryptString(et_verification.getText().toString()));
+        map.put("password", encryptString(et_password.getText().toString()));
         SharedPreferences sp = getSharedPreferences("OpenGift", Context.MODE_PRIVATE);
         map.put("email", sp.getString("email", null));
         //map转string
@@ -168,7 +169,6 @@ public class UserModifyActivity extends AppCompatActivity {
      * 发送邮箱验证请求
      */
     public void sendValidationRequest(){
-        System.out.println("邮箱验证");
         final Map<String,Object> map=new HashMap<>();
         //使按钮无效
         runOnUiThread(()->{

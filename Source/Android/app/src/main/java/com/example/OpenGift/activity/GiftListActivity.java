@@ -285,8 +285,8 @@ public class GiftListActivity extends AppCompatActivity {
                         e.printStackTrace();
                     }
                     SharedPreferences sp = Objects.requireNonNull(getSharedPreferences("OpenGift", Context.MODE_PRIVATE));
-                    String sp_id = sp.getString("id", null);
-                    String sql = "SELECT record FROM GIFT_RECORDS WHERE  id =" + "'" + sp_id + "'"; //要执行的sql语句
+                    String sp_email = sp.getString("email", null);
+                    String sql = "SELECT record FROM GIFT_RECORDS WHERE  email =" + "'" + sp_email + "'"; //要执行的sql语句
                     System.out.println(sql);
                     try {
                         ResultSet result = stmt.executeQuery(sql); //使用executeQury方法执行sql语句 返回ResultSet对象 即查询的结果
@@ -438,10 +438,10 @@ public class GiftListActivity extends AppCompatActivity {
                         e.printStackTrace();
                     }
                     SharedPreferences sp = Objects.requireNonNull(getSharedPreferences("OpenGift", Context.MODE_PRIVATE));
-                    String sp_id = sp.getString("id", null);
+                    String sp_email = sp.getString("email", null);
                     Date time=new Date();
                     SimpleDateFormat timeFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-                    String sql = "INSERT INTO GIFT_RECORDS (id,record,time) VALUES ("+ "'" + sp_id + "',"+"'" + record + "',"+"'" + timeFormat.format(time) + "'"+")"; //要执行的sql语句
+                    String sql = "INSERT INTO GIFT_RECORDS (email,record,time) VALUES ("+ "'" + sp_email + "',"+"'" + record + "',"+"'" + timeFormat.format(time) + "'"+")"; //要执行的sql语句
                     System.out.println(sql);
                     try {
                         if (stmt.executeUpdate(sql)==1) {

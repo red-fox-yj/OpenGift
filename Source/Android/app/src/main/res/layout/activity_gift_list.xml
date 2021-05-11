@@ -180,7 +180,7 @@
             <Button
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="不了，我再想想"
+                android:text="返回主页"
                 android:id="@+id/bt_back"
                 android:background="@drawable/shape_button"
                 android:textColor="@color/white"

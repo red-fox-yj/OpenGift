@@ -108,8 +108,8 @@ public class UserPageFragment extends Fragment {
                         e.printStackTrace();
                     }
                     SharedPreferences sp = Objects.requireNonNull(getActivity().getSharedPreferences("OpenGift", Context.MODE_PRIVATE));
-                    String sp_id = sp.getString("id", null);
-                    String sql = "SELECT time , record FROM GIFT_RECORDS WHERE  id =" + "'" + sp_id + "'"; //要执行的sql语句
+                    String sp_email = sp.getString("email", null);
+                    String sql = "SELECT time , record FROM GIFT_RECORDS WHERE  email =" + "'" + sp_email+ "'"; //要执行的sql语句
                     System.out.println(sql);
                     try {
                         ResultSet result = stmt.executeQuery(sql); //使用executeQury方法执行sql语句 返回ResultSet对象 即查询的结果

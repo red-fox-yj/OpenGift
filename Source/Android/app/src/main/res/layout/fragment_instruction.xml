@@ -28,7 +28,7 @@
             android:gravity="start|top"
             android:textStyle="bold"
             android:inputType="textMultiLine"
-            android:text="———原理介绍\n———使用指南\n———关于作者\n———更新日志"
+            android:text="———原理介绍\n———使用指南\n———关于作者\n———更新日志\n———版本"
             android:textColor="@color/purple_700"
             android:textSize="@dimen/_20sdp" />
 
@@ -146,6 +146,28 @@
             android:focusable="false"
             android:focusableInTouchMode="false"
             android:inputType="textMultiLine" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/purple_700"
+            android:textStyle="bold"
+            android:textSize="@dimen/_20sdp"
+            android:text="版本" />
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:text="@string/version"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="start|top"
+            android:clickable="false"
+            android:cursorVisible="false"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:inputType="textMultiLine" />
+
 
     </LinearLayout>
 </ScrollView>
