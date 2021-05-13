@@ -1,6 +1,7 @@
 package com.example.OpenGift.activity;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.view.animation.Animation;
@@ -27,10 +28,20 @@ public class  TopicActivity  extends AppCompatActivity {
     int index=0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        System.out.println("onCreate");
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_topic);
         initAnimation();
         initView();
+    }
+
+    /**
+     * 防止横竖屏切换时销毁activity
+     * @param newConfig
+     */
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
     }
 
     /**

@@ -3,6 +3,7 @@ package com.example.OpenGift.activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -45,6 +46,15 @@ public class UserModifyActivity extends AppCompatActivity {
         setContentView(R.layout.activity_user_modify);
         initView();
         connectServer();
+    }
+
+    /**
+     * 防止横竖屏切换时销毁activity
+     * @param newConfig
+     */
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
     }
 
     /**

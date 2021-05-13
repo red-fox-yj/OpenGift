@@ -1,6 +1,7 @@
 package com.example.OpenGift.activity;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -45,6 +46,15 @@ public class WebTaobaoActivity extends AppCompatActivity {
             webView.setWebViewClient(new WebViewClient());
             webView.loadUrl(url);
         }
+    }
+
+    /**
+     * 防止横竖屏切换时销毁activity
+     * @param newConfig
+     */
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
     }
 
     /**

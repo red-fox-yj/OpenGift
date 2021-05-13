@@ -1,141 +1,150 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--activity_user_modify.xml-->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical">
 
-    <ImageView
-        android:layout_width="@dimen/_120sdp"
-        android:layout_height="@dimen/_120sdp"
-        android:layout_gravity="center"
-        android:src="@drawable/ic_opengift"/>
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="@dimen/_120sdp"
+            android:layout_height="@dimen/_120sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_opengift" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="新用户名:"
+                android:textSize="@dimen/_20sdp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/et_id"
+                android:layout_width="@dimen/_200sdp"
+                android:layout_height="wrap_content"
+                android:digits="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                android:maxLength="6"
+                android:singleLine="true"
+                android:textSize="@dimen/_18sdp" />
+
+        </LinearLayout>
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="新用户名:"
-            android:textSize="@dimen/_20sdp"
-            android:textStyle="bold"/>
+            android:text="不超过6位(只包含数字、大小写字母)"
+            android:textColor="@color/purple_500"
+            android:textSize="@dimen/_12sdp"
+            android:textStyle="bold" />
 
-        <EditText
-            android:id="@+id/et_id"
-            android:layout_width="@dimen/_200sdp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:digits="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
-            android:maxLength="6"
-            android:singleLine="true"
-            android:textSize="@dimen/_18sdp" />
-    </LinearLayout>
+            android:orientation="horizontal">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textStyle="bold"
-        android:textColor="@color/purple_500"
-        android:textSize="@dimen/_12sdp"
-        android:text="不超过6位(只包含数字、大小写字母)"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="验证码:"
+                android:textSize="@dimen/_20sdp"
+                android:textStyle="bold" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+            <EditText
+                android:id="@+id/et_verification"
+                android:layout_width="@dimen/_180sdp"
+                android:layout_height="wrap_content"
+                android:digits="0123456789"
+                android:singleLine="true"
+                android:textSize="@dimen/_18sdp" />
+
+            <com.balysv.materialripple.MaterialRippleLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:mrl_rippleColor="@color/white"
+                app:mrl_rippleOverlay="true">
+
+                <Button
+                    android:id="@+id/bt_send_verification"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/shape_button"
+                    android:text="发送验证码"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_8sdp" />
+
+            </com.balysv.materialripple.MaterialRippleLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="新密码:"
+                android:textSize="@dimen/_20sdp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/et_password"
+                android:layout_width="@dimen/_200sdp"
+                android:layout_height="62dp"
+                android:digits="0123456789abcdefghigklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                android:inputType="textPassword"
+                android:maxLength="10"
+                android:textSize="@dimen/_15sdp" />
+
+        </LinearLayout>
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="验证码:"
-            android:textSize="@dimen/_20sdp"
-            android:textStyle="bold"/>
+            android:text="不超过10位(只包含数字、大小写字母)"
+            android:textColor="@color/purple_500"
+            android:textSize="@dimen/_12sdp"
+            android:textStyle="bold" />
 
-        <EditText
-            android:layout_width="@dimen/_180sdp"
+        <TextView
+            android:id="@+id/tv_status"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/et_verification"
-            android:digits="0123456789"
-            android:singleLine="true"
-            android:textSize="@dimen/_18sdp" />
+            android:text="无状态"
+            android:textAlignment="center"
+            android:textColor="@color/red"
+            android:textStyle="bold" />
+
 
         <com.balysv.materialripple.MaterialRippleLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:mrl_rippleColor="@color/white"
             app:mrl_rippleOverlay="true">
 
             <Button
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:text="发送验证码"
+                android:id="@+id/bt_modify"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:background="@drawable/shape_button"
+                android:text="修改"
                 android:textColor="@color/white"
-                android:id="@+id/bt_send_verification"
-                android:textSize="@dimen/_8sdp"/>
-
+                android:textSize="@dimen/_18sdp"
+                android:textStyle="bold" />
         </com.balysv.materialripple.MaterialRippleLayout>
 
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="新密码:"
-            android:textSize="@dimen/_20sdp"
-            android:textStyle="bold"/>
-
-        <EditText
-            android:id="@+id/et_password"
-            android:layout_width="@dimen/_200sdp"
-            android:layout_height="62dp"
-            android:maxLength = "10"
-            android:digits="0123456789abcdefghigklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
-            android:inputType="textPassword"
-            android:textSize="@dimen/_15sdp" />
-    </LinearLayout>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textStyle="bold"
-        android:textColor="@color/purple_500"
-        android:textSize="@dimen/_12sdp"
-        android:text="不超过10位(只包含数字、大小写字母)"/>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="无状态"
-        android:id="@+id/tv_status"
-        android:textStyle="bold"
-        android:textColor="@color/red"
-        android:textAlignment="center"/>
-
-
-    <com.balysv.materialripple.MaterialRippleLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:mrl_rippleOverlay="true"
-        app:mrl_rippleColor="@color/white">
-        <Button
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="修改"
-            android:background="@drawable/shape_button"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_18sdp"
-            android:id="@+id/bt_modify"
-            android:textStyle="bold"/>
-    </com.balysv.materialripple.MaterialRippleLayout>
-
-
-</LinearLayout>
+</ScrollView>

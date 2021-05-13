@@ -15,21 +15,21 @@
         android:supportsRtl="true"
         android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/Theme.Android">
-        <activity android:name="com.example.OpenGift.activity.MainActivity">
+        <activity android:name="com.example.OpenGift.activity.MainActivity" android:configChanges="keyboardHidden|orientation|screenSize">
         </activity>
-        <activity android:name="com.example.OpenGift.activity.TopicActivity">
+        <activity android:name="com.example.OpenGift.activity.TopicActivity" android:configChanges="keyboardHidden|orientation|screenSize">
         </activity>
-        <activity android:name="com.example.OpenGift.activity.WebTaobaoActivity">
+        <activity android:name="com.example.OpenGift.activity.WebTaobaoActivity" android:configChanges="keyboardHidden|orientation|screenSize">
         </activity>
-        <activity android:name="com.example.OpenGift.activity.GiftListActivity">
+        <activity android:name="com.example.OpenGift.activity.GiftListActivity" android:configChanges="keyboardHidden|orientation|screenSize">
         </activity>
-        <activity android:name="com.example.OpenGift.activity.UserModifyActivity">
+        <activity android:name="com.example.OpenGift.activity.UserModifyActivity" android:configChanges="keyboardHidden|orientation|screenSize">
         </activity>
-        <activity android:name="com.example.OpenGift.activity.UserForgetActivity">
+        <activity android:name="com.example.OpenGift.activity.UserForgetActivity" android:configChanges="keyboardHidden|orientation|screenSize">
         </activity>
-        <activity android:name="com.example.OpenGift.activity.UserRegisterActivity">
+        <activity android:name="com.example.OpenGift.activity.UserRegisterActivity" android:configChanges="keyboardHidden|orientation|screenSize">
         </activity>
-        <activity android:name="com.example.OpenGift.activity.WelcomeActivity" >
+        <activity android:name="com.example.OpenGift.activity.WelcomeActivity" android:configChanges="keyboardHidden|orientation|screenSize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
 

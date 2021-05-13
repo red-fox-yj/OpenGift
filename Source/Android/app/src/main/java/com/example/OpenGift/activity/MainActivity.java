@@ -3,11 +3,14 @@ package com.example.OpenGift.activity;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
+import androidx.lifecycle.Lifecycle;
+
 import com.example.OpenGift.fragment.*;
 
 import android.Manifest;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -117,6 +120,15 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
         else {
             setTabSelection(0);
         }
+    }
+
+    /**
+     * 防止横竖屏切换时销毁activity
+     * @param newConfig
+     */
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
     }
 
     /**
@@ -327,7 +339,6 @@ public class MainActivity extends FragmentActivity implements View.OnClickListen
         }
     }
 
-    // System.currentTimeMillis() 当前系统的时间
     @Override
     public void onBackPressed() {
         if (System.currentTimeMillis() - firstPressedTime < 2000) {

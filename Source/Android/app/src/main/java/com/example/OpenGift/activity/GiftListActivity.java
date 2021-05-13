@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
@@ -61,6 +62,15 @@ public class GiftListActivity extends AppCompatActivity {
         setContentView(R.layout.activity_gift_list);
         initView();
         generateGiftList_BPNN_RBM();
+    }
+
+    /**
+     * 防止横竖屏切换时销毁activity
+     * @param newConfig
+     */
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
     }
 
     /**
