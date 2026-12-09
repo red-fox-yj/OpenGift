@@ -1,58 +1,142 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/red-fox-yj/MarkDownPic/master/typora/20210405202328.png" width="96" alt="OpenGift" />
+
 # OpenGift
 
-![OpenGift 展示图](https://raw.githubusercontent.com/red-fox-yj/MarkDownPic/master/typora/20210405202328.png)
+**从个人偏好出发，探索礼物推荐**
 
-基于用户偏好进行礼物类别推荐的实验项目，包含 Android 客户端、Python 模型训练代码与 FastAPI 服务。
+一个集 Android 应用、推荐模型与 Python 服务于一体的实验项目。
 
-## 项目结构
+![Android](https://img.shields.io/badge/Android-Java-3ddc84?style=flat-square)
+![Python](https://img.shields.io/badge/Python-Model_%26_API-3776ab?style=flat-square)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?style=flat-square)
+![Models](https://img.shields.io/badge/Models-RBM_%2B_BP-8b5cf6?style=flat-square)
 
-| 目录 | 内容 |
-| --- | --- |
-| Source/Android | Java Android 应用，包含问卷、推荐列表与模型下载 |
-| Source/Model | RBM、BP 神经网络训练、参数与算法笔记 |
-| Source/Server | FastAPI / WebSocket 服务、账户与邮件验证码处理 |
+[项目预览](#项目预览) · [下载 APK](#下载-apk) · [开发指南](#开发指南) · [模型与数据](#模型与数据)
 
-模型覆盖洗护、数码、食品、鲜花等 16 类礼物；特征包括年龄、性别、兴趣与颜色偏好。推荐结果用于学习和演示，不代表效果已得到独立验证。
+</div>
 
-## 服务端开发
+---
 
-需要 Python、MySQL、Redis。建议使用独立虚拟环境：
-```sh
+## 项目预览
+
+**偏好输入 → 模型推荐 → 礼物类别**
+
+项目结合年龄、性别、兴趣与颜色偏好，探索洗护、数码、食品、鲜花等 **16 类礼物**的推荐。当前定位为学习与实验，推荐效果尚未经过独立验证。
+
+| 模块 | 主要内容 |
+| :--- | :--- |
+| **Android 客户端** | 偏好问卷、礼物推荐列表、模型参数下载与账户界面 |
+| **推荐模型** | RBM、BP 神经网络、A / B1 / B2 / B3 模型及参数组合 |
+| **Python 服务** | FastAPI、WebSocket 消息处理、邮件验证码与模型下载 |
+
+## 下载 APK
+
+### [↓ OpenGift 1.0.3.apk](Source/Android/app/release/OpenGift%201.0.3.apk)
+
+保留原始安装包，方便查看历史版本。
+
+> **历史构建**：此 APK 未包含当前源码的脱敏修改，可能保留旧服务地址和凭据。使用前请确认旧凭据已撤销；旧后端是否可用不作保证。它不是当前源码重新编译的发行版。
+
+## 开发指南
+
+### 服务端
+
+需要 **Python、MySQL、Redis**。从仓库根目录开始：
+
+```bash
 cd Source/Server
 python -m venv .venv
 source .venv/bin/activate
 pip install fastapi uvicorn websockets pymysql redis
+```
+
+启动前，通过终端或 IDE 运行配置设置环境变量：
+
+| 变量 | 用途 | 默认值 |
+| :--- | :--- | :--- |
+| `DB_USER` | 数据库账号 | 必填 |
+| `DB_PASSWORD` | 数据库密码 | 必填 |
+| `DB_HOST` | 数据库主机 | `localhost` |
+| `DB_PORT` | 数据库端口 | `3306` |
+| `DB_NAME` | 数据库名称 | `opengift` |
+| `SMTP_FROM` | 发信邮箱 | 必填 |
+| `SMTP_PASSWORD` | 邮箱 SMTP 授权码 | 必填 |
+
+配置完成后启动：
+
+```bash
 python main.py
 ```
-启动前在进程环境中设置 DB_USER、DB_PASSWORD、SMTP_FROM、SMTP_PASSWORD；可通过 DB_HOST、DB_PORT、DB_NAME 设置数据库，默认 localhost:3306/opengift。Redis 当前使用本机 6379，邮件服务器为 smtp.163.com。环境文件不会被 Python 自动加载。
 
-服务监听 8001：
-- GET /：欢迎页面。
-- GET /model_params：下载 params.json。
-- WebSocket /wss：处理账户和验证码消息。
+服务默认监听 **8001**。Redis 使用本机 **6379**，邮件服务器为 `smtp.163.com`；发信邮箱与授权码须匹配。
 
-仓库不含完整数据库迁移，账户功能需要自行准备 USER 表。SMTP_FROM 与授权码应属于同一邮箱。
+| 接口 | 用途 |
+| :--- | :--- |
+| `GET /` | 欢迎页面 |
+| `GET /model_params` | 下载 `params.json` 模型参数 |
+| `WebSocket /wss` | 账户与验证码消息处理 |
 
-## Android
+> 仓库不含完整数据库迁移，账户功能需要自行准备 `USER` 表。Python 不会自动加载 `.env` 文件。
 
-使用 Android Studio 打开 Source/Android，按项目 Gradle 配置安装 SDK 并同步依赖。历史构建依赖可能需要迁移；尚未验证当前工具链兼容性。
+### Android 客户端
 
-模拟器默认服务地址为 10.0.2.2:8001，可在 MyApplication.java 中修改。真机需使用开发机局域网地址。公开版本已禁用原有客户端数据库直连（包括登录、注册检查、找回密码检查及部分用户和礼物操作）：不要把数据库凭据重新写入 APK，应先实现服务端认证接口。
+1. 用 **Android Studio** 打开 [`Source/Android`](Source/Android)。
+2. 按 Gradle 配置安装 SDK 并同步依赖：当前 `compileSdk` / `targetSdk` 为 **29**，`minSdk` 为 **21**。
+3. 在 [`MyApplication.java`](Source/Android/app/src/main/java/com/example/OpenGift/MyApplication.java) 中设置服务地址。
+4. 选择模拟器或真机进行构建与调试。
+
+| 运行方式 | 服务地址 |
+| :--- | :--- |
+| Android 模拟器 | 默认 `10.0.2.2:8001`，指向开发机 |
+| Android 真机 | 改为真机可访问的开发机局域网地址 |
+
+**当前源码的账户功能需要继续改造。** 原有客户端数据库直连已禁用，影响登录、注册检查、找回密码检查及部分用户和礼物操作。恢复这些能力需实现服务端认证接口，不应将数据库凭据重新打包进 APK。
+
+历史 Android / Python 依赖尚未完成当前工具链兼容性验证，构建时可能需要迁移。
 
 ## 模型与数据
 
-Source/Model/training 下包含 A 模型、B1/B2/B3 模型及参数组合代码；具体标签见 constant.py，算法说明见 docs。
+| 阅读入口 | 内容 |
+| :--- | :--- |
+| [`constant.py`](Source/Model/constant.py) | 输入特征与 16 类礼物标签 |
+| [`training/`](Source/Model/training) | A、B1 / B2 / B3 模型训练与参数组合 |
+| [`models/`](Source/Model/models) | 已保存的实验参数 |
+| [`samples/`](Source/Model/samples) | 数值训练与测试样本 |
+| [`docs/`](Source/Model/docs) | 算法说明与实验笔记 |
 
-原始调查 CSV 已从当前版本移除，避免公开问卷来源与受访者信息。重新提取训练数据需自行准备获得授权的数据；现存数值训练样本与模型参数仅供实验使用，不能视为已完成匿名性审计。
+原始调查 CSV 已从当前版本移除。重新提取训练数据时，请准备获得授权的数据；保留的数值样本与模型参数仅供实验，不代表已完成匿名性审计。
 
-## 安全与维护范围
+## 代码导航
 
-已移除公开配置中的数据库密码、邮件授权码，并关闭验证码与 WebSocket 原始消息日志。历史提交仍可能包含旧数据，必须轮换已公开凭据并单独清理历史。
+```text
+OpenGift/
+└── Source/
+    ├── Android/          # Android Studio 项目
+    │   └── app/release/  # 历史 APK
+    ├── Model/
+    │   ├── docs/         # 算法与实验笔记
+    │   ├── models/       # 模型参数
+    │   ├── samples/      # 数值样本
+    │   └── training/     # 训练代码
+    └── Server/           # FastAPI 服务与消息处理
+```
 
-账户模块仍使用历史密码处理与明文传输设计；部署到公网前需完成服务端认证、密码安全存储、TLS、验证码限流及授权检查。本次脱敏不等于完成安全重构。
+## 使用与维护
 
-当前未附带 LICENSE；使用和再分发前请与维护者确认授权。
+<details>
+<summary><strong>安全边界与已知限制</strong></summary>
 
-## 已编译 APK
+- 当前源码已移除数据库密码和邮件授权码，并关闭验证码与原始 WebSocket 消息日志。
+- Git 历史和保留的旧 APK 可能包含旧凭据；必须通过撤销或轮换使其失效。
+- 账户模块仍采用历史密码处理与明文传输设计。公网部署前需补齐服务端认证、密码安全存储、TLS、验证码限流和授权检查。
+- 本次脱敏不等于完成安全重构，也不保证旧安装包与当前服务端完全兼容。
 
-仓库保留 [OpenGift 1.0.3.apk](Source/Android/app/release/OpenGift%201.0.3.apk)。这是历史构建，未包含本次源码脱敏修改，可能包含旧服务地址和凭据；使用前应确保旧凭据已撤销。
+</details>
+
+**授权说明**：仓库目前未附带 `LICENSE`，使用和再分发前请与维护者确认授权。
+
+---
+
+<p align="center"><sub>Built by <a href="https://github.com/red-fox-yj">red-fox-yj</a> · 相关项目：<a href="https://github.com/red-fox-yj/Pikachu-Public">Pikachu</a></sub></p>
