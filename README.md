@@ -1,5 +1,7 @@
 # OpenGift
 
+![OpenGift 展示图](https://raw.githubusercontent.com/red-fox-yj/MarkDownPic/master/typora/20210405202328.png)
+
 基于用户偏好进行礼物类别推荐的实验项目，包含 Android 客户端、Python 模型训练代码与 FastAPI 服务。
 
 ## 项目结构
