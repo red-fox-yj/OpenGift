@@ -1,6 +1,7 @@
+import os
 """
-Descripttion:邮箱验证消息的处理 
-version: 
+Descripttion:邮箱验证消息的处理
+version:
 Author: red-fox-yj
 Date: 2021-04-08 09:33:45
 LastEditTime: 2021-05-11 14:08:36
@@ -15,7 +16,7 @@ import redis
 
 def _send_mail(from_addr, to_addr):
     """发送邮箱验证码"""
-    password = "VHEHKYAFIZAUDJOZ"
+    password = os.environ["SMTP_PASSWORD"]
     smtp_server = "smtp.163.com"
     # 生成验证码
     validation = _num()
@@ -23,7 +24,7 @@ def _send_mail(from_addr, to_addr):
     # 生成邮件
     msg = _mail_content(from_addr, to_addr, validation)
     server = smtplib.SMTP_SSL(smtp_server)  # 云服务器需要
-    server.set_debuglevel(1)
+    server.set_debuglevel(0)
     server.ehlo(smtp_server)  # 云服务器需要
     server.login(from_addr, password)
     try:
@@ -40,7 +41,7 @@ def _save_redis(email: str, validation: str):
         host="127.0.0.1", port=6379, decode_responses=True
     )  # host是redis主机，需要redis服务端和客户端都启动 redis默认端口是6379
     r.set(email, validation, ex=120)
-    print(r.get(email))
+
 
 
 def _mail_content(from_addr, to_addr, validation):

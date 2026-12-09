@@ -266,7 +266,7 @@ public class UserForgetActivity extends AppCompatActivity {
                 Connection connection=null;
                 //连接数据库
                 try {
-                    connection = (Connection) DriverManager.getConnection("jdbc:mysql://cdb-g76irqy0.cd.tencentcdb.com:10186/mysql", "root", "red-fox-yj2020");
+                    throw new SQLException("Direct database access is disabled in the public build; use a server API");
                 } catch (SQLException e) {
                     e.printStackTrace();
                 }

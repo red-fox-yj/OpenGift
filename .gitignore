@@ -1,1 +1,10 @@
-.history
+
+.env
+.env.*
+!.env.example
+**/.venv/
+**/__pycache__/
+*.apk
+*.jks
+*.keystore
+**/samples/**/*调查*.csv

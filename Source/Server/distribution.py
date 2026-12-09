@@ -1,6 +1,7 @@
+import os
 """
 Descripttion: 消息分发
-version: 
+version:
 Author: red-fox-yj
 Date: 2021-04-08 09:33:46
 LastEditTime: 2021-05-11 14:10:57
@@ -25,7 +26,7 @@ def _distribute(response: str):
     response = ast.literal_eval(response)
     if response["type"] == "verification":
         # 验证邮箱
-        validation, temp = _send_mail("red_fox_yj@163.com", response["email"])
+        validation, temp = _send_mail(os.environ["SMTP_FROM"], response["email"])
         _save_redis(response["email"], validation)
         result = {"type": "verification", "response": temp}
     elif response["type"] == "register":

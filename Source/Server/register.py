@@ -1,6 +1,7 @@
+import os
 """
 Descripttion: 注册消息的处理
-version: 
+version:
 Author: red-fox-yj
 Date: 2021-04-08 09:33:46
 LastEditTime: 2021-05-11 14:07:57
@@ -33,11 +34,11 @@ def _register(response):
 def _save_db(response):
     """将注册用户信息保存到数据库"""
     param = {
-        "host": "cdb-g76irqy0.cd.tencentcdb.com",
-        "port": 10186,
-        "db": "mysql",
-        "user": "root",
-        "password": "red-fox-yj2020",
+        "host": os.environ.get("DB_HOST", "localhost"),
+        "port": int(os.environ.get("DB_PORT", "3306")),
+        "db": os.environ.get("DB_NAME", "opengift"),
+        "user": os.environ["DB_USER"],
+        "password": os.environ["DB_PASSWORD"],
         "charset": "utf8",
     }
     conn = pymysql.connect(**param)  # 连接对象

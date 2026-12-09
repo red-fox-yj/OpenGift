@@ -98,71 +98,7 @@ public class UserEnterFragment extends Fragment {
     连接数据库进行登录
      */
     private void loginDB(String id,String password){
-        new Thread(){
-            @Override
-            public void run(){
-                //连接数据库
-                try {
-                    Class.forName("com.mysql.jdbc.Driver");//动态加载类
-                } catch (ClassNotFoundException e) {
-                    e.printStackTrace();
-                }
-                Connection connection=null;
-                try {
-                    connection = (Connection) DriverManager.getConnection("jdbc:mysql://cdb-g76irqy0.cd.tencentcdb.com:10186/mysql", "root", "red-fox-yj2020");
-                } catch (SQLException e) {
-                    System.out.println("数据库连接失败");
-                    System.out.println(e.toString());
-                    e.printStackTrace();
-                }
-                if(connection!=null){
-                    //数据库连接成功
-                    Statement stmt = null; //根据返回的Connection对象创建 Statement对象
-                    try {
-                        stmt = connection.createStatement();
-                    } catch (SQLException e) {
-                        e.printStackTrace();
-                    }
-                    String sql_line = "SELECT id,password,email FROM USER WHERE id=" + "'"+id+"'"; //要执行的sql语句
-                    try {
-                        ResultSet result = stmt.executeQuery(sql_line); //使用executeQury方法执行sql语句 返回ResultSet对象 即查询的结果
-                        if(result.next()){
-                            //用户名存在，检查密码是否正确
-                            if(result.getString("password").equals(password)){
-                                //密码正确，进行跳转
-                                //保存有效的用户名、密码、邮箱地址到本地
-                                saveToSp(result.getString("id"),result.getString("password"),result.getString("email"));
-                                //跳转到用户界面
-                                MainActivity activity = (MainActivity) getActivity();
-                                assert activity != null;
-                                activity.setTabSelection(4);
-                            }else {
-                                //密码错误，更新ui
-                                setStatus(status,"密码错误");
-                            }
-                        }
-                        else {
-                            //用户名不存在，更新ui
-                            setStatus(status,"用户名不存在");
-                        }
-                        result.close();
-                    } catch (SQLException e) {
-                        //数据库查询失败，更新ui
-                        setStatus(status,"数据库查询失败");
-                        e.printStackTrace();
-                    }
-                    try {
-                        //释放链接
-                        connection.close();
-                    } catch (SQLException e) {
-                        e.printStackTrace();
-                    }
-                }else {
-                    //数据库连接失败，更新ui
-                    setStatus(status,"数据库连接失败");
-                }
-            }
-        }.start();
+        setStatus(status,"公开版本已禁用数据库直连登录，请先实现服务端认证接口");
     }
 
     /**
